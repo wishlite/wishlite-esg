@@ -386,6 +386,7 @@ a{color:var(--moss)}
 .book .empty{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
 .book .next{display:flex;flex-wrap:wrap;gap:8px}
 .book .scope{font-size:12px;color:var(--muted);line-height:1.6;margin:0 16px 16px}
+.pick-grp{margin:10px 0 2px;font-size:12px;color:var(--moss-dark);opacity:.8;letter-spacing:.04em}
 .wish{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--sand);background:var(--white);color:var(--moss-dark);border-radius:16px;padding:4px 10px;font-size:12px;min-height:32px;cursor:pointer;margin-left:8px}
 .wish[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--white)}
 .wish:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
@@ -712,6 +713,8 @@ a{color:var(--moss)}
 .hs-next{opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}.hs-next.show{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
 .hs-stage.vid{width:auto;height:calc(100vh - 250px - env(safe-area-inset-top));height:calc(100svh - 250px - env(safe-area-inset-top));max-height:none;max-width:92vw;aspect-ratio:9/16;background:#f3eee4}   /* 小屋影片（直式 9:16）：放在小屋中央，左右露出背景（Apple 11/21） */
 .hs-stage.vid > .hs-layer,.hs-stage.vid > #hsT{display:none}
+@media (orientation:portrait){.hs-stage.vid{--vbar:56px;aspect-ratio:auto;width:calc((100vh - 250px - env(safe-area-inset-top) - var(--vbar)) * 9 / 16);width:calc((100svh - 250px - env(safe-area-inset-top) - var(--vbar)) * 9 / 16)}}   /* 11/28 A 方案試作：影片框底部多留 56px，畫面靠上，原生控制列落在留白，不壓字幕 */
+.hs-stage.vid .hs-vid{object-position:50% 0}
 .hs-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f3eee4;display:block}
 .hs-vid[hidden]{display:none}
 .hs-film-play{position:absolute;z-index:2;inset:0;display:grid;place-items:center;width:100%;border:0;border-radius:inherit;background:transparent;cursor:pointer}
@@ -1655,7 +1658,8 @@ function toggleWish(w){
   store("wl-island-wish", JSON.stringify(wishes)); renderBook();
   toast(on ? "已收進集章冊" : "已從集章冊移除"); return on;
 }
-function wishBtn(s, kind, name, url){
+function wishBtn(s, kind, name, url){ return "";   // 11/28：集章冊已拿掉收藏，公開畫面不再顯示 ♡ 入口；舊收藏資料保留，活動表單仍會帶入
+
   var id = s.id + "|" + name;
   return '<button type="button" class="wish" data-wish="' + id + '" data-spot="' + s.id + '" data-kind="' + kind + '" data-name="' + name + '" data-url="' + url + '" aria-pressed="' + wished(id) + '">' + (wished(id) ? "♥ 已收藏" : "♡ 這個我想做") + "</button>";
 }
@@ -1694,21 +1698,26 @@ function openPlan(s){
 }
 function planSpot(){ return SPOTS.find(function(x){ return x.id === planState.spot; }) || SPOTS[2]; }
 function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+function planOpts(sp){   // 作品選項：取這座島現有可詢問的體驗、材料包、禮品；同名只留一次（11/28，不再依賴收藏）
+  var seen = {}, out = [], add = function(list, grp){ (list || []).forEach(function(x){ var n = x && typeof x[0] === "string" ? x[0].trim() : ""; if(!n || seen[n]) return; seen[n] = 1; out.push({ id:"opt:" + sp.id + ":" + n, name:n, grp:grp }); }); };
+  add(sp.ws || sp.works, "手作體驗"); add(sp.kits, "商品／材料包"); add(sp.gifts, "商品／材料包");
+  wishes.forEach(function(w){ if(w && w.name && !seen[w.name]){ seen[w.name] = 1; var m = SPOTS.find(function(x){ return x.id === w.spot; }); out.push({ id:w.id, name:w.name, grp:"之前收藏", sub:(m ? m.name : "") + "・" + (w.kind || "") }); } });   // 舊收藏相容：名稱不重複的才另列
+  return out;
+}
 function showPlanForm(){
   var sp = planSpot(), v = $("bookPlanView");
-  if(!planState.picks) planState.picks = wishes.map(function(w){ return w.id; });
-  if(!wishes.length) planState.recommend = true;
+  var opts = planOpts(sp);
+  if(!planState.picks){ planState.picks = opts.filter(function(o){ return wishes.some(function(w){ return w.id === o.id || w.name === o.name; }); }).map(function(o){ return o.id; }); if(!planState.picks.length) planState.recommend = true; }   // 舊收藏帶入為預設勾選
   $("bookMain").hidden = true; v.hidden = false;
   var F = planState.f;
   v.innerHTML = '<button type="button" class="back" id="planBack">← 回到集章冊</button>' +
     '<h3 id="planTitle" tabindex="-1">規劃一場活動</h3>' +
     '<p class="hint">公司、學校、社團、親子團體都可以。先整理想詢問的內容；不確定的欄位可以留白，會寫成「尚未確定」。</p>' +
     "<label>材料</label><p style=\"margin:0;font-size:14px\">" + sp.name + "</p>" +
-    "<label>想詢問的作品</label><ul class=\"picks\">" +
-      wishes.map(function(w){ var m = SPOTS.find(function(x){ return x.id === w.spot; });
-        return '<li><label><input type="checkbox" data-pick="' + esc(w.id) + '"' + (planState.picks.indexOf(w.id) >= 0 ? " checked" : "") + ">" + esc(w.name) + "<small>（" + (m ? m.name : "") + "・" + esc(w.kind) + "）</small></label></li>"; }).join("") +
-      '<li><label><input type="checkbox" id="planRec"' + (planState.recommend ? " checked" : "") + ">請協助推薦作品</label></li></ul>" +
-    (wishes.length ? "" : '<p class="hint">集章冊還沒有收藏，也可以先請我們推薦。</p>') +
+    "<label>想了解的作品（可複選）</label>" +
+      ["手作體驗", "商品／材料包", "之前收藏"].map(function(g){ var L = opts.filter(function(o){ return o.grp === g; }); if(!L.length) return "";
+        return '<p class="pick-grp">' + g + '</p><ul class="picks">' + L.map(function(o){ return '<li><label><input type="checkbox" data-pick="' + esc(o.id) + '" data-name="' + esc(o.name) + '"' + (planState.picks.indexOf(o.id) >= 0 ? " checked" : "") + ">" + esc(o.name) + (o.sub ? "<small>（" + esc(o.sub) + "）</small>" : "") + "</label></li>"; }).join("") + "</ul>"; }).join("") +
+      '<ul class="picks"><li><label><input type="checkbox" id="planRec"' + (planState.recommend ? " checked" : "") + ">請協助推薦</label></li></ul>" +
     '<label for="planPeople">活動人數</label><input type="text" id="planPeople" placeholder="例：約 40 人；不確定可留白" value="' + esc(F.people) + '">' +
     '<label for="planDate">希望日期</label><input type="text" id="planDate" placeholder="例：12 月中；不確定可留白" value="' + esc(F.date) + '">' +
     '<label for="planPlace">地點</label><input type="text" id="planPlace" placeholder="例：台北；不確定可留白" value="' + esc(F.place) + '">' +
@@ -1729,7 +1738,7 @@ function readPlan(){
 }
 function planText(){
   var sp = planSpot(), F = planState.f, u = function(x){ return x || "尚未確定"; };
-  var names = wishes.filter(function(w){ return planState.picks.indexOf(w.id) >= 0; }).map(function(w){ return w.name; });
+  var names = []; planOpts(sp).forEach(function(o){ if(planState.picks.indexOf(o.id) >= 0 && names.indexOf(o.name) < 0) names.push(o.name); });
   if(planState.recommend || !names.length) names.push("請協助推薦");
   return ["【材料小島｜" + sp.name + "】活動詢問", "材料：" + sp.name, "想詢問的作品：" + names.join("、"),
     "活動人數：" + u(F.people), "希望日期：" + u(F.date), "地點：" + u(F.place), "預算想法：" + u(F.budget)].concat(F.note ? ["補充：" + F.note] : []).join("\n");
@@ -3791,6 +3800,7 @@ function hsEnd(){   // 單島結尾：先留下感受，再給三個選擇
   $("hsFilmPlay").hidden = true;
   if(hs.s.id === "hub"){ try{ localStorage.setItem("wl-hub-story", "1"); }catch(_){} hubRoom(); return; }   // 故事播完回到工作室內景，讓訪客自己選下一步
   clearTimeout(hs.timer); var fromMore = hs.i === -2; hs.i = hs.S.scenes.length; var last = hs.S.scenes[hs.S.scenes.length - 1];
+  $("hsStage").classList.remove("vid"); $("hs").classList.remove("vidmode"); if(vd){ vd.controls = false; vd.hidden = true; } $("hs").classList.toggle("center", !fromMore && !!last.center);   // 播放中按「看結尾」：先清掉影片狀態，結尾樣式與正常播完一致（11/28）
   $("hsStage").classList.add("off"); $("hs").classList.add("ending"); if(!fromMore && $("hsSub").textContent !== last.sub.replace(/\n/g, "")) hsSub(last.sub);
   var im = hs.S.impact; $("hsImpact").hidden = !im; if(im){ $("hsImpF").textContent = im.fact || ""; $("hsImpF").hidden = !im.fact; $("hsImpS").textContent = im.src || ""; $("hsImpS").hidden = !im.src; $("hsImpO").textContent = im.ours || ""; $("hsImpO").hidden = !im.ours; $("hsImpact").classList.toggle("solo", !im.fact); }   // 影響數字（Apple 11/23）
   $("hsMore").hidden = hs.moreSeen || !hs.S.more; $("hsWs").href = finderView("activities", hs.s); $("hsWorks").href = finderView("gifts", hs.s); 
