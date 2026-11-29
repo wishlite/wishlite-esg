@@ -697,6 +697,14 @@ a{color:var(--moss)}
 .hs-end button{height:50px;border-radius:999px;font-size:16px;font-weight:600;cursor:pointer;border:1px solid rgba(255,253,248,.6);background:rgba(255,253,248,.14);color:#fff}
 .hs-end button.main{background:#fffdf8;color:#3d5a3e;border-color:#fffdf8}
 .hs-lite{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.hs-lite > *{white-space:nowrap}.hs-end .hs-lite .hs-link{display:inline-flex;align-items:center;height:40px;padding:0 16px;font-size:14px;font-weight:600;background:rgba(255,253,248,.1);border:1px solid rgba(255,253,248,.55);border-radius:999px;color:#fffdf8;text-decoration:none}
+.hs-end [hidden]{display:none!important}
+.hs-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:-2px}
+.hs-end .hs-nav button{height:34px;padding:0 4px;background:none;border:0;border-radius:0;font-size:14px;font-weight:600;color:#fffdf8;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,253,248,.55)}
+.hs-join{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:8px;border-top:1px solid rgba(255,253,248,.28)}
+.hs-links{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 18px;margin:0}
+.hs-end .hs-links .hs-link{display:inline-flex;align-items:center;height:34px;font-size:14px;font-weight:600;color:#fffdf8;text-decoration:none;white-space:nowrap}
+.hs-end .hs-join button{height:40px;padding:0 20px;font-size:14px;font-weight:600;background:transparent;border:1px solid rgba(255,253,248,.75);border-radius:999px;color:#fffdf8}
+@media (max-height:700px){.hs-end{gap:8px}.hs-end .hs-nav button,.hs-end .hs-links .hs-link{height:30px}.hs-end .hs-join button{height:36px}.hs-join{padding-top:6px;gap:4px}}   /* 矮螢幕（375×667）：片尾入口區收緊，讓小森與字幕不被擠到重疊 */
 .hs-end .hs-lite button{height:40px;flex:0 1 auto;padding:0 16px;font-size:14px;font-weight:600;background:rgba(255,253,248,.1);border:1px solid rgba(255,253,248,.55);border-radius:999px;color:#fffdf8}
 .hs-demo{position:absolute;right:10px;top:10px;z-index:3;font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(43,43,43,.55);color:#fff}
 .hs.under > :not(.hs-bg){display:none}.hs-under .expop{z-index:31}
@@ -935,7 +943,7 @@ a{color:var(--moss)}
     <img class="hs-sen" id="hsSen" alt="">
     <p class="hs-sub" id="hsSub" aria-live="polite"></p>
     <div class="hs-bar"><button type="button" class="hs-btn hs-prev" id="hsPrev" aria-label="上一句">‹</button><button type="button" class="hs-btn hs-pause" id="hsPause" aria-label="暫停" hidden>❚❚</button><div class="hs-dots" id="hsDots"></div><button type="button" class="hs-btn hs-next" id="hsNext" aria-live="polite">下一步 ›</button></div>
-    <div class="hs-end" id="hsEnd"><div class="hs-impact" id="hsImpact" hidden><p class="f" id="hsImpF"></p><small id="hsImpS"></small><p class="o" id="hsImpO"></p></div><button type="button" class="main" id="hsOther">前往其他島</button><div class="hs-lite"><button type="button" id="hsMore">靠近看看殼的紋路</button><a id="hsWs" class="hs-link" href="#" target="_blank" rel="noopener">看看手作體驗 ↗</a><a id="hsWorks" class="hs-link" href="#" target="_blank" rel="noopener">看看商品介紹 ↗</a><button type="button" id="hsPlan">想辦一場活動？</button></div></div>
+    <div class="hs-end" id="hsEnd"><div class="hs-impact" id="hsImpact" hidden><p class="f" id="hsImpF"></p><small id="hsImpS"></small><p class="o" id="hsImpO"></p></div><button type="button" class="main" id="hsOther">前往其他島</button><div class="hs-nav"><button type="button" id="hsMap">打開地圖，自己選</button><button type="button" id="hsMore">靠近看看殼的紋路</button></div><div class="hs-join"><p class="hs-links"><a id="hsWs" class="hs-link" href="#" target="_blank" rel="noopener">看看手作體驗 ↗</a><a id="hsWorks" class="hs-link" href="#" target="_blank" rel="noopener">看禮品與材料包 ↗</a></p><button type="button" id="hsPlan">整理活動需求</button></div></div>
   </div>
 
   <div class="reveal" id="reveal" inert aria-hidden="true" role="group" aria-label="材料小探索">
@@ -2817,12 +2825,16 @@ function nbExplore(){ if(!exp) return; var sc = SCENES[exp.s.id], h = sc.props[0
   sc.props.slice(1).forEach(function(p){ more.push([p.title, function(){ var m = exMesh(p.id); if(m) exGo(m); }]); });
   more.push(["島嶼介紹", function(){ exToCard(); }]);
   nbShow(h.title, function(){ var m = exMesh(h.id); if(m) exGo(m); }, more, "ex"); }
+function nextPick(s){   // 下一站推薦（片尾與島上提示共用）：照導覽順序找下一座還沒蓋章的島；都去過回傳 -1
+  var i0 = SPOTS.indexOf(s), N2 = SPOTS.length;
+  for(var k = 1; k <= N2; k++){ var j = (i0 + k) % N2; if(!seen[SPOTS[j].id]) return j; }
+  return -1;
+}
 function nextIslandGuide(s){   // 下一站：推薦一座還沒去過的島（沿用導覽順序），也能打開地圖自己選；全部逛過就只開地圖（Apple 11/09 02:51）
-  var i0 = SPOTS.indexOf(s), N2 = SPOTS.length, nx = -1;
-  for(var k = 1; k <= N2; k++){ var j = (i0 + k) % N2; if(!seen[SPOTS[j].id]){ nx = j; break; } }
+  var nx = nextPick(s);
   var openMap = function(){ nbHide("next"); $("listBtn").click(); };
   if(nx < 0){ var home = function(){ nbHide("next"); openEnd(); };   // 七座島都走完：明確邀請回 Wishlite 總部坐坐（Apple 11/12 00:12）
-    nbShow("跟小森回總部", home, [["打開地圖", openMap]], "next", "七座材料島都走完了！回 Wishlite 總部坐坐吧。"); say("七座材料島都走完了！回 Wishlite 總部坐坐吧。"); return; }
+    nbShow("跟小森回工作室", home, [["打開地圖", openMap]], "next", "七座材料島都走完了！回 Wishlite 總部坐坐吧。"); say("七座材料島都走完了！回 Wishlite 總部坐坐吧。"); return; }
   var t = SPOTS[nx];
   nbShow("跟小森去" + t.name + "島", function(){ nbHide("next"); openSpot(nx, "explore"); }, [["打開地圖，自己選", openMap]], "next", "下一站，想看看哪一種材料？");
   say("下一站，想看看哪一種材料？");
@@ -3807,6 +3819,7 @@ function hsArm(){ clearTimeout(hs.timer); if(hs.paused || hs.i < 0) return; var 
   var inAct = nx && nx.act === sc.act; if(!inAct) return;   // 同一幕內字幕自動接續；不自動跨幕，幕與幕之間由訪客按「下一幕」
   hs.timer = setTimeout(function(){ hsGo(hs.i + 1); }, 1400 + Array.from(sc.sub).length*60); }   // 沒有聲音，畫面要緊湊連貫：一句約 20 字停 2.6 秒（Apple 11/10 14:45）
 function hsActStart(a){ var L = hs.S.scenes; for(var k = 0; k < L.length; k++) if(L[k].act === a) return k; return L.length; }
+var GIFT_EMPTY = { natural:1 };   // 官網「依材料找」禮品為 0 筆的材料：片尾先不放禮品連結（11/29 核對；原因另查，表單材料包照常）
 function hsEnd(){   // 單島結尾：先留下感受，再給三個選擇
   var vd = $("hsStage").querySelector(".hs-vid"); if(vd) vd.pause();
   $("hsFilmPlay").hidden = true;
@@ -3815,7 +3828,8 @@ function hsEnd(){   // 單島結尾：先留下感受，再給三個選擇
   $("hsStage").classList.remove("vid"); $("hs").classList.remove("vidmode"); if(vd){ vd.controls = false; vd.hidden = true; } $("hs").classList.toggle("center", !fromMore && !!last.center);   // 播放中按「看結尾」：先清掉影片狀態，結尾樣式與正常播完一致（11/28）
   $("hsStage").classList.add("off"); $("hs").classList.add("ending"); if(!fromMore && $("hsSub").textContent !== last.sub.replace(/\n/g, "")) hsSub(last.sub);
   var im = hs.S.impact; $("hsImpact").hidden = !im; if(im){ $("hsImpF").textContent = im.fact || ""; $("hsImpF").hidden = !im.fact; $("hsImpS").textContent = im.src || ""; $("hsImpS").hidden = !im.src; $("hsImpO").textContent = im.ours || ""; $("hsImpO").hidden = !im.ours; $("hsImpact").classList.toggle("solo", !im.fact); }   // 影響數字（Apple 11/23）
-  $("hsMore").hidden = hs.moreSeen || !hs.S.more; $("hsWs").href = finderView("activities", hs.s); $("hsWorks").href = finderView("gifts", hs.s); 
+  $("hsMore").hidden = hs.moreSeen || !hs.S.more; $("hsWs").href = finderView("activities", hs.s); $("hsWorks").href = finderView("gifts", hs.s); $("hsWorks").hidden = !!GIFT_EMPTY[hs.s.id];
+  var nx = nextPick(hs.s); $("hsOther").textContent = nx >= 0 ? "跟小森去" + SPOTS[nx].name + "島" : "跟小森回工作室";   // 片尾直接寫出下一站（R2，11/29）
   $("hsEnd").classList.add("on"); hsEndFit(); var sn = $("hsSen"); if(!sn.complete) sn.addEventListener("load", hsEndFit, { once:true }); setTimeout(hsEndFit, 700); say("接下來想去哪裡？");
 }
 function hsEndFit(){   // 片尾配置：量結尾區（數字卡＋按鈕）頂端，小森站在它上方，對話泡泡再往上；空間不夠時小森等比縮小（最小 64px 寬）
@@ -3847,7 +3861,9 @@ $("hsPause").addEventListener("click", function(){ if(!hs) return; hs.paused = !
 $("hsMore").addEventListener("click", function(){ if(hs) hsMore(); });
 ["hsWs", "hsWorks"].forEach(function(id){ $(id).addEventListener("click", function(){ if(hs){ clearTimeout(hs.timer); hs.paused = true; } }); });   // 工作坊／成品都連到官網「依材料找」對應頁，不在島上列出（Apple 11/09 03:30）
 $("hsPlan").addEventListener("click", function(){ var s = hs && hs.s; track("plan_open", { from:"island_end" }); hsClose(function(){ openPlan(s); }); });   // Apple 11/23：每座島結尾的活動詢問捷徑（不限公司，學校、社團、親子都可），打開詢問表單並帶入這座島的材料
-$("hsOther").addEventListener("click", function(){ hsClose(function(){ var s = exp && exp.s; if(s) s._houseOut = true; exPopClose(); if(exp) exp.leftHouse = false; if(s) nextIslandGuide(s); }); });   // 直接走出小屋並開下一站選擇，不必回島上再按一次
+function hsLeave(then){ hsClose(function(){ var s = exp && exp.s; if(s) s._houseOut = true; exPopClose(); if(exp) exp.leftHouse = false; then(s); }); }
+$("hsOther").addEventListener("click", function(){ hsLeave(function(s){ if(!s) return; var nx = nextPick(s); if(nx >= 0) openSpot(nx, "explore"); else openEnd(); }); });   // R2：片尾一次點擊直接前往下一站；七島都到過就回工作室島（門口留「進工作室坐坐」）
+$("hsMap").addEventListener("click", function(){ hsLeave(function(){ nbHide("next"); $("listBtn").click(); }); });   // 只打開地圖，不航行、不蓋章   // 直接走出小屋並開下一站選擇，不必回島上再按一次
 $("hsX").addEventListener("click", function(){ var hub = hs && hs.s.id === "hub"; hsClose(function(){ if(hub){ $("hubPanel").hidden = true; $("hubRoom").hidden = true; $("hs").classList.remove("room", "ways"); hubBack(); } else exPopClose(); }); });
 window.__hsTour = function(){ if(!exp) return "noexp"; hsClose(); mode = "tour"; exp.st = "open"; hsOpen(SCENES[exp.s.id].props.find(function(x){ return x.id === "house"; })); return "ok"; };   // 測試：模擬「跟小森逛逛」自動播放
 window.__senXY = function(){ if(!exp || !exp.s._sen) return null; var m = exp.s._sen, v = m.localToWorld(new THREE.Vector3(0, m.userData.H*.45, 0)).project(camera); return [Math.round((v.x+1)/2*size().w), Math.round((1-v.y)/2*size().h), exp.st, rit ? rit.phase : null]; };
