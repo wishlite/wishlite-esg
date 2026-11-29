@@ -387,6 +387,7 @@ a{color:var(--moss)}
 .book .next{display:flex;flex-wrap:wrap;gap:8px}
 .book .scope{font-size:12px;color:var(--muted);line-height:1.6;margin:0 16px 16px}
 .plan-now{margin:4px 0 2px;font-size:14px;color:var(--ink)}.plan-now b{display:inline;color:var(--moss-dark)}
+.plan-zero{margin:4px 0 0;font-size:12px}.plan-zero[hidden]{display:none}
 .plan-other{margin:10px 0 2px;padding:8px 12px;border:1px solid var(--cream);border-radius:10px;background:var(--white)}.plan-other summary{cursor:pointer;font-size:13px;color:var(--moss-dark);font-weight:600}
 .po-mat .pick-grp{display:flex;align-items:center;gap:8px}.po-go{margin-left:auto;border:0;background:none;color:var(--moss-dark);text-decoration:underline;font-size:12px;cursor:pointer;padding:4px 0}
 .pick-grp{margin:10px 0 2px;font-size:12px;color:var(--moss-dark);opacity:.8;letter-spacing:.04em}
@@ -1754,24 +1755,36 @@ function pickName(spId, id){ var sp = SPOTS.find(function(x){ return x.id === sp
 function planUsed(){   // 有勾選或主動要求推薦的材料（照島的順序）；只到過、沒勾的島不算
   return SPOTS.filter(function(s){ var B = planState.by[s.id]; return B && (B.picks.length || B.rec); });
 }
+function planBox(spId, id, name, on, sub){ return '<li><label><input type="checkbox" data-pick="' + esc(id) + '" data-sp="' + esc(spId) + '" data-name="' + esc(name) + '"' + (on ? " checked" : "") + ">" + esc(name) + (sub ? "<small>（" + esc(sub) + "）</small>" : "") + "</label></li>"; }
+function planOtherHTML(sp){   // 「也選了」：其他材料的勾選；取消後即時重繪，數量與材料清單跟著變
+  var others = planUsed().filter(function(s){ return s.id !== sp.id; });
+  if(!others.length && !planState.loose.length) return '<div class="plan-other-slot"></div>';
+  return '<div class="plan-other-slot"><details class="plan-other"' + (planState._openOther ? " open" : "") + '><summary>也選了：' + others.map(function(s){ var b = planState.by[s.id]; return s.name + " " + (b.picks.length ? b.picks.length + " 項" + (b.rec ? "＋請協助推薦" : "") : "請協助推薦"); }).concat(planState.loose.length ? ["材料待確認 " + planState.loose.length + " 項"] : []).join("、") + "</summary>" +
+    others.map(function(s){ var b = planState.by[s.id]; return '<div class="po-mat"><p class="pick-grp">' + esc(s.name) + '<button type="button" class="po-go" data-go="' + s.id + '">改這個材料</button></p><ul class="picks">' + b.picks.map(function(id){ return planBox(s.id, id, pickName(s.id, id), true); }).join("") + (b.rec ? '<li><label><input type="checkbox" data-rec="' + s.id + '" checked>請協助推薦</label></li>' : "") + "</ul></div>"; }).join("") +
+    (planState.loose.length ? '<div class="po-mat"><p class="pick-grp">材料待確認</p><ul class="picks">' + planState.loose.map(function(id){ return planBox("", id, idName(id), true, "之前選過，材料待確認"); }).join("") + "</ul></div>" : "") + "</details></div>";
+}
+function planZero(){ var z = $("planZero"); if(z) z.hidden = planUsed().length > 0 || planState.loose.length > 0; }   // 零勾選提示
+function planBindOther(v, sp){
+  var slot = v.querySelector(".plan-other-slot"), det = slot.querySelector(".plan-other");
+  if(det) det.addEventListener("toggle", function(){ planState._openOther = det.open; });
+  [].forEach.call(slot.querySelectorAll("[data-go]"), function(b){ b.onclick = function(){ readPlan(); planState.spot = b.dataset.go; planState._openOther = false; savePlan(); showPlanForm(); $("planTitle").focus({ preventScroll:true }); }; });   // 回到那個材料修改
+  [].forEach.call(slot.querySelectorAll("input"), function(el){ el.addEventListener("change", function(){ readPlan(); savePlan(); var st = book.scrollTop; slot.outerHTML = planOtherHTML(sp); planBindOther(v, sp); planZero(); book.scrollTop = st; }); });
+}
 function showPlanForm(){
   var sp = planSpot(), v = $("bookPlanView");
   var opts = planFix(sp), B = planBy(sp.id);
   $("bookMain").hidden = true; v.hidden = false;
-  var F = planState.f, box = function(spId, id, name, on, sub){ return '<li><label><input type="checkbox" data-pick="' + esc(id) + '" data-sp="' + esc(spId) + '" data-name="' + esc(name) + '"' + (on ? " checked" : "") + ">" + esc(name) + (sub ? "<small>（" + esc(sub) + "）</small>" : "") + "</label></li>"; };
-  var others = planUsed().filter(function(s){ return s.id !== sp.id; });
-  var otherHTML = others.length || planState.loose.length ? '<details class="plan-other"' + (planState._openOther ? " open" : "") + '><summary>也選了：' + others.map(function(s){ var b = planState.by[s.id]; return s.name + " " + (b.picks.length ? b.picks.length + " 項" + (b.rec ? "＋請協助推薦" : "") : "請協助推薦"); }).concat(planState.loose.length ? ["材料待確認 " + planState.loose.length + " 項"] : []).join("、") + "</summary>" +
-      others.map(function(s){ var b = planState.by[s.id]; return '<div class="po-mat"><p class="pick-grp">' + esc(s.name) + '<button type="button" class="po-go" data-go="' + s.id + '">改這個材料</button></p><ul class="picks">' + b.picks.map(function(id){ return box(s.id, id, pickName(s.id, id), true); }).join("") + (b.rec ? '<li><label><input type="checkbox" data-rec="' + s.id + '" checked>請協助推薦</label></li>' : "") + "</ul></div>"; }).join("") +
-      (planState.loose.length ? '<div class="po-mat"><p class="pick-grp">材料待確認</p><ul class="picks">' + planState.loose.map(function(id){ return box("", id, idName(id), true, "之前選過，材料待確認"); }).join("") + "</ul></div>" : "") + "</details>" : "";
+  var F = planState.f;
   v.innerHTML = '<button type="button" class="back" id="planBack">← 回到集章冊</button>' +
     '<h3 id="planTitle" tabindex="-1">規劃一場活動</h3>' +
     '<p class="hint">公司、學校、社團、親子團體都可以。可以先比較幾種材料；不確定的欄位可以留白，會寫成「尚未確定」。</p>' +
     '<p class="plan-now">正在整理：<b>' + esc(sp.name) + "</b></p>" +
     "<label>想了解的作品（可複選）</label>" +
       ["手作體驗", "商品／材料包", "之前收藏"].map(function(g){ var L = opts.filter(function(o){ return o.grp === g; }); if(!L.length) return "";
-        return '<p class="pick-grp">' + g + '</p><ul class="picks">' + L.map(function(o){ return box(sp.id, o.id, o.name, B.picks.indexOf(o.id) >= 0, o.sub); }).join("") + "</ul>"; }).join("") +
+        return '<p class="pick-grp">' + g + '</p><ul class="picks">' + L.map(function(o){ return planBox(sp.id, o.id, o.name, B.picks.indexOf(o.id) >= 0, o.sub); }).join("") + "</ul>"; }).join("") +
       '<ul class="picks"><li><label><input type="checkbox" id="planRec"' + (B.rec ? " checked" : "") + ">請協助推薦</label></li></ul>" +
-    otherHTML +
+      '<p class="hint plan-zero" id="planZero" hidden>未選作品時，摘要會以目前材料請我們推薦。</p>' +
+    planOtherHTML(sp) +
     '<label for="planPeople">活動人數</label><input type="text" id="planPeople" placeholder="例：約 40 人；不確定可留白" value="' + esc(F.people) + '">' +
     '<label for="planDate">希望日期</label><input type="text" id="planDate" placeholder="例：12 月中；不確定可留白" value="' + esc(F.date) + '">' +
     '<label for="planPlace">地點</label><input type="text" id="planPlace" placeholder="例：台北；不確定可留白" value="' + esc(F.place) + '">' +
@@ -1780,10 +1793,9 @@ function showPlanForm(){
     '<div class="acts"><button type="button" class="btn solid" id="planMake">整理詢問摘要</button><button type="button" class="btn" id="planCancel">取消</button></div>';
   $("planBack").onclick = $("planCancel").onclick = closePlan;
   $("planMake").onclick = function(){ readPlan(); planState._openOther = false; showPlanSummary(); };
-  [].forEach.call(v.querySelectorAll("[data-go]"), function(b){ b.onclick = function(){ readPlan(); planState.spot = b.dataset.go; planState._openOther = false; savePlan(); showPlanForm(); $("planTitle").focus({ preventScroll:true }); }; });   // 回到那個材料修改
-  var det = v.querySelector(".plan-other"); if(det) det.addEventListener("toggle", function(){ planState._openOther = det.open; });
   planState.view = "form"; savePlan();
-  [].forEach.call(v.querySelectorAll("input,textarea"), function(el){ el.addEventListener(el.type === "checkbox" ? "change" : "input", function(){ readPlan(); savePlan(); }); });
+  [].forEach.call(v.querySelectorAll("input,textarea"), function(el){ if(el.closest(".plan-other-slot")) return; el.addEventListener(el.type === "checkbox" ? "change" : "input", function(){ readPlan(); savePlan(); if(el.type === "checkbox") planZero(); }); });
+  planBindOther(v, sp); planZero();
   book.scrollTop = 0;
 }
 function readPlan(){   // 只更新畫面上出現的材料；沒出現的材料原樣保留，不會被清掉
@@ -3675,11 +3687,13 @@ function ready(){
   if(isReady) return; isReady = true;
   if(GL && !sailBoat) sailBoat = makeSailBoat();   // 一打開就先載新版帆船，出發時直接用
   $("loading").classList.add("done");
+  if(planRestorable()){ intro.hidden = false; chips.hidden = false; restorePlan(); return; }   // R2b 補修：有可還原的詢問就先只顯示詢問，不同時啟動開場、地點清單或依網址自動航行（資料全保留）
   if(!location.hash.slice(1) && GL) openingShow();
-  fromHash(); restorePlan();
+  fromHash();
 }
+function planRestorable(){ return !!(planState.view && planState.at && Date.now() - planState.at <= 6*3600*1000); }
 function restorePlan(){
-  if(!planState.view || !planState.at || Date.now() - planState.at > 6*3600*1000) return;
+  if(!planRestorable()) return;
   var view = planState.view; openBook(); showPlanForm(); if(view === "summary") showPlanSummary();
 }
 function goEarth(){   // 回到地球：先關小屋、窄條、卡片，再回全景（Apple 11/24：瀏覽者找不到回上一頁）
