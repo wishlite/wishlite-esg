@@ -1035,7 +1035,7 @@ var SPOTS = [
   { id:"natural", pier:[.420, .866], ritual:{ say:"這些自然素材，還能變成什麼呢？", wear:"穿上自然素材裝備", fx:"leaves", walk:.3, wave:true, spin:true, depth:[0.44, 0.54], v2:true, shell:[0.6515, 0.7734, 0.9545, 0.9828] }, showcase:true, theater:["img/ch7-natural-v2.jpg", "材料小劇場：落葉變成葉脈，再做成透光的葉脈作品"], finder:"natural", body3d:"img/v2-isl-natural.webp", plaza:0.54, brief:"椰殼、乾燥花、葉脈與藤圈，湊在一起，剛好有故事。", name:"自然素材", line:"大自然的零碎，我們的寶貝。",
     img:"img/ch7-natural.jpg", obj:"img/obj-natural.webp", sen:"img/sen-natural.webp", alt:"半顆椰子殼、一小束乾燥花、一片葉脈與一個藤圈",
     body:"<p>椰殼、乾燥花、葉脈與藤圈。依作品實際用到的材料，歸在這一類。</p>",
-    ws:[["葉脈時光書籤", 409, "", "img/work-natural-bookmark.webp", ["img/work-natural-bookmark-compare.webp"]], ["蜂蠟護唇膏", 378, "", "img/work-natural-lipbalm.webp"]],
+    ws:[["葉脈拾光書籤", 432, "照片為葉脈材料；完成作品照片待補。", "img/natural-leafvein-plate.webp", ["img/work-natural-bookmark-compare.webp"]], ["蜂蠟護唇膏", 378, "", "img/work-natural-lipbalm.webp"]],
     kits:[["葉脈拾光打卡框｜DIY 材料包", 478, "img/kit-natural-leafframe.webp"], ["蜂蠟護唇膏 DIY 材料包", NOTION + "DIY-6eaf63bf66b341e59501614014aded71", "img/kit-natural-lipbalm.webp"]],
     gifts:[["椰殼香氛蠟燭", NOTION + "32570427468181c4ab5df639a5d02e72", "img/gift-natural-candle.webp"]], pending:"自然素材的完整說明，待 Apple 提供確認版內容。" }
 ];
@@ -1703,7 +1703,7 @@ function openPlan(s){
 function planSpot(){ return SPOTS.find(function(x){ return x.id === planState.spot; }) || SPOTS[2]; }
 function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
 // 活動表單暫不顯示的選項（11/29 核對）：資料衝突或供應資訊待確認，待 Apple 確認後再開放；島上其他畫面不受影響
-var PLAN_HOLD = { denim:["牛仔褲字母掛飾 DIY 材料包"], natural:["葉脈時光書籤", "椰殼香氛蠟燭"] };
+var PLAN_HOLD = { denim:["牛仔褲字母掛飾 DIY 材料包"], natural:["椰殼香氛蠟燭"] };
 function planHeld(n){ return Object.keys(PLAN_HOLD).some(function(k){ return PLAN_HOLD[k].indexOf(n) >= 0; }); }
 function planOpts(sp){   // 作品選項：取這座島現有可詢問的體驗、材料包、禮品；同名只留一次（11/28，不再依賴收藏）
   var seen = {}, out = [], add = function(list, grp){ (list || []).forEach(function(x){ var n = x && typeof x[0] === "string" ? x[0].trim() : ""; if(!n || seen[n] || planHeld(n)) return; seen[n] = 1; out.push({ id:"opt:" + sp.id + ":" + n, name:n, grp:grp }); }); };
@@ -2628,7 +2628,7 @@ var SCENE_DECO = {   // 島上小物＝小發現：換好裝以後可以點，�
           { hit:[.105, .415, .11, .07], stand:[.24, .49], title:"馬賽克杯墊", photo:"img/work-board-coaster.webp", text:"再生板材再加上馬賽克拼貼，就成了杯墊。" } ],   // 捷綠木島：小物畫在小屋圖裡，用看不見的點擊範圍
   natural:[ { img:"img/v2-deco-natural-basket.webp", at:[.52, .37], w:.09, title:"松果與乾燥花", photo:"img/v2-story-natural-r1.webp", text:"一片落葉、一顆松果、一束花草，都是大自然給的材料。" },
             { img:"img/v2-deco-natural-jar.webp", at:[.80, .565], w:.065, title:"浸泡中的葉子", photo:"img/v2-story-natural-r3.webp", text:"把桂花葉浸泡、整理，再慢慢去除葉肉。" },
-            { img:"img/v2-deco-natural-bookmarks.webp", at:[.73, .66], w:.085, title:"葉脈書籤", photo:"img/work-natural-bookmark.webp", text:"留下來的葉脈染上顏色，就成了葉脈時光書籤。" } ] };
+            { img:"img/v2-deco-natural-bookmarks.webp", at:[.73, .66], w:.085, title:"葉脈的紋路", photo:"img/natural-leafvein-hand.webp", note:"葉脈材料", text:"葉片經過整理，留下細緻的葉脈；對著光看，每一條紋路都很清楚。" } ] };
 var FOUND = {}; try{ FOUND = JSON.parse(store("wl-island-found") || "{}") || {}; }catch(_){ FOUND = {}; }
 function foundHas(id, k){ return !!(FOUND[id] && FOUND[id].indexOf(k) >= 0); }
 function foundAdd(id, k){ var a = FOUND[id] = FOUND[id] || []; if(a.indexOf(k) < 0){ a.push(k); store("wl-island-found", JSON.stringify(FOUND)); try{ renderBook(); }catch(_){} return true; } return false; }
@@ -2889,7 +2889,7 @@ var GUIDE = {   // 走進小屋先看導覽：這裡是什麼地方、材料怎�
   caps:"海龜屋的工作台上，瓶蓋依顏色分好、剪成小碎片。碎片加熱、壓進模型裡，就變成一隻隻彩色小海龜。",
   diaper:"溫室裡暖暖的，紙纖做的小地球排在架上，有幾顆已經冒出嫩芽。NG 尿布裡的紙纖，可以做成種子地球、地球生命樹，或紙漿畫冰箱貼。",
   board:"這間小屋是用回收塑膠再生板材蓋的。養樂多瓶和保麗龍都是 PS 材質，打碎、造粒後壓成板材，再切成小片，就能拼成馬賽克杯墊和星球燈。",
-  natural:"樹屋裡掛滿乾燥花和葉脈，窗邊放著椰殼和藤圈。撿來的自然素材，可以做成葉脈時光書籤，也能用蜂蠟做成護唇膏。",
+  natural:"樹屋裡掛滿乾燥花和葉脈，窗邊放著椰殼和藤圈。撿來的自然素材，可以做成葉脈拾光書籤，也能用蜂蠟做成護唇膏。",
   oyster:"屋頂鋪著一片片牡蠣殼，桌上有殼粉、碎殼和做好的擴香石。吃完的牡蠣殼洗淨、敲碎、磨成粉，就能變成新的材料。" };
 var WORK_LINE = { "牡蠣殼多肉盆栽":"替桌上的小綠意，添一個新家。", "海洋風擴香石":"把一點海的模樣，留在日常。", "水晶許願擴香石":"替自己的小心願，留個位置。",
   "咖啡渣發財香牌":"掛在喜歡的角落，添一點好心情。", "咖啡渣香氛燈":"替晚上的小角落，留一盞暖光。", "咖啡渣小海龜肌理畫":"把一隻小海龜，留在每天看得見的地方。", "咖啡渣擴香石":"挑個喜歡的位置，放上一點香氣。",
@@ -2897,7 +2897,7 @@ var WORK_LINE = { "牡蠣殼多肉盆栽":"替桌上的小綠意，添一個新�
   "地球種子":"把一顆小地球，帶進日常。", "地球生命樹":"替心裡喜歡的那棵樹，留個位置。", "地球紙漿畫冰箱貼":"把自己的小地球，貼在每天經過的地方。",
   "瓶蓋小海龜工作坊":"挑一組喜歡的顏色，讓小海龜陪你出門。",
   "馬賽克杯墊":"把喜歡的排列，放在杯子底下。", "馬賽克星球燈":"替夜晚留一點光，也留一點自己的喜歡。",
-  "葉脈時光書籤":"替讀到的那一頁，留一片葉子的紋路。", "蜂蠟護唇膏":"隨身的小包裡，放一支自己做的護唇膏。" };   // 六島短句：Apple 11/08 13:53 提供正式版（Tony 整理）   // 生活短句：Apple 11/07 23:49 確認
+  "葉脈拾光書籤":"替讀到的那一頁，留一片葉子的紋路。", "蜂蠟護唇膏":"隨身的小包裡，放一支自己做的護唇膏。" };   // 六島短句：Apple 11/08 13:53 提供正式版（Tony 整理）   // 生活短句：Apple 11/07 23:49 確認
 // 換裝提示剪短，只留「點點○○」（Apple 11/11 21:16）
 var TAP = {   // 各島：點材料拿起即變身 → 箭頭邀請進屋 → 材料轉變圖 → 真實作品（六島文字：Apple 11/08 13:53 正式版）
   oyster:{ tip:"牡蠣殼", title:"從一枚殼，到生活裡的小物。", cap:"牡蠣殼經過整理與研磨，再搭配其他材料，做成生活裡的小物。", steps:["原殼", "碎料與細粉", "成品"] },
@@ -2906,7 +2906,7 @@ var TAP = {   // 各島：點材料拿起即變身 → 箭頭邀請進屋 → �
   diaper:{ tip:"紙纖", say:"這團紙纖，竟然來自 NG 尿布！", invite:"進屋看看，尿布還能變成什麼！", title:"從一片 NG 尿布，到掌心的小地球。", cap:"NG 尿布裡的紙纖經過整理，再搭配其他材料，做成不同模樣的作品。", steps:["NG 尿布", "紙纖", "種子地球"] },
   caps:{ tip:"瓶蓋", say:"這些瓶蓋，還能變成什麼呢？", invite:"進屋看看，瓶蓋怎麼變成小海龜。", title:"熟悉的瓶蓋，變成掌心的小海龜。", cap:"回收瓶蓋經過分類、清潔與破碎，再製成小海龜。", steps:["回收瓶蓋", "分色碎片", "小海龜"] },
   board:{ tip:"養樂多瓶", say:"喝完的養樂多瓶，還能變成什麼呢？", invite:"進屋看看，回收塑膠怎麼變成板材。", title:"從回收塑膠，到生活裡的新位置。", cap:"養樂多瓶、保麗龍等回收塑膠，經過分類與再製，成為捷綠木再生板材，再運用到生活作品裡。", src:"材料來源｜捷綠盟科技股份有限公司", steps:["養樂多瓶與保麗龍", "塑膠碎片", "再生塑膠粒", "捷綠木再生板材"] },
-  natural:{ tip:"葉子", say:"靠近看看，葉子裡藏著細細的紋路。", invite:"進屋看看，自然素材能留下什麼。", title:"把一點自然，留在日常。", stepsHead:"一片葉子的旅行", cap:"葉片經過整理，留下細緻的葉脈，成為陪你閱讀的書籤。", worksLead:"自然素材，還有這些日常用法。", steps:["新鮮綠葉", "葉脈", "葉脈時光書籤"] } };
+  natural:{ tip:"葉子", say:"靠近看看，葉子裡藏著細細的紋路。", invite:"進屋看看，自然素材能留下什麼。", title:"把一點自然，留在日常。", stepsHead:"一片葉子的旅行", cap:"葉片經過整理，留下細緻的葉脈，成為陪你閱讀的書籤。", worksLead:"自然素材，還有這些日常用法。", steps:["新鮮綠葉", "葉脈", "葉脈拾光書籤"] } };
 SPOTS.forEach(function(s){ var T = TAP[s.id]; if(!T || !s.ritual) return; s.ritual.tap = true; if(T.say) s.ritual.say = T.say; if(T.invite) s.ritual.invite = T.invite; });
 function STEP_NAMES_OF(s){ return (TAP[s.id] && TAP[s.id].steps) || []; }
 function STEPS_HTML(s){   // 手機：轉變階段分格左右滑，露出下一格圖片一角，標籤固定顯示目前這格；桌機：完整橫圖
@@ -3702,7 +3702,7 @@ var STORY = {
     impact:{ ours:"一片落葉、一顆松果、一束花草，\n都是大自然給的材料。\n在 Wishlite 已經有約 1,500 人次，\n把它們變成新的作品。" },   // Apple 11/23 定：自然素材不放公開數據，只放參與人次約 1500
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/natural-material-story.mp4", poster:"video/natural-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
-    { act:1, img:"img/work-natural-bookmark.webp", cover:true, at:"48% 42%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈時光書籤", sub:"把土地的記憶封存在書籤裡，\n陪伴日常的每一次閱讀。" },
+    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈材料", sub:"把土地的記憶封存在書籤裡，\n陪伴日常的每一次閱讀。" },
     { act:1, clear:true, center:true, sub:"下次出門，看看路邊的植物吧！\n你可能會發現以前沒注意的細節喔！" } ] },
   oyster:{ place:"牡蠣殼小屋", sen:"img/sen-oyster-holding-shell.webp", manualNext:true,
     impact:{ fact:"台灣每年平均產生約 16 萬公噸廢棄牡蠣殼，\n其中約 2.3 萬公噸沒有被妥善處理。", src:"資料來源：農委會（今農業部）2007–2019 年廢棄物統計", ours:"在 Wishlite，已經有約 2,000 人次\n親手讓牡蠣殼變成新的作品。" },   // Apple 11/23 定：公開數據用農委會版本，參與人次約 2000
