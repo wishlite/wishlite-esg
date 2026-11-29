@@ -799,6 +799,8 @@ a{color:var(--moss)}
 .hs.center .hs-sen{left:calc(50% - 56px);bottom:auto;top:54%;width:112px}
 .hs.ending.center.fit .hs-sen{top:var(--senTop);width:var(--senW);left:calc(50% - var(--senW) / 2)}   /* 11/29 片尾：小森放在數字卡上方、對話放在小森上方，依結尾區實際高度計算，不互相遮擋 */
 .hs.ending.center.fit .hs-sub{top:var(--subTop);transform:translate(-50%,0)}
+.hs.ending.fit:not(.center) .hs-sen{top:var(--senTop);bottom:auto;width:var(--senW)}   /* 延伸觀察看完回片尾：維持左下小森＋字幕版面，整組移到數字卡上方（11/29） */
+.hs.ending.fit:not(.center) .hs-sub{top:var(--subTop);bottom:auto}
 .hs.center .hs-sub{left:50%;right:auto;bottom:auto;top:calc(54% - 18px);transform:translate(-50%,-100%);width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:24px;background:#fffdf8;color:#3d5a3e;text-align:center;text-shadow:none;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 2px rgba(196,154,60,.5)}
 .hs.center .hs-sub::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;background:#fffdf8;transform:rotate(45deg);box-shadow:2px 2px 0 0 rgba(196,154,60,.5)}
 .hs-stage.wd{width:min(94vw,640px);aspect-ratio:16/7;max-height:none}   /* 橫長實拍（三盒紙漿並排）用寬圖卡 */
@@ -3812,10 +3814,14 @@ function hsEnd(){   // 單島結尾：先留下感受，再給三個選擇
   $("hsEnd").classList.add("on"); hsEndFit(); var sn = $("hsSen"); if(!sn.complete) sn.addEventListener("load", hsEndFit, { once:true }); setTimeout(hsEndFit, 700); say("接下來想去哪裡？");
 }
 function hsEndFit(){   // 片尾配置：量結尾區（數字卡＋按鈕）頂端，小森站在它上方，對話泡泡再往上；空間不夠時小森等比縮小（最小 64px 寬）
-  var h = $("hs"); if(!h.classList.contains("ending") || !h.classList.contains("center")){ h.classList.remove("fit"); return; }
+  var h = $("hs"); if(!h.classList.contains("ending")){ h.classList.remove("fit"); return; }
   var end = $("hsEnd"), sen = $("hsSen"), sub = $("hsSub"), top = $("hsBack").parentNode;
   var endTop = end.offsetTop, gap = 10, topMin = top.offsetTop + top.offsetHeight + 8;
   var ratio = sen.naturalWidth ? sen.naturalHeight / sen.naturalWidth : 1.2, subH = sub.offsetHeight;
+  if(!h.classList.contains("center")){   // 左下版面：小森（最寬 74px）和字幕底部對齊，一起站在結尾區上方
+    var w0 = Math.max(56, Math.min(74, Math.floor((endTop - gap - topMin) / ratio))), b = endTop - gap;
+    h.style.setProperty("--senW", w0 + "px"); h.style.setProperty("--senTop", (b - w0 * ratio) + "px"); h.style.setProperty("--subTop", Math.max(topMin, b - subH) + "px"); h.classList.add("fit"); return;
+  }
   var room = endTop - gap - topMin - subH - 6, w = Math.max(64, Math.min(112, Math.floor(room / ratio)));
   var senTop = endTop - gap - w * ratio, subTop = Math.max(topMin, senTop - 6 - subH);
   h.style.setProperty("--senW", w + "px"); h.style.setProperty("--senTop", senTop + "px"); h.style.setProperty("--subTop", subTop + "px"); h.classList.add("fit");
