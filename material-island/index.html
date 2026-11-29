@@ -814,6 +814,7 @@ a{color:var(--moss)}
 .hs.ending.fit:not(.center) .hs-sen{top:var(--senTop);bottom:auto;width:var(--senW)}   /* 延伸觀察看完回片尾：維持左下小森＋字幕版面，整組移到數字卡上方（11/29） */
 .hs.ending.fit:not(.center) .hs-sub{top:var(--subTop);bottom:auto}
 .hs.center .hs-sub{left:50%;right:auto;bottom:auto;top:calc(54% - 18px);transform:translate(-50%,-100%);width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:24px;background:#fffdf8;color:#3d5a3e;text-align:center;text-shadow:none;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 2px rgba(196,154,60,.5)}
+.hs.ending.center .hs-sub.tight{font-size:16px;line-height:1.55;padding:12px 18px}
 .hs.center .hs-sub::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;background:#fffdf8;transform:rotate(45deg);box-shadow:2px 2px 0 0 rgba(196,154,60,.5)}
 .hs-stage.wd{width:min(94vw,640px);aspect-ratio:16/7;max-height:none}   /* 橫長實拍（三盒紙漿並排）用寬圖卡 */
 @keyframes hsStepIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -3741,7 +3742,7 @@ var STORY = {
     { act:0, video:"video/coffee-material-story.mp4", poster:"video/coffee-material-story-poster.jpg", clickPlay:true, waitForEnd:true, sub:"" },
     { act:0, clear:true, center:true, sub:"原來，沖煮結束後，\n咖啡渣還能繼續被使用。" },
     { act:1, img:"img/v2-story-coffee-4.webp", at:"72% 52%", z0:1.3, z1:1.4, inset:["img/v2-story-coffee-3.webp", "原本的模樣"], sub:"換了模樣，\n咖啡渣也成了隨身小物的一部分。" },
-    { act:1, clear:true, center:true, sub:"下次買咖啡，帶自己的杯子吧！\n這樣就能少用一個外帶杯喔！" } ] },
+    { act:1, clear:true, center:true, sub:"咖啡喝完了，\n咖啡渣的故事還沒結束。\n先乾燥、再整理，\n它也能成為創作的材料。" } ] },
   hub:{ place:"Wishlite 工作室", acts:["回看材料","看見 Wishlite","帶回生活"], wide:true, sen:"img/sen-base.webp", more:null, scenes:[
     { act:0, img:"img/hub-desk.webp", at:"50% 42%", z0:1, z1:1.03, sub:"有些材料換了形狀，\n有些留下原本的紋路。" },
     { act:0, pair:[["img/hub-m-oyster.webp", "牡蠣殼"], ["img/case-oyster-pot.webp", "牡蠣殼盆器"], ["img/hub-m-denim.webp", "牛仔褲"], ["img/work-denim-coaster.webp", "牛仔褲杯墊"]], sub:"有些材料換了形狀，\n有些留下原本的紋路。" },
@@ -3753,37 +3754,37 @@ var STORY = {
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/denim-coaster-intro.mp4", poster:"video/denim-coaster-intro-poster.jpg", clickPlay:true, waitForEnd:true, seconds:17.5, sub:"" },
     { act:1, img:"img/work-denim-coaster.webp", at:"50% 58%", z0:1.05, z1:1.25, inset:["img/v2-story-denim-1.webp","舊牛仔褲"], note:"以工藝膠黏合固定", sub:"找找看，\n杯墊上還有哪些熟悉的牛仔褲布紋？" },
-    { act:1, clear:true, center:true, sub:"牛仔褲穿不下了？\n動手改一改，做成包包或杯墊吧！" } ] },
+    { act:1, clear:true, center:true, sub:"一圈圈的杯墊，\n原來是牛仔布條捲成的！\n衣服穿舊了，布料還能\n換個方式陪著我們。" } ] },
   diaper:{ place:"紙纖小屋", manualNext:true,
     impact:{ fact:"台灣每天約產生 1,300 公噸廢棄尿布，\n大多直接焚化或掩埋。", src:"資料來源：益鈞環科估計，2026 年", ours:"在 Wishlite，約 5,000 人次親手做過紙纖作品，\n地球種子卡也已送到超過 30,000 人次手上。" },   // Apple 11/23 定：益鈞估計；手作約 5000 人次，種子卡禮贈品超過 30000 人次
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/diaper-monster-story.mp4", poster:"video/diaper-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:33, sub:"" },
     { act:1, img:"img/work-diaper-seedearth.webp", at:"50% 50%", z0:1, z1:1, sub:"再生紙纖加上種子，\n就成了一顆種子地球。" },
-    { act:1, clear:true, center:true, sub:"紙只用了一面？\n翻過來，還能寫字畫畫喔！" } ] },
+    { act:1, clear:true, center:true, sub:"尿布裡，原來有\n紙纖、吸水樹脂和塑膠。\n我們手作用的紙纖，\n取自未使用的 NG 尿布，\n讓它變成新作品。" } ] },
   caps:{ place:"瓶蓋小屋", manualNext:true,
     impact:{ fact:"台灣海邊撿到的垃圾裡，\n塑膠瓶蓋排第二名，只輸給寶特瓶。", src:"資料來源：臺灣 ICC 海洋廢棄物監測 2015–2019（環保署引用）", ours:"在 Wishlite，已經有約 1,600 人次\n親手讓瓶蓋變成新的作品。" },   // Apple 11/23 定：ICC 淨灘數據，參與人次約 1600
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/caps-turtles-original.mp4", poster:"video/caps-bottle-turtles-poster.jpg", clickPlay:true, waitForEnd:true, seconds:24.5, sub:"" },
     { act:1, img:"img/work-caps-turtle.webp", cover:true, at:"50% 50%", z0:1, z1:1, sub:"比一比，\n這幾隻小海龜的配色有什麼不同？" },
-    { act:1, clear:true, center:true, sub:"喝完飲料，把瓶子洗乾淨，\n拆掉標籤，再分類回收。\n這樣材料就更好再利用喔！" } ] },
+    { act:1, clear:true, center:true, sub:"小海龜身上的顏色，\n原來來自回收瓶蓋！\n分色、粉碎，再重新成型，\n就有了新的模樣。" } ] },
   board:{ place:"再生板材小屋", sen:"img/rit-board-g.webp", manualNext:true,
     impact:{ fact:"全世界的塑膠，\n只有約 10% 真的被回收。", src:"資料來源：北京清華大學研究，2025 年（2022 年全球數據）", ours:"在 Wishlite，已經有約 1,000 人次\n親手讓回收塑膠板材變成新的作品。" },   // Apple 11/23 定：全球回收率 10%，參與人次約 1000
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/board-material-story-coaster.mp4", poster:"video/board-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
-    { act:1, clear:true, center:true, sub:"下次跟小森一起做好回收分類，\n這些塑膠就有機會\n變成新的東西喔！" } ] },
+    { act:1, clear:true, center:true, sub:"名字裡有「木」，這片板材\n卻是回收塑膠再製的。\n下次看一件作品，也問問它：\n你原本是什麼？" } ] },
   natural:{ place:"自然素材小屋", manualNext:true,
     impact:{ ours:"一片落葉、一顆松果、一束花草，\n都是大自然給的材料。\n在 Wishlite 已經有約 1,500 人次，\n把它們變成新的作品。" },   // Apple 11/23 定：自然素材不放公開數據，只放參與人次約 1500
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/natural-material-story.mp4", poster:"video/natural-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
     { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈材料", sub:"葉片整理後，留下細緻的紋路。\n這些葉脈，也能用來做書籤。" },
-    { act:1, clear:true, center:true, sub:"下次出門，看看路邊的植物吧！\n你可能會發現以前沒注意的細節喔！" } ] },
+    { act:1, clear:true, center:true, sub:"去掉葉肉後，\n細細的葉脈就留下來了。\n下次看看葉子，\n它們的紋路都一樣嗎？" } ] },
   oyster:{ place:"牡蠣殼小屋", sen:"img/sen-oyster-holding-shell.webp", manualNext:true,
     impact:{ fact:"台灣每年平均產生約 16 萬公噸廢棄牡蠣殼，\n其中約 2.3 萬公噸沒有被妥善處理。", src:"資料來源：農委會（今農業部）2007–2019 年廢棄物統計", ours:"在 Wishlite，已經有約 2,000 人次\n親手讓牡蠣殼變成新的作品。" },   // Apple 11/23 定：公開數據用農委會版本，參與人次約 2000
     scenes:[
     { act:0, k:"發現", video:"video/oyster-island-intro.mp4", poster:"video/oyster-island-intro-poster.jpg", clickPlay:true, waitForEnd:true, seconds:21, sub:"" },   // Apple 11/21：前兩段照片輪播換成影片（影片內容為準）；21:44 定案版 window-pot
     { act:0, k:"理解", clear:true, center:true, sub:"原來，殼換了形狀，\n也能繼續被使用。" },
     { act:1, k:"回想", img:"img/case-oyster-pot.webp", cover:true, at:"50% 45%", z0:1, z1:1.05, inset:["img/rit-oyster-shell.webp", "原本的模樣"], sub:"換了模樣，你還認得它嗎？" },
-    { act:1, k:"生活", clear:true, center:true, sub:"你看，牡蠣殼也能變成花盆！\n下次看到喜歡的小物，\n看看它是用什麼做的。\n說不定也是再生材料喔！" } ],
+    { act:1, k:"生活", clear:true, center:true, sub:"牡蠣殼磨成粉，再和\n其他材料混合，也能做成盆器。\n換了模樣，你還認得\n它原本的樣子嗎？" } ],
     acts:["看見轉變", "回到生活"], more:{ label:"靠近看看殼的紋路", list:[
       { img:"img/real-oyster-out.webp", cover:true, real:true, at:"55% 40%", z0:1.02, z1:1.12, sub:"殼的外面，\n是一層層深淺交錯的紋路。" },
       { img:"img/real-oyster-in.webp", cover:true, real:true, at:"50% 45%", z0:1.02, z1:1.1, sub:"翻過來，\n裡面是一片光滑的白。" },
@@ -3897,7 +3898,10 @@ function hsEndFit(){   // 片尾配置：量結尾區（數字卡＋按鈕）頂
     var w0 = Math.max(56, Math.min(74, Math.floor((endTop - gap - topMin) / ratio))), b = endTop - gap;
     h.style.setProperty("--senW", w0 + "px"); h.style.setProperty("--senTop", (b - w0 * ratio) + "px"); h.style.setProperty("--subTop", Math.max(topMin, b - subH) + "px"); h.classList.add("fit"); return;
   }
-  var room = endTop - gap - topMin - subH - 6, w = Math.max(64, Math.min(112, Math.floor(room / ratio)));
+  sub.classList.remove("tight"); subH = sub.offsetHeight;
+  var room = endTop - gap - topMin - subH - 6;
+  if(room / ratio < 64){ sub.classList.add("tight"); subH = sub.offsetHeight; room = endTop - gap - topMin - subH - 6; }   // 片尾對話較長、螢幕較矮：對話字級略縮（18→16px），讓小森保有最小尺寸且不重疊（11/29）
+  var w = Math.max(64, Math.min(112, Math.floor(room / ratio)));
   var senTop = endTop - gap - w * ratio, subTop = Math.max(topMin, senTop - 6 - subH);
   h.style.setProperty("--senW", w + "px"); h.style.setProperty("--senTop", senTop + "px"); h.style.setProperty("--subTop", subTop + "px"); h.classList.add("fit");
 }
