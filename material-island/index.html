@@ -797,6 +797,8 @@ a{color:var(--moss)}
 .hs-step[hidden]{display:none}
 /* 「原來……」那一幕：小森和對話框移到房間正中央，像故事的結尾（Apple 11/18 20:24） */
 .hs.center .hs-sen{left:calc(50% - 56px);bottom:auto;top:54%;width:112px}
+.hs.ending.center.fit .hs-sen{top:var(--senTop);width:var(--senW);left:calc(50% - var(--senW) / 2)}   /* 11/29 片尾：小森放在數字卡上方、對話放在小森上方，依結尾區實際高度計算，不互相遮擋 */
+.hs.ending.center.fit .hs-sub{top:var(--subTop);transform:translate(-50%,0)}
 .hs.center .hs-sub{left:50%;right:auto;bottom:auto;top:calc(54% - 18px);transform:translate(-50%,-100%);width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:24px;background:#fffdf8;color:#3d5a3e;text-align:center;text-shadow:none;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 2px rgba(196,154,60,.5)}
 .hs.center .hs-sub::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;background:#fffdf8;transform:rotate(45deg);box-shadow:2px 2px 0 0 rgba(196,154,60,.5)}
 .hs-stage.wd{width:min(94vw,640px);aspect-ratio:16/7;max-height:none}   /* 橫長實拍（三盒紙漿並排）用寬圖卡 */
@@ -1698,10 +1700,13 @@ function openPlan(s){
 }
 function planSpot(){ return SPOTS.find(function(x){ return x.id === planState.spot; }) || SPOTS[2]; }
 function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+// 活動表單暫不顯示的選項（11/29 核對）：資料衝突或供應資訊待確認，待 Apple 確認後再開放；島上其他畫面不受影響
+var PLAN_HOLD = { denim:["牛仔褲字母掛飾 DIY 材料包"], natural:["葉脈時光書籤", "椰殼香氛蠟燭"] };
+function planHeld(n){ return Object.keys(PLAN_HOLD).some(function(k){ return PLAN_HOLD[k].indexOf(n) >= 0; }); }
 function planOpts(sp){   // 作品選項：取這座島現有可詢問的體驗、材料包、禮品；同名只留一次（11/28，不再依賴收藏）
-  var seen = {}, out = [], add = function(list, grp){ (list || []).forEach(function(x){ var n = x && typeof x[0] === "string" ? x[0].trim() : ""; if(!n || seen[n]) return; seen[n] = 1; out.push({ id:"opt:" + sp.id + ":" + n, name:n, grp:grp }); }); };
+  var seen = {}, out = [], add = function(list, grp){ (list || []).forEach(function(x){ var n = x && typeof x[0] === "string" ? x[0].trim() : ""; if(!n || seen[n] || planHeld(n)) return; seen[n] = 1; out.push({ id:"opt:" + sp.id + ":" + n, name:n, grp:grp }); }); };
   add(sp.ws || sp.works, "手作體驗"); add(sp.kits, "商品／材料包"); add(sp.gifts, "商品／材料包");
-  wishes.forEach(function(w){ if(w && w.name && !seen[w.name]){ seen[w.name] = 1; var m = SPOTS.find(function(x){ return x.id === w.spot; }); out.push({ id:w.id, name:w.name, grp:"之前收藏", sub:(m ? m.name : "") + "・" + (w.kind || "") }); } });   // 舊收藏相容：名稱不重複的才另列
+  wishes.forEach(function(w){ if(w && w.name && !seen[w.name] && !planHeld(w.name)){ seen[w.name] = 1; var m = SPOTS.find(function(x){ return x.id === w.spot; }); out.push({ id:w.id, name:w.name, grp:"之前收藏", sub:(m ? m.name : "") + "・" + (w.kind || "") }); } });   // 舊收藏相容：名稱不重複的才另列
   return out;
 }
 function showPlanForm(){
@@ -3804,8 +3809,18 @@ function hsEnd(){   // 單島結尾：先留下感受，再給三個選擇
   $("hsStage").classList.add("off"); $("hs").classList.add("ending"); if(!fromMore && $("hsSub").textContent !== last.sub.replace(/\n/g, "")) hsSub(last.sub);
   var im = hs.S.impact; $("hsImpact").hidden = !im; if(im){ $("hsImpF").textContent = im.fact || ""; $("hsImpF").hidden = !im.fact; $("hsImpS").textContent = im.src || ""; $("hsImpS").hidden = !im.src; $("hsImpO").textContent = im.ours || ""; $("hsImpO").hidden = !im.ours; $("hsImpact").classList.toggle("solo", !im.fact); }   // 影響數字（Apple 11/23）
   $("hsMore").hidden = hs.moreSeen || !hs.S.more; $("hsWs").href = finderView("activities", hs.s); $("hsWorks").href = finderView("gifts", hs.s); 
-  $("hsEnd").classList.add("on"); say("接下來想去哪裡？");
+  $("hsEnd").classList.add("on"); hsEndFit(); var sn = $("hsSen"); if(!sn.complete) sn.addEventListener("load", hsEndFit, { once:true }); setTimeout(hsEndFit, 700); say("接下來想去哪裡？");
 }
+function hsEndFit(){   // 片尾配置：量結尾區（數字卡＋按鈕）頂端，小森站在它上方，對話泡泡再往上；空間不夠時小森等比縮小（最小 64px 寬）
+  var h = $("hs"); if(!h.classList.contains("ending") || !h.classList.contains("center")){ h.classList.remove("fit"); return; }
+  var end = $("hsEnd"), sen = $("hsSen"), sub = $("hsSub"), top = $("hsBack").parentNode;
+  var endTop = end.offsetTop, gap = 10, topMin = top.offsetTop + top.offsetHeight + 8;
+  var ratio = sen.naturalWidth ? sen.naturalHeight / sen.naturalWidth : 1.2, subH = sub.offsetHeight;
+  var room = endTop - gap - topMin - subH - 6, w = Math.max(64, Math.min(112, Math.floor(room / ratio)));
+  var senTop = endTop - gap - w * ratio, subTop = Math.max(topMin, senTop - 6 - subH);
+  h.style.setProperty("--senW", w + "px"); h.style.setProperty("--senTop", senTop + "px"); h.style.setProperty("--subTop", subTop + "px"); h.classList.add("fit");
+}
+window.addEventListener("resize", function(){ if(hs) hsEndFit(); });
 function hsMore(){ $("hs").classList.remove("center"); hs.moreSeen = true; $("hsEnd").classList.remove("on"); $("hs").classList.remove("ending"); [].forEach.call($("hsDots").children, function(d){ d.className = ""; }); $("hsPrev").disabled = true; $("hsNext").textContent = "看完了 ›"; $("hsNext").classList.add("show"); hsMoreGo(0); }
 function hsMoreGo(k){ clearTimeout(hs.timer); var L = hs.S.more.list; if(k >= L.length){ hs.i = -2; return; } hs.i = -2; hs.mk = k; var m = L[k]; if(hs.S.manualNext) $("hsNext").textContent = k + 1 < L.length ? "下一幕 ›" : "看完了 ›";   // 延伸觀察：真實殼面照片，幾句接續播放，可暫停
   hsShow(m); hsSub(m.sub); var dm = $("hsStage").querySelector(".hs-demo"); if(dm){ dm.hidden = false; dm.textContent = "實拍"; }
