@@ -1655,6 +1655,10 @@ function markSeen(s){
 }
 // 我的收藏：「這個我想做」，存在這個瀏覽器（localStorage）
 var wishes = []; try{ wishes = JSON.parse(store("wl-island-wish") || "[]") || []; }catch(_){ wishes = []; }
+// 舊名稱對照（11/29）：只轉換完全相同的舊名，讀取時換成新名稱與正確介紹頁；瀏覽器裡的原始收藏資料不改寫
+var NAME_ALIAS = { "葉脈時光書籤":{ name:"葉脈拾光書籤", url:"https://wishlite.com.tw/product/detail/432" } };
+function aliasId(id){ return String(id).replace(/(^|[|:])葉脈時光書籤$/, "$1葉脈拾光書籤"); }
+wishes = wishes.map(function(w){ var a = w && NAME_ALIAS[w.name]; return a ? Object.assign({}, w, { id:aliasId(w.id), name:a.name, url:a.url }) : w; });
 function wished(id){ return wishes.some(function(w){ return w.id === id; }); }
 function toggleWish(w){
   var on = !wished(w.id);
@@ -1692,7 +1696,7 @@ function renderBook(){
 }
 // 規劃企業活動：整理需求 → 預填 LINE 訊息（不會自動送出）
 var planState = { spot:"oyster", picks:null, recommend:false, f:{ people:"", date:"", place:"", budget:"", note:"" }, view:null };
-try{ var ps = JSON.parse(store("wl-island-plan") || "null"); if(ps && ps.f) planState = Object.assign(planState, ps); }catch(_){}
+try{ var ps = JSON.parse(store("wl-island-plan") || "null"); if(ps && ps.f) planState = Object.assign(planState, ps); if(planState.picks) planState.picks = planState.picks.map(aliasId); }catch(_){}
 // 需求暫存在這個瀏覽器：手機切到 LINE 再回來（就算頁面被重新載入）也不會遺失
 function savePlan(){ planState.at = Date.now(); store("wl-island-plan", JSON.stringify(planState)); }
 function openPlan(s){
@@ -1714,6 +1718,7 @@ function planOpts(sp){   // 作品選項：取這座島現有可詢問的體驗�
 function showPlanForm(){
   var sp = planSpot(), v = $("bookPlanView");
   var opts = planOpts(sp);
+  if(planState.picks) planState.picks = planState.picks.map(function(id){ if(opts.some(function(o){ return o.id === id; })) return id; var w = wishes.find(function(x){ return x.id === id; }), o = w && opts.find(function(x){ return x.name === w.name; }); return o ? o.id : id; }).filter(function(id, k, a){ return a.indexOf(id) === k; });   // 舊收藏的勾選對應到同名選項，保留選擇、不重複
   if(!planState.picks){ planState.picks = opts.filter(function(o){ return wishes.some(function(w){ return w.id === o.id || w.name === o.name; }); }).map(function(o){ return o.id; }); if(!planState.picks.length) planState.recommend = true; }   // 舊收藏帶入為預設勾選
   $("bookMain").hidden = true; v.hidden = false;
   var F = planState.f;
@@ -3702,7 +3707,7 @@ var STORY = {
     impact:{ ours:"一片落葉、一顆松果、一束花草，\n都是大自然給的材料。\n在 Wishlite 已經有約 1,500 人次，\n把它們變成新的作品。" },   // Apple 11/23 定：自然素材不放公開數據，只放參與人次約 1500
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/natural-material-story.mp4", poster:"video/natural-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
-    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈材料", sub:"把土地的記憶封存在書籤裡，\n陪伴日常的每一次閱讀。" },
+    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈材料", sub:"葉片整理後，留下細緻的紋路。\n這些葉脈，也能用來做書籤。" },
     { act:1, clear:true, center:true, sub:"下次出門，看看路邊的植物吧！\n你可能會發現以前沒注意的細節喔！" } ] },
   oyster:{ place:"牡蠣殼小屋", sen:"img/sen-oyster-holding-shell.webp", manualNext:true,
     impact:{ fact:"台灣每年平均產生約 16 萬公噸廢棄牡蠣殼，\n其中約 2.3 萬公噸沒有被妥善處理。", src:"資料來源：農委會（今農業部）2007–2019 年廢棄物統計", ours:"在 Wishlite，已經有約 2,000 人次\n親手讓牡蠣殼變成新的作品。" },   // Apple 11/23 定：公開數據用農委會版本，參與人次約 2000
