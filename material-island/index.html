@@ -386,6 +386,7 @@ a{color:var(--moss)}
 .book .empty{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
 .book .next{display:flex;flex-wrap:wrap;gap:8px}
 .book .scope{font-size:12px;color:var(--muted);line-height:1.6;margin:0 16px 16px}
+.pick-grp{margin:10px 0 2px;font-size:12px;color:var(--moss-dark);opacity:.8;letter-spacing:.04em}
 .wish{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--sand);background:var(--white);color:var(--moss-dark);border-radius:16px;padding:4px 10px;font-size:12px;min-height:32px;cursor:pointer;margin-left:8px}
 .wish[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--white)}
 .wish:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
@@ -712,6 +713,8 @@ a{color:var(--moss)}
 .hs-next{opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}.hs-next.show{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
 .hs-stage.vid{width:auto;height:calc(100vh - 250px - env(safe-area-inset-top));height:calc(100svh - 250px - env(safe-area-inset-top));max-height:none;max-width:92vw;aspect-ratio:9/16;background:#f3eee4}   /* 小屋影片（直式 9:16）：放在小屋中央，左右露出背景（Apple 11/21） */
 .hs-stage.vid > .hs-layer,.hs-stage.vid > #hsT{display:none}
+@media (orientation:portrait){.hs-stage.vid{--vbar:56px;aspect-ratio:auto;width:calc((100vh - 250px - env(safe-area-inset-top) - var(--vbar)) * 9 / 16);width:calc((100svh - 250px - env(safe-area-inset-top) - var(--vbar)) * 9 / 16)}}   /* 11/28 A 方案試作：影片框底部多留 56px，畫面靠上，原生控制列落在留白，不壓字幕 */
+.hs-stage.vid .hs-vid{object-position:50% 0}
 .hs-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f3eee4;display:block}
 .hs-vid[hidden]{display:none}
 .hs-film-play{position:absolute;z-index:2;inset:0;display:grid;place-items:center;width:100%;border:0;border-radius:inherit;background:transparent;cursor:pointer}
@@ -794,6 +797,10 @@ a{color:var(--moss)}
 .hs-step[hidden]{display:none}
 /* 「原來……」那一幕：小森和對話框移到房間正中央，像故事的結尾（Apple 11/18 20:24） */
 .hs.center .hs-sen{left:calc(50% - 56px);bottom:auto;top:54%;width:112px}
+.hs.ending.center.fit .hs-sen{top:var(--senTop);width:var(--senW);left:calc(50% - var(--senW) / 2)}   /* 11/29 片尾：小森放在數字卡上方、對話放在小森上方，依結尾區實際高度計算，不互相遮擋 */
+.hs.ending.center.fit .hs-sub{top:var(--subTop);transform:translate(-50%,0)}
+.hs.ending.fit:not(.center) .hs-sen{top:var(--senTop);bottom:auto;width:var(--senW)}   /* 延伸觀察看完回片尾：維持左下小森＋字幕版面，整組移到數字卡上方（11/29） */
+.hs.ending.fit:not(.center) .hs-sub{top:var(--subTop);bottom:auto}
 .hs.center .hs-sub{left:50%;right:auto;bottom:auto;top:calc(54% - 18px);transform:translate(-50%,-100%);width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:24px;background:#fffdf8;color:#3d5a3e;text-align:center;text-shadow:none;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 2px rgba(196,154,60,.5)}
 .hs.center .hs-sub::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;background:#fffdf8;transform:rotate(45deg);box-shadow:2px 2px 0 0 rgba(196,154,60,.5)}
 .hs-stage.wd{width:min(94vw,640px);aspect-ratio:16/7;max-height:none}   /* 橫長實拍（三盒紙漿並排）用寬圖卡 */
@@ -1028,7 +1035,7 @@ var SPOTS = [
   { id:"natural", pier:[.420, .866], ritual:{ say:"這些自然素材，還能變成什麼呢？", wear:"穿上自然素材裝備", fx:"leaves", walk:.3, wave:true, spin:true, depth:[0.44, 0.54], v2:true, shell:[0.6515, 0.7734, 0.9545, 0.9828] }, showcase:true, theater:["img/ch7-natural-v2.jpg", "材料小劇場：落葉變成葉脈，再做成透光的葉脈作品"], finder:"natural", body3d:"img/v2-isl-natural.webp", plaza:0.54, brief:"椰殼、乾燥花、葉脈與藤圈，湊在一起，剛好有故事。", name:"自然素材", line:"大自然的零碎，我們的寶貝。",
     img:"img/ch7-natural.jpg", obj:"img/obj-natural.webp", sen:"img/sen-natural.webp", alt:"半顆椰子殼、一小束乾燥花、一片葉脈與一個藤圈",
     body:"<p>椰殼、乾燥花、葉脈與藤圈。依作品實際用到的材料，歸在這一類。</p>",
-    ws:[["葉脈時光書籤", 409, "", "img/work-natural-bookmark.webp", ["img/work-natural-bookmark-compare.webp"]], ["蜂蠟護唇膏", 378, "", "img/work-natural-lipbalm.webp"]],
+    ws:[["葉脈拾光書籤", 432, "照片為葉脈材料；完成作品照片待補。", "img/natural-leafvein-plate.webp", ["img/work-natural-bookmark-compare.webp"]], ["蜂蠟護唇膏", 378, "", "img/work-natural-lipbalm.webp"]],
     kits:[["葉脈拾光打卡框｜DIY 材料包", 478, "img/kit-natural-leafframe.webp"], ["蜂蠟護唇膏 DIY 材料包", NOTION + "DIY-6eaf63bf66b341e59501614014aded71", "img/kit-natural-lipbalm.webp"]],
     gifts:[["椰殼香氛蠟燭", NOTION + "32570427468181c4ab5df639a5d02e72", "img/gift-natural-candle.webp"]], pending:"自然素材的完整說明，待 Apple 提供確認版內容。" }
 ];
@@ -1648,6 +1655,10 @@ function markSeen(s){
 }
 // 我的收藏：「這個我想做」，存在這個瀏覽器（localStorage）
 var wishes = []; try{ wishes = JSON.parse(store("wl-island-wish") || "[]") || []; }catch(_){ wishes = []; }
+// 舊名稱對照（11/29）：只轉換完全相同的舊名，讀取時換成新名稱與正確介紹頁；瀏覽器裡的原始收藏資料不改寫
+var NAME_ALIAS = { "葉脈時光書籤":{ name:"葉脈拾光書籤", url:"https://wishlite.com.tw/product/detail/432" } };
+function aliasId(id){ return String(id).replace(/(^|[|:])葉脈時光書籤$/, "$1葉脈拾光書籤"); }
+wishes = wishes.map(function(w){ var a = w && NAME_ALIAS[w.name]; return a ? Object.assign({}, w, { id:aliasId(w.id), name:a.name, url:a.url }) : w; });
 function wished(id){ return wishes.some(function(w){ return w.id === id; }); }
 function toggleWish(w){
   var on = !wished(w.id);
@@ -1655,7 +1666,8 @@ function toggleWish(w){
   store("wl-island-wish", JSON.stringify(wishes)); renderBook();
   toast(on ? "已收進集章冊" : "已從集章冊移除"); return on;
 }
-function wishBtn(s, kind, name, url){
+function wishBtn(s, kind, name, url){ return "";   // 11/28：集章冊已拿掉收藏，公開畫面不再顯示 ♡ 入口；舊收藏資料保留，活動表單仍會帶入
+
   var id = s.id + "|" + name;
   return '<button type="button" class="wish" data-wish="' + id + '" data-spot="' + s.id + '" data-kind="' + kind + '" data-name="' + name + '" data-url="' + url + '" aria-pressed="' + wished(id) + '">' + (wished(id) ? "♥ 已收藏" : "♡ 這個我想做") + "</button>";
 }
@@ -1684,7 +1696,7 @@ function renderBook(){
 }
 // 規劃企業活動：整理需求 → 預填 LINE 訊息（不會自動送出）
 var planState = { spot:"oyster", picks:null, recommend:false, f:{ people:"", date:"", place:"", budget:"", note:"" }, view:null };
-try{ var ps = JSON.parse(store("wl-island-plan") || "null"); if(ps && ps.f) planState = Object.assign(planState, ps); }catch(_){}
+try{ var ps = JSON.parse(store("wl-island-plan") || "null"); if(ps && ps.f) planState = Object.assign(planState, ps); if(planState.picks) planState.picks = planState.picks.map(aliasId); }catch(_){}
 // 需求暫存在這個瀏覽器：手機切到 LINE 再回來（就算頁面被重新載入）也不會遺失
 function savePlan(){ planState.at = Date.now(); store("wl-island-plan", JSON.stringify(planState)); }
 function openPlan(s){
@@ -1694,21 +1706,30 @@ function openPlan(s){
 }
 function planSpot(){ return SPOTS.find(function(x){ return x.id === planState.spot; }) || SPOTS[2]; }
 function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+// 活動表單暫不顯示的選項（11/29 核對）：資料衝突或供應資訊待確認，待 Apple 確認後再開放；島上其他畫面不受影響
+var PLAN_HOLD = { denim:["牛仔褲字母掛飾 DIY 材料包"], natural:["椰殼香氛蠟燭"] };
+function planHeld(n){ return Object.keys(PLAN_HOLD).some(function(k){ return PLAN_HOLD[k].indexOf(n) >= 0; }); }
+function planOpts(sp){   // 作品選項：取這座島現有可詢問的體驗、材料包、禮品；同名只留一次（11/28，不再依賴收藏）
+  var seen = {}, out = [], add = function(list, grp){ (list || []).forEach(function(x){ var n = x && typeof x[0] === "string" ? x[0].trim() : ""; if(!n || seen[n] || planHeld(n)) return; seen[n] = 1; out.push({ id:"opt:" + sp.id + ":" + n, name:n, grp:grp }); }); };
+  add(sp.ws || sp.works, "手作體驗"); add(sp.kits, "商品／材料包"); add(sp.gifts, "商品／材料包");
+  wishes.forEach(function(w){ if(w && w.name && !seen[w.name] && !planHeld(w.name)){ seen[w.name] = 1; var m = SPOTS.find(function(x){ return x.id === w.spot; }); out.push({ id:w.id, name:w.name, grp:"之前收藏", sub:(m ? m.name : "") + "・" + (w.kind || "") }); } });   // 舊收藏相容：名稱不重複的才另列
+  return out;
+}
 function showPlanForm(){
   var sp = planSpot(), v = $("bookPlanView");
-  if(!planState.picks) planState.picks = wishes.map(function(w){ return w.id; });
-  if(!wishes.length) planState.recommend = true;
+  var opts = planOpts(sp);
+  if(planState.picks) planState.picks = planState.picks.map(function(id){ if(opts.some(function(o){ return o.id === id; })) return id; var w = wishes.find(function(x){ return x.id === id; }), o = w && opts.find(function(x){ return x.name === w.name; }); return o ? o.id : id; }).filter(function(id, k, a){ return a.indexOf(id) === k; });   // 舊收藏的勾選對應到同名選項，保留選擇、不重複
+  if(!planState.picks){ planState.picks = opts.filter(function(o){ return wishes.some(function(w){ return w.id === o.id || w.name === o.name; }); }).map(function(o){ return o.id; }); if(!planState.picks.length) planState.recommend = true; }   // 舊收藏帶入為預設勾選
   $("bookMain").hidden = true; v.hidden = false;
   var F = planState.f;
   v.innerHTML = '<button type="button" class="back" id="planBack">← 回到集章冊</button>' +
     '<h3 id="planTitle" tabindex="-1">規劃一場活動</h3>' +
     '<p class="hint">公司、學校、社團、親子團體都可以。先整理想詢問的內容；不確定的欄位可以留白，會寫成「尚未確定」。</p>' +
     "<label>材料</label><p style=\"margin:0;font-size:14px\">" + sp.name + "</p>" +
-    "<label>想詢問的作品</label><ul class=\"picks\">" +
-      wishes.map(function(w){ var m = SPOTS.find(function(x){ return x.id === w.spot; });
-        return '<li><label><input type="checkbox" data-pick="' + esc(w.id) + '"' + (planState.picks.indexOf(w.id) >= 0 ? " checked" : "") + ">" + esc(w.name) + "<small>（" + (m ? m.name : "") + "・" + esc(w.kind) + "）</small></label></li>"; }).join("") +
-      '<li><label><input type="checkbox" id="planRec"' + (planState.recommend ? " checked" : "") + ">請協助推薦作品</label></li></ul>" +
-    (wishes.length ? "" : '<p class="hint">集章冊還沒有收藏，也可以先請我們推薦。</p>') +
+    "<label>想了解的作品（可複選）</label>" +
+      ["手作體驗", "商品／材料包", "之前收藏"].map(function(g){ var L = opts.filter(function(o){ return o.grp === g; }); if(!L.length) return "";
+        return '<p class="pick-grp">' + g + '</p><ul class="picks">' + L.map(function(o){ return '<li><label><input type="checkbox" data-pick="' + esc(o.id) + '" data-name="' + esc(o.name) + '"' + (planState.picks.indexOf(o.id) >= 0 ? " checked" : "") + ">" + esc(o.name) + (o.sub ? "<small>（" + esc(o.sub) + "）</small>" : "") + "</label></li>"; }).join("") + "</ul>"; }).join("") +
+      '<ul class="picks"><li><label><input type="checkbox" id="planRec"' + (planState.recommend ? " checked" : "") + ">請協助推薦</label></li></ul>" +
     '<label for="planPeople">活動人數</label><input type="text" id="planPeople" placeholder="例：約 40 人；不確定可留白" value="' + esc(F.people) + '">' +
     '<label for="planDate">希望日期</label><input type="text" id="planDate" placeholder="例：12 月中；不確定可留白" value="' + esc(F.date) + '">' +
     '<label for="planPlace">地點</label><input type="text" id="planPlace" placeholder="例：台北；不確定可留白" value="' + esc(F.place) + '">' +
@@ -1729,7 +1750,7 @@ function readPlan(){
 }
 function planText(){
   var sp = planSpot(), F = planState.f, u = function(x){ return x || "尚未確定"; };
-  var names = wishes.filter(function(w){ return planState.picks.indexOf(w.id) >= 0; }).map(function(w){ return w.name; });
+  var names = []; planOpts(sp).forEach(function(o){ if(planState.picks.indexOf(o.id) >= 0 && names.indexOf(o.name) < 0) names.push(o.name); });
   if(planState.recommend || !names.length) names.push("請協助推薦");
   return ["【材料小島｜" + sp.name + "】活動詢問", "材料：" + sp.name, "想詢問的作品：" + names.join("、"),
     "活動人數：" + u(F.people), "希望日期：" + u(F.date), "地點：" + u(F.place), "預算想法：" + u(F.budget)].concat(F.note ? ["補充：" + F.note] : []).join("\n");
@@ -2612,7 +2633,7 @@ var SCENE_DECO = {   // 島上小物＝小發現：換好裝以後可以點，�
           { hit:[.105, .415, .11, .07], stand:[.24, .49], title:"馬賽克杯墊", photo:"img/work-board-coaster.webp", text:"再生板材再加上馬賽克拼貼，就成了杯墊。" } ],   // 捷綠木島：小物畫在小屋圖裡，用看不見的點擊範圍
   natural:[ { img:"img/v2-deco-natural-basket.webp", at:[.52, .37], w:.09, title:"松果與乾燥花", photo:"img/v2-story-natural-r1.webp", text:"一片落葉、一顆松果、一束花草，都是大自然給的材料。" },
             { img:"img/v2-deco-natural-jar.webp", at:[.80, .565], w:.065, title:"浸泡中的葉子", photo:"img/v2-story-natural-r3.webp", text:"把桂花葉浸泡、整理，再慢慢去除葉肉。" },
-            { img:"img/v2-deco-natural-bookmarks.webp", at:[.73, .66], w:.085, title:"葉脈書籤", photo:"img/work-natural-bookmark.webp", text:"留下來的葉脈染上顏色，就成了葉脈時光書籤。" } ] };
+            { img:"img/v2-deco-natural-bookmarks.webp", at:[.73, .66], w:.085, title:"葉脈的紋路", photo:"img/natural-leafvein-hand.webp", note:"葉脈材料", text:"葉片經過整理，留下細緻的葉脈；對著光看，每一條紋路都很清楚。" } ] };
 var FOUND = {}; try{ FOUND = JSON.parse(store("wl-island-found") || "{}") || {}; }catch(_){ FOUND = {}; }
 function foundHas(id, k){ return !!(FOUND[id] && FOUND[id].indexOf(k) >= 0); }
 function foundAdd(id, k){ var a = FOUND[id] = FOUND[id] || []; if(a.indexOf(k) < 0){ a.push(k); store("wl-island-found", JSON.stringify(FOUND)); try{ renderBook(); }catch(_){} return true; } return false; }
@@ -2873,7 +2894,7 @@ var GUIDE = {   // 走進小屋先看導覽：這裡是什麼地方、材料怎�
   caps:"海龜屋的工作台上，瓶蓋依顏色分好、剪成小碎片。碎片加熱、壓進模型裡，就變成一隻隻彩色小海龜。",
   diaper:"溫室裡暖暖的，紙纖做的小地球排在架上，有幾顆已經冒出嫩芽。NG 尿布裡的紙纖，可以做成種子地球、地球生命樹，或紙漿畫冰箱貼。",
   board:"這間小屋是用回收塑膠再生板材蓋的。養樂多瓶和保麗龍都是 PS 材質，打碎、造粒後壓成板材，再切成小片，就能拼成馬賽克杯墊和星球燈。",
-  natural:"樹屋裡掛滿乾燥花和葉脈，窗邊放著椰殼和藤圈。撿來的自然素材，可以做成葉脈時光書籤，也能用蜂蠟做成護唇膏。",
+  natural:"樹屋裡掛滿乾燥花和葉脈，窗邊放著椰殼和藤圈。撿來的自然素材，可以做成葉脈拾光書籤，也能用蜂蠟做成護唇膏。",
   oyster:"屋頂鋪著一片片牡蠣殼，桌上有殼粉、碎殼和做好的擴香石。吃完的牡蠣殼洗淨、敲碎、磨成粉，就能變成新的材料。" };
 var WORK_LINE = { "牡蠣殼多肉盆栽":"替桌上的小綠意，添一個新家。", "海洋風擴香石":"把一點海的模樣，留在日常。", "水晶許願擴香石":"替自己的小心願，留個位置。",
   "咖啡渣發財香牌":"掛在喜歡的角落，添一點好心情。", "咖啡渣香氛燈":"替晚上的小角落，留一盞暖光。", "咖啡渣小海龜肌理畫":"把一隻小海龜，留在每天看得見的地方。", "咖啡渣擴香石":"挑個喜歡的位置，放上一點香氣。",
@@ -2881,7 +2902,7 @@ var WORK_LINE = { "牡蠣殼多肉盆栽":"替桌上的小綠意，添一個新�
   "地球種子":"把一顆小地球，帶進日常。", "地球生命樹":"替心裡喜歡的那棵樹，留個位置。", "地球紙漿畫冰箱貼":"把自己的小地球，貼在每天經過的地方。",
   "瓶蓋小海龜工作坊":"挑一組喜歡的顏色，讓小海龜陪你出門。",
   "馬賽克杯墊":"把喜歡的排列，放在杯子底下。", "馬賽克星球燈":"替夜晚留一點光，也留一點自己的喜歡。",
-  "葉脈時光書籤":"替讀到的那一頁，留一片葉子的紋路。", "蜂蠟護唇膏":"隨身的小包裡，放一支自己做的護唇膏。" };   // 六島短句：Apple 11/08 13:53 提供正式版（Tony 整理）   // 生活短句：Apple 11/07 23:49 確認
+  "葉脈拾光書籤":"替讀到的那一頁，留一片葉子的紋路。", "蜂蠟護唇膏":"隨身的小包裡，放一支自己做的護唇膏。" };   // 六島短句：Apple 11/08 13:53 提供正式版（Tony 整理）   // 生活短句：Apple 11/07 23:49 確認
 // 換裝提示剪短，只留「點點○○」（Apple 11/11 21:16）
 var TAP = {   // 各島：點材料拿起即變身 → 箭頭邀請進屋 → 材料轉變圖 → 真實作品（六島文字：Apple 11/08 13:53 正式版）
   oyster:{ tip:"牡蠣殼", title:"從一枚殼，到生活裡的小物。", cap:"牡蠣殼經過整理與研磨，再搭配其他材料，做成生活裡的小物。", steps:["原殼", "碎料與細粉", "成品"] },
@@ -2890,7 +2911,7 @@ var TAP = {   // 各島：點材料拿起即變身 → 箭頭邀請進屋 → �
   diaper:{ tip:"紙纖", say:"這團紙纖，竟然來自 NG 尿布！", invite:"進屋看看，尿布還能變成什麼！", title:"從一片 NG 尿布，到掌心的小地球。", cap:"NG 尿布裡的紙纖經過整理，再搭配其他材料，做成不同模樣的作品。", steps:["NG 尿布", "紙纖", "種子地球"] },
   caps:{ tip:"瓶蓋", say:"這些瓶蓋，還能變成什麼呢？", invite:"進屋看看，瓶蓋怎麼變成小海龜。", title:"熟悉的瓶蓋，變成掌心的小海龜。", cap:"回收瓶蓋經過分類、清潔與破碎，再製成小海龜。", steps:["回收瓶蓋", "分色碎片", "小海龜"] },
   board:{ tip:"養樂多瓶", say:"喝完的養樂多瓶，還能變成什麼呢？", invite:"進屋看看，回收塑膠怎麼變成板材。", title:"從回收塑膠，到生活裡的新位置。", cap:"養樂多瓶、保麗龍等回收塑膠，經過分類與再製，成為捷綠木再生板材，再運用到生活作品裡。", src:"材料來源｜捷綠盟科技股份有限公司", steps:["養樂多瓶與保麗龍", "塑膠碎片", "再生塑膠粒", "捷綠木再生板材"] },
-  natural:{ tip:"葉子", say:"靠近看看，葉子裡藏著細細的紋路。", invite:"進屋看看，自然素材能留下什麼。", title:"把一點自然，留在日常。", stepsHead:"一片葉子的旅行", cap:"葉片經過整理，留下細緻的葉脈，成為陪你閱讀的書籤。", worksLead:"自然素材，還有這些日常用法。", steps:["新鮮綠葉", "葉脈", "葉脈時光書籤"] } };
+  natural:{ tip:"葉子", say:"靠近看看，葉子裡藏著細細的紋路。", invite:"進屋看看，自然素材能留下什麼。", title:"把一點自然，留在日常。", stepsHead:"一片葉子的旅行", cap:"葉片經過整理，留下細緻的葉脈，成為陪你閱讀的書籤。", worksLead:"自然素材，還有這些日常用法。", steps:["新鮮綠葉", "葉脈", "葉脈拾光書籤"] } };
 SPOTS.forEach(function(s){ var T = TAP[s.id]; if(!T || !s.ritual) return; s.ritual.tap = true; if(T.say) s.ritual.say = T.say; if(T.invite) s.ritual.invite = T.invite; });
 function STEP_NAMES_OF(s){ return (TAP[s.id] && TAP[s.id].steps) || []; }
 function STEPS_HTML(s){   // 手機：轉變階段分格左右滑，露出下一格圖片一角，標籤固定顯示目前這格；桌機：完整橫圖
@@ -3686,7 +3707,7 @@ var STORY = {
     impact:{ ours:"一片落葉、一顆松果、一束花草，\n都是大自然給的材料。\n在 Wishlite 已經有約 1,500 人次，\n把它們變成新的作品。" },   // Apple 11/23 定：自然素材不放公開數據，只放參與人次約 1500
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/natural-material-story.mp4", poster:"video/natural-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
-    { act:1, img:"img/work-natural-bookmark.webp", cover:true, at:"48% 42%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈時光書籤", sub:"把土地的記憶封存在書籤裡，\n陪伴日常的每一次閱讀。" },
+    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈材料", sub:"葉片整理後，留下細緻的紋路。\n這些葉脈，也能用來做書籤。" },
     { act:1, clear:true, center:true, sub:"下次出門，看看路邊的植物吧！\n你可能會發現以前沒注意的細節喔！" } ] },
   oyster:{ place:"牡蠣殼小屋", sen:"img/sen-oyster-holding-shell.webp", manualNext:true,
     impact:{ fact:"台灣每年平均產生約 16 萬公噸廢棄牡蠣殼，\n其中約 2.3 萬公噸沒有被妥善處理。", src:"資料來源：農委會（今農業部）2007–2019 年廢棄物統計", ours:"在 Wishlite，已經有約 2,000 人次\n親手讓牡蠣殼變成新的作品。" },   // Apple 11/23 定：公開數據用農委會版本，參與人次約 2000
@@ -3791,11 +3812,26 @@ function hsEnd(){   // 單島結尾：先留下感受，再給三個選擇
   $("hsFilmPlay").hidden = true;
   if(hs.s.id === "hub"){ try{ localStorage.setItem("wl-hub-story", "1"); }catch(_){} hubRoom(); return; }   // 故事播完回到工作室內景，讓訪客自己選下一步
   clearTimeout(hs.timer); var fromMore = hs.i === -2; hs.i = hs.S.scenes.length; var last = hs.S.scenes[hs.S.scenes.length - 1];
+  $("hsStage").classList.remove("vid"); $("hs").classList.remove("vidmode"); if(vd){ vd.controls = false; vd.hidden = true; } $("hs").classList.toggle("center", !fromMore && !!last.center);   // 播放中按「看結尾」：先清掉影片狀態，結尾樣式與正常播完一致（11/28）
   $("hsStage").classList.add("off"); $("hs").classList.add("ending"); if(!fromMore && $("hsSub").textContent !== last.sub.replace(/\n/g, "")) hsSub(last.sub);
   var im = hs.S.impact; $("hsImpact").hidden = !im; if(im){ $("hsImpF").textContent = im.fact || ""; $("hsImpF").hidden = !im.fact; $("hsImpS").textContent = im.src || ""; $("hsImpS").hidden = !im.src; $("hsImpO").textContent = im.ours || ""; $("hsImpO").hidden = !im.ours; $("hsImpact").classList.toggle("solo", !im.fact); }   // 影響數字（Apple 11/23）
   $("hsMore").hidden = hs.moreSeen || !hs.S.more; $("hsWs").href = finderView("activities", hs.s); $("hsWorks").href = finderView("gifts", hs.s); 
-  $("hsEnd").classList.add("on"); say("接下來想去哪裡？");
+  $("hsEnd").classList.add("on"); hsEndFit(); var sn = $("hsSen"); if(!sn.complete) sn.addEventListener("load", hsEndFit, { once:true }); setTimeout(hsEndFit, 700); say("接下來想去哪裡？");
 }
+function hsEndFit(){   // 片尾配置：量結尾區（數字卡＋按鈕）頂端，小森站在它上方，對話泡泡再往上；空間不夠時小森等比縮小（最小 64px 寬）
+  var h = $("hs"); if(!h.classList.contains("ending")){ h.classList.remove("fit"); return; }
+  var end = $("hsEnd"), sen = $("hsSen"), sub = $("hsSub"), top = $("hsBack").parentNode;
+  var endTop = end.offsetTop, gap = 10, topMin = top.offsetTop + top.offsetHeight + 8;
+  var ratio = sen.naturalWidth ? sen.naturalHeight / sen.naturalWidth : 1.2, subH = sub.offsetHeight;
+  if(!h.classList.contains("center")){   // 左下版面：小森（最寬 74px）和字幕底部對齊，一起站在結尾區上方
+    var w0 = Math.max(56, Math.min(74, Math.floor((endTop - gap - topMin) / ratio))), b = endTop - gap;
+    h.style.setProperty("--senW", w0 + "px"); h.style.setProperty("--senTop", (b - w0 * ratio) + "px"); h.style.setProperty("--subTop", Math.max(topMin, b - subH) + "px"); h.classList.add("fit"); return;
+  }
+  var room = endTop - gap - topMin - subH - 6, w = Math.max(64, Math.min(112, Math.floor(room / ratio)));
+  var senTop = endTop - gap - w * ratio, subTop = Math.max(topMin, senTop - 6 - subH);
+  h.style.setProperty("--senW", w + "px"); h.style.setProperty("--senTop", senTop + "px"); h.style.setProperty("--subTop", subTop + "px"); h.classList.add("fit");
+}
+window.addEventListener("resize", function(){ if(hs) hsEndFit(); });
 function hsMore(){ $("hs").classList.remove("center"); hs.moreSeen = true; $("hsEnd").classList.remove("on"); $("hs").classList.remove("ending"); [].forEach.call($("hsDots").children, function(d){ d.className = ""; }); $("hsPrev").disabled = true; $("hsNext").textContent = "看完了 ›"; $("hsNext").classList.add("show"); hsMoreGo(0); }
 function hsMoreGo(k){ clearTimeout(hs.timer); var L = hs.S.more.list; if(k >= L.length){ hs.i = -2; return; } hs.i = -2; hs.mk = k; var m = L[k]; if(hs.S.manualNext) $("hsNext").textContent = k + 1 < L.length ? "下一幕 ›" : "看完了 ›";   // 延伸觀察：真實殼面照片，幾句接續播放，可暫停
   hsShow(m); hsSub(m.sub); var dm = $("hsStage").querySelector(".hs-demo"); if(dm){ dm.hidden = false; dm.textContent = "實拍"; }
