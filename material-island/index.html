@@ -387,7 +387,7 @@ a{color:var(--moss)}
 .book .next{display:flex;flex-wrap:wrap;gap:8px}
 .book .scope{font-size:12px;color:var(--muted);line-height:1.6;margin:0 16px 16px}
 .plan-now{margin:4px 0 2px;font-size:14px;color:var(--ink)}.plan-now b{display:inline;color:var(--moss-dark)}
-.plan-zero{margin:4px 0 0;font-size:12px}.plan-zero[hidden]{display:none}
+.plan-zero{margin:4px 0 0;font-size:12px}.plan-quick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:12px;border-radius:14px;background:rgba(61,90,62,.07)}.plan-quick .btn{margin:0}.plan-quick span{font-size:13px;color:#5b6b5c}.plan-zero[hidden]{display:none}
 .plan-other{margin:10px 0 2px;padding:8px 12px;border:1px solid var(--cream);border-radius:10px;background:var(--white)}.plan-other summary{cursor:pointer;font-size:13px;color:var(--moss-dark);font-weight:600}
 .po-mat .pick-grp{display:flex;align-items:center;gap:8px}.po-go{margin-left:auto;border:0;background:none;color:var(--moss-dark);text-decoration:underline;font-size:12px;cursor:pointer;padding:4px 0}
 .pick-grp{margin:10px 0 2px;font-size:12px;color:var(--moss-dark);opacity:.8;letter-spacing:.04em}
@@ -1780,6 +1780,7 @@ function showPlanForm(){
     '<h3 id="planTitle" tabindex="-1">規劃一場活動</h3>' +
     '<p class="hint">公司、學校、社團、親子團體都可以。可以先比較幾種材料；不確定的欄位可以留白，會寫成「尚未確定」。</p>' +
     '<p class="plan-now">正在整理：<b>' + esc(sp.name) + "</b></p>" +
+    '<div class="plan-quick"><a class="btn solid" id="planQuick" href="' + ENTERPRISE_LINE_MSG + encodeURIComponent("你好，我在材料小島看到「" + sp.name + "」，想詢問活動。") + '" target="_blank" rel="noopener">直接用 LINE 問 ↗</a><span>不用填表，直接聊也可以。</span></div>' +   // Apple 12/01：首週 13 次打開規劃只有 2 次到 LINE，第一屏加直接詢問捷徑
     "<label>想了解的作品（可複選）</label>" +
       ["手作體驗", "商品／材料包", "之前收藏"].map(function(g){ var L = opts.filter(function(o){ return o.grp === g; }); if(!L.length) return "";
         return '<p class="pick-grp">' + g + '</p><ul class="picks">' + L.map(function(o){ return planBox(sp.id, o.id, o.name, B.picks.indexOf(o.id) >= 0, o.sub); }).join("") + "</ul>"; }).join("") +
@@ -1793,7 +1794,7 @@ function showPlanForm(){
     '<label for="planNote">想補充的事（選填）</label><textarea id="planNote" placeholder="例：家庭日，有小朋友一起參加">' + esc(F.note) + "</textarea>" +
     '<div class="acts"><button type="button" class="btn solid" id="planMake">整理詢問摘要</button><button type="button" class="btn" id="planCancel">取消</button></div>';
   $("planBack").onclick = $("planCancel").onclick = closePlan;
-  $("planMake").onclick = function(){ readPlan(); planState._openOther = false; showPlanSummary(); };
+  $("planMake").onclick = function(){ track("plan_make", { island:planState.spot }); readPlan(); planState._openOther = false; showPlanSummary(); };
   planState.view = "form"; savePlan();
   [].forEach.call(v.querySelectorAll("input,textarea"), function(el){ if(el.closest(".plan-other-slot")) return; el.addEventListener(el.type === "checkbox" ? "change" : "input", function(){ readPlan(); savePlan(); if(el.type === "checkbox") planZero(); }); });
   planBindOther(v, sp); planZero();
@@ -3741,7 +3742,7 @@ var STORY = {
     acts:["看見轉變", "回到生活"], more:null, scenes:[
     { act:0, video:"video/coffee-material-story.mp4", poster:"video/coffee-material-story-poster.jpg", clickPlay:true, waitForEnd:true, sub:"" },
     { act:0, clear:true, center:true, sub:"原來，沖煮結束後，\n咖啡渣還能繼續被使用。" },
-    { act:1, img:"img/v2-story-coffee-4.webp", at:"72% 52%", z0:1.3, z1:1.4, inset:["img/v2-story-coffee-3.webp", "原本的模樣"], sub:"換了模樣，\n咖啡渣也成了隨身小物的一部分。" },
+    { act:1, img:"img/v2-story-coffee-4.webp", at:"72% 52%", z0:1.3, z1:1.4, sub:"換了模樣，\n咖啡渣也成了隨身小物的一部分。" },
     { act:1, clear:true, center:true, sub:"咖啡喝完了，\n咖啡渣的故事還沒結束。\n先乾燥、再整理，\n它也能成為創作的材料。" } ] },
   hub:{ place:"Wishlite 工作室", acts:["回看材料","看見 Wishlite","帶回生活"], wide:true, sen:"img/sen-base.webp", more:null, scenes:[
     { act:0, img:"img/hub-desk.webp", at:"50% 42%", z0:1, z1:1.03, sub:"有些材料換了形狀，\n有些留下原本的紋路。" },
@@ -3753,7 +3754,7 @@ var STORY = {
     impact:{ fact:"台灣每分鐘約有 500 件衣服被丟掉，\n一年將近 8.2 萬公噸。", src:"資料來源：環境部資源循環署", ours:"在 Wishlite，已經有約 500 人次\n親手讓舊牛仔褲變成新的作品。" },   // Apple 11/23 定：環境部舊衣數據，參與人次約 500
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/denim-coaster-intro.mp4", poster:"video/denim-coaster-intro-poster.jpg", clickPlay:true, waitForEnd:true, seconds:17.5, sub:"" },
-    { act:1, img:"img/work-denim-coaster.webp", at:"50% 58%", z0:1.05, z1:1.25, inset:["img/v2-story-denim-1.webp","舊牛仔褲"], note:"以工藝膠黏合固定", sub:"找找看，\n杯墊上還有哪些熟悉的牛仔褲布紋？" },
+    { act:1, img:"img/work-denim-coaster.webp", at:"50% 58%", z0:1.05, z1:1.25, note:"以工藝膠黏合固定", sub:"找找看，\n杯墊上還有哪些熟悉的牛仔褲布紋？" },
     { act:1, clear:true, center:true, sub:"一圈圈的杯墊，\n原來是牛仔布條捲成的！\n衣服穿舊了，布料還能\n換個方式陪著我們。" } ] },
   diaper:{ place:"紙纖小屋", manualNext:true,
     impact:{ fact:"台灣每天約產生 1,300 公噸廢棄尿布，\n大多直接焚化或掩埋。", src:"資料來源：益鈞環科估計，2026 年", ours:"在 Wishlite，約 5,000 人次親手做過紙纖作品，\n地球種子卡也已送到超過 30,000 人次手上。" },   // Apple 11/23 定：益鈞估計；手作約 5000 人次，種子卡禮贈品超過 30000 人次
@@ -3776,14 +3777,14 @@ var STORY = {
     impact:{ ours:"一片落葉、一顆松果、一束花草，\n都是大自然給的材料。\n在 Wishlite 已經有約 1,500 人次，\n把它們變成新的作品。" },   // Apple 11/23 定：自然素材不放公開數據，只放參與人次約 1500
     acts:["看見轉變","回到生活"], more:null, scenes:[
     { act:0, video:"video/natural-material-story.mp4", poster:"video/natural-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
-    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, inset:["img/work-natural-bookmark-compare.webp","新鮮綠葉與葉脈"], note:"葉脈材料", sub:"葉片整理後，留下細緻的紋路。\n這些葉脈，也能用來做書籤。" },
+    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, note:"葉脈材料", sub:"葉片整理後，留下細緻的紋路。\n這些葉脈，也能用來做書籤。" },
     { act:1, clear:true, center:true, sub:"去掉葉肉後，\n細細的葉脈就留下來了。\n下次看看葉子，\n它們的紋路都一樣嗎？" } ] },
   oyster:{ place:"牡蠣殼小屋", sen:"img/sen-oyster-holding-shell.webp", manualNext:true,
     impact:{ fact:"台灣每年平均產生約 16 萬公噸廢棄牡蠣殼，\n其中約 2.3 萬公噸沒有被妥善處理。", src:"資料來源：農委會（今農業部）2007–2019 年廢棄物統計", ours:"在 Wishlite，已經有約 2,000 人次\n親手讓牡蠣殼變成新的作品。" },   // Apple 11/23 定：公開數據用農委會版本，參與人次約 2000
     scenes:[
     { act:0, k:"發現", video:"video/oyster-island-intro.mp4", poster:"video/oyster-island-intro-poster.jpg", clickPlay:true, waitForEnd:true, seconds:21, sub:"" },   // Apple 11/21：前兩段照片輪播換成影片（影片內容為準）；21:44 定案版 window-pot
     { act:0, k:"理解", clear:true, center:true, sub:"原來，殼換了形狀，\n也能繼續被使用。" },
-    { act:1, k:"回想", img:"img/case-oyster-pot.webp", cover:true, at:"50% 45%", z0:1, z1:1.05, inset:["img/rit-oyster-shell.webp", "原本的模樣"], sub:"換了模樣，你還認得它嗎？" },
+    { act:1, k:"回想", img:"img/work-oyster-crystal.webp", cover:true, at:"50% 50%", z0:1, z1:1.05, sub:"換了模樣，你還認得它嗎？" },
     { act:1, k:"生活", clear:true, center:true, sub:"牡蠣殼磨成粉，再和\n其他材料混合，也能做成盆器。\n換了模樣，你還認得\n它原本的樣子嗎？" } ],
     acts:["看見轉變", "回到生活"], more:{ label:"靠近看看殼的紋路", list:[
       { img:"img/real-oyster-out.webp", cover:true, real:true, at:"55% 40%", z0:1.02, z1:1.12, sub:"殼的外面，\n是一層層深淺交錯的紋路。" },
