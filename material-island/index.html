@@ -2737,7 +2737,7 @@ var SCENES = {
     { id:"kit", img:"img/v2-kit-natural.webp", x:.05, yb:-.55, w:.95, ro:10, walk:.05, title:"帶一份回家做", text:"在家接著玩，也能送給喜歡手作的朋友。", show:"kits" } ] }
 };
 var exp = null, exProps = [];
-var LITTER = { board:{ img:"img/fx-board-yakult.webp", n:16, sz:.13 }, coffee:{ img:"img/fx-coffee-bean.webp", n:18, sz:.09, flat:true }, denim:{ img:"img/rit-denim-shell.webp", n:12, sz:.2, flat:true }, caps:{ img:"img/rit-caps-shell.webp", n:14, sz:.16, flat:true }, diaper:{ img:"img/rit-diaper-shell.webp", n:14, sz:.16, flat:true }, natural:{ img:"img/rit-natural-shell.webp", n:12, sz:.17, flat:true }, oyster:{ img:"img/rit-oyster-shell.webp", n:12, sz:.17, flat:true } };   // 登島前，地上亂躺一堆養樂多瓶，吸引小森注意
+var LITTER = { board:{ img:"img/fx-board-yakult.webp", n:6, sz:.13 }, coffee:{ img:"img/fx-coffee-bean.webp", n:18, sz:.09, flat:true }, denim:{ img:"img/rit-denim-shell.webp", n:12, sz:.2, flat:true }, caps:{ img:"img/rit-caps-shell.webp", n:14, sz:.16, flat:true }, diaper:{ img:"img/rit-diaper-shell.webp", n:14, sz:.16, flat:true }, natural:{ img:"img/rit-natural-shell.webp", n:12, sz:.17, flat:true }, oyster:{ img:"img/rit-oyster-shell.webp", n:12, sz:.17, flat:true } };   // 登島前，地上亂躺一堆養樂多瓶，吸引小森注意
 function gndPose(g, s){   // 地上的東西固定在島上：不跟著小森走路的晃動、彈跳、轉身和遠近縮放
   var m = s._sen, ib = s._bb, u = m.userData, R0 = u.rit, D1 = s.ritual && s.ritual.depth ? s.ritual.depth[1] : (s.plaza || u.plazaAt);
   if(g.parent !== m.parent) m.parent.add(g);
