@@ -2,6 +2,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- lang:zh-only -->
+<script>if(/[?&]lang=en(&|$)/.test(location.search)) location.replace("en.html" + location.search + location.hash);</script>
+<!-- /lang:zh-only -->
 <!-- Google Analytics（GA4：Wishlite 網站／串流「材料小島與學院頁」，Apple 11/23 建立） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-15W3Y6S38E"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-15W3Y6S38E");
@@ -72,6 +75,8 @@ a{color:var(--moss)}
 .top .pill,.times button,.hs-back,.hs-skip,.hs-x,.nav button,.expop .x{position:relative}
 .top .pill:not(.times)::after,.times button::after,.hs-back::after,.hs-skip::after,.hs-x::after,.expop .x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 .top .shareBtn{min-width:36px;justify-content:center}
+.top .langBtn{display:inline-flex;align-items:center;min-height:34px;text-decoration:none;color:var(--moss-dark)}
+@media (min-width:641px) and (max-width:1023px){.top .langBtn{position:fixed;right:12px;top:calc(68px + env(safe-area-inset-top));min-height:30px;padding:3px 12px}.app .zoom{top:108px}}
 
 /* 地標名牌 */
 .tags{position:absolute;inset:0;pointer-events:none;z-index:2}
@@ -497,6 +502,8 @@ a{color:var(--moss)}
   .top .back-earth{margin-left:0}
   .top .site-return,.top .back-earth,.top .biz,.top .bookBtn,.top .musicBtn,.top .shareBtn{position:relative;top:auto;left:auto;grid-row:2;min-height:34px;padding:4px 6px;font-size:12px;justify-self:start}
   .top .shareTx{display:none}
+  .top .langBtn{position:fixed;right:12px;top:calc(100px + env(safe-area-inset-top));min-height:30px;padding:3px 9px;font-size:12px}
+  .app .zoom{top:136px}
 }
 
 .bizbox{margin:16px 0 6px;padding:14px 14px 12px;border-radius:14px;background:var(--cream)}
@@ -909,6 +916,9 @@ a{color:var(--moss)}
     <span class="sp"></span>
     <a class="pill site-return" href="https://wishlite.com.tw/" aria-label="返回 Wishlite 官網">← 返回官網</a>
     <a class="pill biz" id="bizLink" href="https://wishlite.com.tw/service/detail/42?view=activities" target="_blank" rel="noopener" aria-label="直接找活動（官網活動選擇器，另開新頁）">直接找活動 ↗</a>
+    <!-- lang:zh-only -->
+    <a class="pill langBtn" id="langBtn" href="en.html" lang="en" hreflang="en" onclick="this.href='en.html'+location.hash">English</a>
+    <!-- /lang:zh-only -->
     <button type="button" class="pill seenpill bookBtn" id="bookBtn" aria-expanded="false" aria-controls="book">集章 <b id="seenN">0</b> / 7</button>
     <button type="button" class="pill musicBtn" id="musicBtn" aria-pressed="false" aria-label="播放背景音樂" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="mOn" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mOff" d="M17 9l5 6M22 9l-5 6"/></svg><span id="musicLabel">音樂</span></button>
     <button type="button" class="pill shareBtn" id="shareBtn" aria-label="分享材料小島" title="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="shareTx">分享</span></button>
