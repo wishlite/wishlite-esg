@@ -18,15 +18,15 @@ document.addEventListener("click", function(e){ var a = e.target.closest && e.ta
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wishlite 韻手作永續">
 <meta property="og:title" content="材料小島｜Wishlite">
-<meta property="og:description" content="每一份材料，都還有下一站。跟小森開船上島，看看咖啡渣、牡蠣殼和舊牛仔褲，還能變成什麼。">
+<meta property="og:description" content="每一份材料，都還有下一站。跟小森開船上島，看看咖啡渣、牡蠣殼、NG 尿布紙纖和回收牛仔褲，還能變成什麼。">
 <meta property="og:url" content="https://wishlite.github.io/wishlite-esg/material-island/">
-<meta property="og:image" content="https://wishlite.github.io/wishlite-esg/material-island/img/og-material-island.jpg">
+<meta property="og:image" content="https://wishlite.github.io/wishlite-esg/material-island/img/og-material-island-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="毛氈地球上的材料小島，左側寫著：每一份材料，都還有下一站。">
+<meta property="og:image:alt" content="毛氈地球上的咖啡渣、牡蠣殼、NG 尿布紙纖、回收牛仔褲島與 Wishlite 總部，左側寫著：每一份材料，都還有下一站。">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wishlite.github.io/wishlite-esg/material-island/img/og-material-island.jpg">
+<meta name="twitter:image" content="https://wishlite.github.io/wishlite-esg/material-island/img/og-material-island-v2.jpg">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,10 +108,71 @@ a{color:var(--moss)}
 .tw-back{border:1px solid var(--sand);background:var(--white);color:var(--moss-dark)}
 .tw-next{border:0;background:var(--moss);color:var(--white)}
 .tw-more[hidden]{display:none}
+.twcard.mp{max-height:min(92vh,690px)}
+.tw-map{position:relative;width:100%;max-width:min(360px,100%);margin:0 auto;aspect-ratio:320/344;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 55% 45%,#34503d 0,#2a4333 65%,#223828 100%)}
+.tw-map svg{position:absolute;inset:0;width:100%;height:100%}
+.tw-map .land{fill:#4d6a4c;stroke:#e6dcbc;stroke-opacity:.6;stroke-width:1.1;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(10,22,14,.35))}
+.tw-map .lead{fill:none;stroke:#e8c476;stroke-width:.9;stroke-dasharray:2 3.5;stroke-linecap:round;opacity:.7}
+.tw-map .halo{fill:url(#twGlow);transform-box:fill-box;transform-origin:center;animation:twGlowing 2.6s ease-in-out infinite}
+.tw-map .dot{fill:#ffedb8}
+@keyframes twGlowing{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.15);opacity:.85}}
+.tw-city{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;min-height:46px;padding:4px 9px;transform:translate(-50%,-50%);border:1.5px solid #dcb665;border-radius:12px;background:#fbf6ea;font:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(10,22,14,.3);transition:transform .2s,background .2s}
+.tw-city b{font-size:15px;line-height:1.35;font-weight:700;color:var(--moss-dark);white-space:nowrap}
+.tw-city span{font-size:11px;line-height:1.35;color:#6f6a58;white-space:nowrap}
+.tw-city:hover,.tw-city.on{transform:translate(-50%,-50%) scale(1.07);background:#ffeab6}
+.tw-city:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tw-city.seen span::after{content:"已瀏覽";display:block;color:#4f6b4a}
+#twMapTitle:focus:not(:focus-visible){outline:none}
+.tw-pick-head{display:none}
+.twcard p.tw-foot{margin:8px 0 0;font-size:12px;text-align:center;color:var(--muted)}
+#twStRel{white-space:pre-line}
+.tw-pick{margin:8px auto 0;max-width:340px}
+.tw-pick[hidden]{display:none}
+.tw-pick button{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:5px 12px 5px 5px;min-height:50px;border:1px solid var(--sand);border-radius:12px;background:var(--white);font:inherit;font-size:13px;line-height:1.45;color:var(--moss-dark);text-align:left;cursor:pointer}
+.tw-pick img{flex:none;width:40px;height:40px;border-radius:9px;object-fit:cover}
+.tw-pick span{flex:1}
+.tw-pick i{font-style:normal;color:#8a6d2f}
+.tw-pick button.seen{border-color:var(--moss)}
+.tw-pick button.seen span::after{content:"・已瀏覽";font-size:11.5px;color:var(--muted)}
+.twcard p.tw-sum{margin:0 0 4px;font-size:12.5px;font-weight:600;color:#8a6d2f}
+#twMapHint{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){ .tw-map .halo{animation:none} }
+.tw-cta{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;padding:9px 16px;min-height:58px;border:0;border-radius:14px;background:var(--moss);color:var(--white);font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 5px 14px rgba(30,42,30,.22)}
+.tw-cta svg{flex:none;width:24px;height:40px;fill:#cfe0b4;stroke:#fbf6ea;stroke-width:9}
+.tw-cta span{flex:1;line-height:1.4}
+.tw-cta small{display:block;font-size:12px;font-weight:500;opacity:.88}
+.tw-cta i{font-style:normal;font-size:18px}
+.tw-cta:hover{background:var(--moss-dark)}
+.tw-cta:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes twIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
 @media (min-width:900px){ .twcard{left:auto;right:32px;bottom:auto;top:50%;transform:translateY(-50%);animation-name:twSide} }   /* 桌機放地球右側，不擋台灣愛心與下方材料列 */
 @keyframes twSide{from{opacity:0;transform:translate(12px,-50%)}to{opacity:1;transform:translateY(-50%)}}
-@media (max-width:640px){ .twcard{left:0;right:0;bottom:0;width:auto;transform:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:44vh;max-height:44svh;padding-bottom:calc(8px + env(safe-area-inset-bottom));animation-name:twUp} .twcard.st{max-height:48vh;max-height:48svh} }
+.tw-all[hidden]{display:none}
+@media (min-width:900px){
+  .twcard.mp{width:min(780px,calc(100vw - 64px));max-width:none;right:max(32px,7vw);max-height:92vh;padding:22px 24px;box-shadow:0 18px 50px rgba(30,36,24,.3),0 0 0 100vmax rgba(36,40,28,.26)}
+  .twcard.mp #twMap:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) min(430px,68vh);grid-template-rows:auto auto auto auto 1fr auto auto;column-gap:26px;align-items:start}
+  #twMap > *{grid-column:1}
+  #twMap > .tw-map{grid-column:2;grid-row:1 / -1;max-width:none;align-self:center;margin-top:34px}
+  .twcard.mp #twMapTitle{grid-row:1;margin:28px 0 8px;font-size:23px;line-height:1.4}
+  .twcard.mp p.tw-sum{grid-row:2;font-size:15px;line-height:1.7;margin-bottom:14px}
+  .twcard.mp #twMapHint{grid-row:3;font-size:14px;line-height:1.8}
+  #twMap > .tw-pick{grid-row:4;max-width:none;margin:4px 0 0}
+  .twcard.mp p.tw-foot{grid-row:6;text-align:left;margin:0 0 4px}
+  #twMap > .tw-links{grid-row:7;justify-content:flex-start;margin-left:-10px}
+  #twMap > .tw-links .tw-all{margin:6px 0 0}
+  .tw-city{min-width:88px;min-height:52px}
+  .tw-city b{font-size:17px}
+  .tw-city span{font-size:12px}
+}
+@media (max-width:640px){ .twcard{left:0;right:0;bottom:0;width:auto;transform:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:44vh;max-height:44svh;padding-bottom:calc(8px + env(safe-area-inset-bottom));animation-name:twUp} .twcard.st{max-height:48vh;max-height:48svh} 
+  .twcard.mp{top:calc(8px + env(safe-area-inset-top));bottom:0;max-height:none;box-shadow:0 0 0 100vmax rgba(36,40,28,.42)}
+  .twcard.mp #twMap:not([hidden]){display:flex;flex-direction:column;min-height:calc(100% - 4px)}
+  #twMap > .tw-map{flex:none;margin:6px auto 0}
+  #twMap > .tw-links{margin-top:12px}
+  #twMap > .tw-pick{flex:none;width:100%;position:sticky;bottom:0;z-index:3;margin:0 auto;padding:8px 0 4px;background:var(--soft)}
+  .tw-pick > .tw-pick-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--moss-dark)}
+  .tw-pick .tw-pick-head button{width:auto;min-height:40px;margin:0;padding:6px 14px;border-radius:999px;font-size:13px}
+ .twcard:not(.st):not(.mp){max-height:70vh;max-height:70svh} }
 @keyframes twUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){ .twcard{animation:none} }
 .tag.hub i{background:var(--moss);border-color:var(--moss);color:var(--white)}
@@ -891,15 +952,25 @@ a{color:var(--moss)}
       <button type="button" data-spot="oyster" aria-label="吃完蚵仔，桌上留下的殼：前往牡蠣殼島"><img src="img/tw-oyster.webp" alt=""><span>吃完蚵仔，桌上留下的殼</span><i aria-hidden="true">→</i></button>
       <button type="button" data-spot="denim" aria-label="衣櫃裡那件捨不得丟的牛仔褲：前往牛仔褲島"><img src="img/tw-denim.webp" alt=""><span>衣櫃裡那件捨不得丟的牛仔褲</span><i aria-hidden="true">→</i></button>
     </div>
-    <div class="tw-links"><button type="button" class="tw-all" id="twAll">看看全部七座島</button><button type="button" class="tw-all" id="twStoryBtn">看一個發生在台灣的故事</button></div>
+    <button type="button" class="tw-cta" id="twStoryBtn"><svg viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg><span>打開台灣故事地圖<small id="twCtaNum"></small></span><i aria-hidden="true">→</i></button>
+    <div class="tw-links"><button type="button" class="tw-all" id="twAll">看看全部七座島</button></div>
+    </div>
+    <div id="twMap" hidden>
+      <h2 id="twMapTitle" tabindex="-1">台灣故事亮燈地圖</h2>
+      <p class="tw-sum" id="twMapSum"></p>
+      <p id="twMapHint" aria-live="polite">點開亮起的縣市，認識材料、創作與地方相遇的故事。</p>
+      <div class="tw-map" id="twMapBox"><svg viewBox="0 0 320 344" aria-hidden="true" focusable="false"></svg></div>
+      <div class="tw-pick" id="twPick" hidden></div>
+      <p class="tw-foot">更多故事，持續收錄中。</p>
+      <div class="tw-links"><button type="button" class="tw-all" id="twMapBack">返回材料選項</button><button type="button" class="tw-all" id="twMoreStories">更多材料故事 →</button></div>
     </div>
     <div id="twStory" hidden>
-      <p class="tw-kick">一個地方，一件作品</p>
+      <p class="tw-kick" id="twStKick">一個地方，一件作品</p>
       <h2 id="twStTitle" tabindex="-1"></h2>
       <figure class="tw-ph"><img id="twStImg" alt=""></figure>
       <p class="tw-rel" id="twStRel"></p>
       <p class="tw-txt"><span id="twStTxt"></span> <a class="tw-more" id="twStMore" target="_blank" rel="noopener">看完整故事 ↗</a></p>
-      <div class="tw-acts"><button type="button" class="tw-back" id="twBack">返回材料選項</button><button type="button" class="tw-next" id="twStNext">下一個台灣故事 →</button></div>
+      <div class="tw-acts"><button type="button" class="tw-back" id="twBack">返回台灣地圖</button><button type="button" class="tw-next" id="twStNext">下一個台灣故事 →</button></div>
     </div>
   </aside>
   <aside class="sheet book" id="book" aria-labelledby="bookTitle" aria-hidden="true">
@@ -2274,21 +2345,82 @@ $("sheetClose").addEventListener("click", function(){ closeSheet(true); });
 scrim.addEventListener("click", function(){ closeSheet(true); closeBook(true); });
 // 台灣入口：點愛心 → 小卡選一樣日常材料 → 沿用點島的登島流程；直接關閉就留在原本的地球位置
 // 「一個地方，一件作品」：台灣各地的真實作品故事（Apple 11/15）。新增一則就在這裡加一筆，順序照陣列
-// kind：材料來源／加工地點／創作地點；文字與照片以 Wishlite 官網「永續故事」原文為準
+// kind：材料來源／加工地點／製作地點／創作地點／設計靈感／活動地點／發放地點；文字與照片以 Wishlite 官網「永續故事」原文為準
 var TW_STORIES = [
-  { place:"台北", kind:"材料來源", title:"球場的紅土，變成桌上的一扇窗", rel:"材料來源｜原本在臺北大巨蛋球場上的紅土", txt:"做成紅土再生窗花筆筒名片座，磚牆與窗花的模樣，一側放筆、正面放名片。", img:"img/tw-story-taipei.webp", alt:"紅土再生窗花筆筒名片座，插著筆、放著名片", url:"https://wishlite.com.tw/blog/article/34" },
-  { place:"台南", kind:"創作地點", title:"在考古館，做一顆掌心裡的小地球", rel:"創作地點｜南科考古館七週年館慶", txt:"大家在「永續創作實驗室」用再生紙纖做成地球生命樹，孩子捧起各自完成的那一顆。", img:"img/tw-story-tainan.webp", alt:"孩子們捧著完成的地球生命樹", url:"https://wishlite.com.tw/blog/article/41" }
+  { place:"台北", kind:"材料來源", title:"球場的紅土，變成桌上的一扇窗", rel:"材料來源｜原本在臺北大巨蛋球場上的紅土", txt:"做成紅土再生窗花筆筒名片座，磚牆與窗花的模樣，一側放筆、正面放名片。", img:"img/tw-story-taipei.webp", alt:"紅土再生窗花筆筒名片座，插著筆、放著名片", url:"https://wishlite.com.tw/blog/article/34", m:{ city:"台北", x:206.5, y:37.4 } },
+  { place:"", kind:"企業合作", title:"一份週年紀念，跟著種子卡到各地", rel:"企業合作｜台灣中油\n共同製作｜萱藝新知關懷協會", txt:"未使用、製程淘汰的 NG 尿布紙纖包住種子，由慢飛超人與家長參與製作，送往全台灣的中油加油站點。", img:"img/tw-story-cpc.webp", alt:"台灣中油 80 週年紀念種子卡", url:"https://wishlite.com.tw/blog/article/44", cta:"看看中油種子卡的故事" },
+  { place:"新北萬里", kind:"創作地點", title:"在北海岸的教室，畫出一片海", rel:"創作地點｜新北市萬里區大鵬國小", txt:"台電「與海同行」海洋環境教育課程裡，孩子用咖啡渣肌理，畫出自己的那片海。", img:"img/tw-story-wanli.webp", alt:"大鵬國小孩子舉起完成的海洋主題作品合照", url:"https://wishlite.com.tw/blog/article/43", m:{ city:"新北", x:217.2, y:24.8 } },
+  { place:"桃園", kind:"製作地點", title:"電線桿上的橫擔木，變成桌上的一盞光", rel:"製作地點｜桃園", txt:"回收塑膠開發的橫擔木，完成電力設施上的任務後，加工成方形與圓形燭杯。燭杯的製作地點在桃園。", img:"img/tw-story-taoyuan.webp", alt:"橫擔木加工成的方形與圓形空燭杯", url:"https://wishlite.com.tw/blog/article/42", m:{ city:"桃園", x:185.1, y:41.9 } },
+  { place:"台南", kind:"創作地點", title:"在考古館，做一顆掌心裡的小地球", rel:"創作地點｜南科考古館七週年館慶", txt:"大家在「永續創作實驗室」用再生紙纖做成地球生命樹，孩子捧起各自完成的那一顆。", img:"img/tw-story-tainan.webp", alt:"孩子們捧著完成的地球生命樹", url:"https://wishlite.com.tw/blog/article/41", m:{ city:"台南", x:100.2, y:210 } },
+  { place:"台南", kind:"設計靈感", title:"把車站的記憶，留在桌上", rel:"設計靈感｜臺南車站的新舊站體", txt:"用牡蠣殼再生材料做成紀念禮品，可以放手機平板，也能擴香。", img:"img/tw-story-tainan-station.webp", alt:"臺南車站牡蠣殼支架正面，可見站體浮雕與香氛瓶", url:"https://wishlite.com.tw/blog/article/40", m:{ city:"台南", x:95.3, y:222 } },
+  { place:"高雄", kind:"活動地點", title:"收集來的瓶蓋，變成帶得走的小海龜", rel:"活動地點｜高雄・日月光員工日與親子日", txt:"同仁先把收集的瓶蓋清洗、分類，家人也到現場看再生過程，一起組裝小海龜。", img:"img/tw-story-kaohsiung.webp", alt:"不同顏色的小海龜再生吊飾", url:"https://wishlite.com.tw/blog/article/35", m:{ city:"高雄", x:102.7, y:256 } }
 ];
 var twSi = 0;
-function twView(story){ $("twCard").classList.toggle("st", story); $("twMain").hidden = story; $("twStory").hidden = !story; $("twCard").scrollTop = 0; }
-function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i;
-  $("twStTitle").textContent = d.place + "｜" + d.title; $("twStImg").src = d.img; $("twStImg").alt = d.alt;
+function twView(v){ v = v === true ? "story" : v || "main";
+  $("twCard").classList.toggle("st", v === "story"); $("twCard").classList.toggle("mp", v === "map");
+  $("twMain").hidden = v !== "main"; $("twMap").hidden = v !== "map"; $("twStory").hidden = v !== "story"; $("twCard").scrollTop = 0; }
+// 亮燈條件：故事要能回答「為什麼在這裡」（材料來源、製作、活動、有具體內容的在地合作、設計靈感）；只有公司地址或寄送範圍不加 m；沒有 m 的故事收在「更多材料故事」
+// 台灣地圖：海岸線用經緯度點描出來。新增故事：m:{ city, x, y }（x = 78+(經度-120)*82.4，y = 14+(25.3-緯度)*90）
+// 新縣市再到 TW_CITY 加標籤位置
+var twPins = [], twSeen = {};
+var TW_CITY = { "台北":[278,112], "新北":[278,36], "桃園":[42,42], "台中":[42,112], "台南":[40,220], "高雄":[50,296] };   // 標籤中心（viewBox 320×344）
+(function(){
+  var C = [[121.54,25.29],[121.75,25.15],[121.92,25.12],[122.00,25.01],[121.84,24.86],[121.87,24.58],[121.76,24.30],[121.63,23.98],[121.52,23.60],[121.40,23.20],[121.18,22.76],[121.00,22.60],[120.90,22.35],[120.88,22.15],[120.85,21.91],[120.74,21.93],[120.70,22.08],[120.59,22.37],[120.44,22.46],[120.28,22.60],[120.18,22.89],[120.12,23.03],[120.05,23.12],[120.13,23.38],[120.15,23.55],[120.18,23.79],[120.32,23.98],[120.50,24.28],[120.64,24.45],[120.75,24.62],[120.91,24.83],[121.05,25.05],[121.21,25.12],[121.40,25.17]]
+    .map(function(c){ return [78 + (c[0]-120)*82.4, 14 + (25.3-c[1])*90]; });
+  var n = C.length, d = "M" + C[0].join(" ");
+  for(var i = 0; i < n; i++){ var a = C[(i+n-1)%n], b = C[i], c = C[(i+1)%n], e = C[(i+2)%n];
+    d += "C" + [b[0]+(c[0]-a[0])/6, b[1]+(c[1]-a[1])/6, c[0]-(e[0]-b[0])/6, c[1]-(e[1]-b[1])/6, c[0], c[1]].map(function(v){ return v.toFixed(1); }).join(" "); }
+  var h = '<path class="land" d="' + d + 'Z"/><ellipse class="land" cx="52" cy="158" rx="5" ry="4"/><ellipse class="land" cx="60" cy="169" rx="3" ry="2.5"/>';
+  var cities = [], by = {};
+  TW_STORIES.forEach(function(s, i){ var k = s.m && s.m.city; if(!k) return; if(!by[k]){ by[k] = []; cities.push(k); } by[k].push(i); });
+  cities.forEach(function(k){ var ids = by[k], m = TW_STORIES[ids[0]].m, c = TW_CITY[k];
+    h += '<path class="lead" d="M' + m.x + " " + m.y + "L" + c[0] + " " + c[1] + '"/>'; });
+  TW_STORIES.forEach(function(s, i){ var m = s.m; if(!m) return;
+    h += '<circle class="halo" style="animation-delay:' + (-i*.37) + 's" cx="' + m.x + '" cy="' + m.y + '" r="11"/><circle class="dot" cx="' + m.x + '" cy="' + m.y + '" r="3"/>'; });
+  var box = $("twMapBox"), svg = box.querySelector("svg");
+  svg.innerHTML = '<defs><radialGradient id="twGlow"><stop offset="0" stop-color="#f6dfa4" stop-opacity=".85"/><stop offset=".45" stop-color="#e2b866" stop-opacity=".35"/><stop offset="1" stop-color="#e2b866" stop-opacity="0"/></radialGradient></defs>' + h;
+  cities.forEach(function(k){ var ids = by[k], c = TW_CITY[k];
+    var b = document.createElement("button"); b.type = "button"; b.className = "tw-city"; b.dataset.city = k;
+    b.style.left = (c[0]/320*100) + "%"; b.style.top = (c[1]/344*100) + "%";
+    var name = document.createElement("b"); name.textContent = k;
+    var t = document.createElement("span"); t.textContent = ids.length + " 則故事";
+    b.append(name, t);
+    b.addEventListener("click", function(){ if(ids.length === 1) return twShow(ids[0]); twPickShow(k, ids); });
+    box.appendChild(b); ids.forEach(function(i){ twPins[i] = b; }); });
+  var off = TW_STORIES.filter(function(x){ return !x.m; }), more = $("twMoreStories"); more.hidden = !off.length;
+  more.textContent = off.length === 1 && off[0].cta ? off[0].cta + " →" : "更多材料故事 →";
+  $("twCtaNum").textContent = "看看哪些地方亮起來了";
+  $("twStoryBtn").querySelector("path").setAttribute("d", d + "Z");
+  $("twMapSum").textContent = "跟著材料，看看台灣各地的故事。";
+})();
+// 同一縣市有多則：在地圖下方列出來讓人挑
+function twPickShow(city, ids){ var p = $("twPick"); p.textContent = "";
+  // 手機：清單固定在視線內，附標題與「返回地圖」
+  var hd = document.createElement("div"), hn = document.createElement("span"), hb = document.createElement("button");
+  hd.className = "tw-pick-head"; hn.textContent = (city || "更多材料故事") + "｜" + ids.length + " 則故事"; hb.type = "button"; hb.textContent = "返回地圖";
+  hb.addEventListener("click", function(){ twMapShow(document.querySelector('.tw-city[data-city="' + city + '"]') || $("twMoreStories")); });
+  hd.append(hn, hb); p.appendChild(hd);
+  ids.forEach(function(i){ var s = TW_STORIES[i], b = document.createElement("button"); b.type = "button"; if(twSeen[i]) b.className = "seen";
+    var im = new Image(); im.alt = ""; im.src = s.img; if(s.pos) im.style.objectPosition = s.pos; if(s.flt) im.style.filter = s.flt;
+    var t = document.createElement("span"); t.textContent = s.title; var go = document.createElement("i"); go.setAttribute("aria-hidden", "true"); go.textContent = "→";
+    b.append(im, t, go); b.addEventListener("click", function(){ twShow(i); }); p.appendChild(b); });
+  [].forEach.call(document.querySelectorAll(".tw-city"), function(c){ c.classList.toggle("on", c.dataset.city === city); c.setAttribute("aria-pressed", String(c.dataset.city === city)); });
+  $("twMapHint").textContent = (city ? city + "有 " : "還有 ") + ids.length + " 個故事，想先看哪一個？"; p.hidden = false; p.children[1].focus({ preventScroll:true }); p.scrollIntoView({ block:"nearest" }); }
+function twPickHide(){ $("twPick").hidden = true; [].forEach.call(document.querySelectorAll(".tw-city"), function(c){ c.classList.remove("on"); c.removeAttribute("aria-pressed"); }); }
+function twMapShow(focus){ twPickHide(); var k = Object.keys(twSeen).length; $("twMapHint").textContent = k ? "已瀏覽 " + k + " 則故事，再點開一個亮起的縣市。" : "點開亮起的縣市，認識材料、創作與地方相遇的故事。";
+  twView("map"); (focus || $("twMapTitle")).focus({ preventScroll:true }); }
+// 「下一個」只在同一組裡輪：地圖上的故事一組，還沒有地點的「更多材料故事」一組
+function twGroup(d){ return TW_STORIES.map(function(x, j){ return j; }).filter(function(j){ return !TW_STORIES[j].m === !d.m; }); }
+function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i; twSeen[i] = 1; if(twPins[i] && TW_STORIES.every(function(x, j){ return twPins[j] !== twPins[i] || twSeen[j]; })) twPins[i].classList.add("seen");
+  $("twStTitle").textContent = (d.place ? d.place + "｜" : "") + d.title; $("twStKick").textContent = d.m ? "一個地方，一件作品" : "更多材料故事"; $("twStImg").src = d.img; $("twStImg").alt = d.alt; $("twStImg").style.objectPosition = d.pos || ""; $("twStImg").style.filter = d.flt || "";
   $("twStRel").textContent = d.rel; $("twStTxt").textContent = d.txt;
   var m = $("twStMore"); if(d.url){ m.href = d.url; m.hidden = false; } else m.hidden = true;
-  $("twStNext").hidden = TW_STORIES.length < 2; twView(true); $("twStTitle").focus({ preventScroll:true }); }
-$("twStoryBtn").addEventListener("click", function(){ twShow(0); });
-$("twStNext").addEventListener("click", function(){ twShow((twSi + 1) % TW_STORIES.length); });
-$("twBack").addEventListener("click", function(){ twView(false); $("twStoryBtn").focus({ preventScroll:true }); });
+  $("twStNext").hidden = twGroup(d).length < 2; twView(true); $("twStTitle").focus({ preventScroll:true }); }
+$("twStoryBtn").addEventListener("click", function(){ twMapShow(); });
+$("twMapBack").addEventListener("click", function(){ twView("main"); $("twStoryBtn").focus({ preventScroll:true }); });
+$("twStNext").addEventListener("click", function(){ var g = twGroup(TW_STORIES[twSi]); twShow(g[(g.indexOf(twSi) + 1) % g.length]); });
+$("twMoreStories").addEventListener("click", function(){ var g = twGroup({}); if(g.length === 1) return twShow(g[0]); twPickShow("", g); });
+$("twBack").addEventListener("click", function(){ twMapShow(twPins[twSi] || $("twMoreStories")); });
 TW_STORIES.forEach(function(d){ var im = new Image(); im.src = d.img; });   // 先載好，切換時不空白
 function twOpen(e){ if(e) e.stopPropagation(); var c = $("twCard"); if(!c.hidden){ twClose(); return; } closeSheet(false); closeBook(false); twView(false); c.hidden = false; twTag && twTag.setAttribute("aria-expanded", "true"); setTimeout(function(){ c.querySelector(".tw-opts button").focus({ preventScroll:true }); }, 0); }
 function twClose(refocus){ var c = $("twCard"); if(c.hidden) return; c.hidden = true; if(twTag){ twTag.setAttribute("aria-expanded", "false"); if(refocus) twTag.focus({ preventScroll:true }); } }
