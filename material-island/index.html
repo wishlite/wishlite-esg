@@ -121,7 +121,12 @@ a{color:var(--moss)}
 .tw-city span{font-size:11px;line-height:1.35;color:#6f6a58;white-space:nowrap}
 .tw-city:hover,.tw-city.on{transform:translate(-50%,-50%) scale(1.07);background:#ffeab6}
 .tw-city:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.tw-city.tw-island{border-style:dashed}
+.tw-island{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:48px;padding:0;transform:translate(-50%,-50%);border:0;background:none;font:inherit;cursor:pointer}
+.tw-island b{padding:1px 9px;border:1px solid rgba(246,223,164,.75);border-radius:99px;font-size:13px;font-weight:600;line-height:1.6;letter-spacing:.12em;text-indent:.12em;color:#f9ecc4;white-space:nowrap}
+.tw-island:hover b{background:rgba(35,55,40,.75)}
+.tw-island:focus-visible{outline:none}
+.tw-island:focus-visible b{outline:3px solid #fff;outline-offset:2px}
+.tw-island.seen::after{content:"已瀏覽";position:absolute;top:calc(100% - 9px);font-size:10px;color:#e9dcb4;white-space:nowrap}
 .tw-map .land{transition:fill .25s,filter .25s}
 .tw-map.all .land{fill:#b99a54;filter:drop-shadow(0 0 9px rgba(246,223,164,.85))}
 .tw-city.seen span::after{content:"已瀏覽";display:block;color:#4f6b4a}
@@ -2392,10 +2397,10 @@ var TW_CITY = { "台北":[278,112], "新北":[278,36], "桃園":[42,42], "台中
     box.appendChild(b); ids.forEach(function(i){ twPins[i] = b; }); });
   var off = TW_STORIES.filter(function(x){ return !x.m; }), more = $("twMoreStories"); more.hidden = !off.length;
   more.textContent = off.length === 1 && off[0].cta ? off[0].cta + " →" : "更多故事 →";
-  // 送往全台的故事放在地圖的海面上：沒有光點和引線，不指向任何地點
+  // 送往全台的故事：本島中間一個小小的「全台」，沒有光點和引線，不指向任何地點
   if(off.length === 1 && off[0].island){ var ai = TW_STORIES.indexOf(off[0]), ab = document.createElement("button");
-    ab.type = "button"; ab.className = "tw-city tw-island"; ab.style.left = (262/320*100) + "%"; ab.style.top = (268/344*100) + "%";
-    var an = document.createElement("b"); an.textContent = "全台"; var at = document.createElement("span"); at.textContent = off[0].island; ab.append(an, at);
+    ab.type = "button"; ab.className = "tw-island"; ab.style.left = (164/320*100) + "%"; ab.style.top = (158/344*100) + "%"; ab.setAttribute("aria-label", "全台｜" + off[0].island + "的故事");
+    var an = document.createElement("b"); an.textContent = "全台"; ab.append(an);
     ["pointerenter","focus"].forEach(function(ev){ ab.addEventListener(ev, function(){ box.classList.add("all"); }); });
     ["pointerleave","blur"].forEach(function(ev){ ab.addEventListener(ev, function(){ box.classList.remove("all"); }); });
     // 點了先讓整座台灣亮起來，再打開故事
