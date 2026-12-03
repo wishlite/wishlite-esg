@@ -3,9 +3,10 @@
 // 中文版改了文字之後要重跑一次；有沒翻到的中文，這支會直接報錯停下，不會產出半中半英的頁面。
 import fs from 'node:fs';
 import {ranges, CJK} from './segments.mjs';
+import {COPY, UI} from './copy.mjs';
 
 const dir = new URL('.', import.meta.url).pathname;
-const dict = JSON.parse(fs.readFileSync(dir + 'en.json', 'utf8'));
+const dict = {...JSON.parse(fs.readFileSync(dir + 'en.json', 'utf8')), ...UI};
 let src = fs.readFileSync(dir + '../index.html', 'utf8');
 
 function patch(find, to, all = false){
@@ -54,6 +55,35 @@ for(const [zh, en] of [['牡蠣殼','oyster shells'],['咖啡渣','coffee ground
 // 小屋結尾對白：中文逐字浮現；英文逐「詞」浮現，否則空格會消失、長句不換行
 patch(`Array.from(line).map(function(c){ return '<span style="animation-delay:' + (red ? 0 : (k++)*25) + 'ms">' + c + "</span>"; }).join("")`,
       `line.split(" ").map(function(c){ return '<span style="animation-delay:' + (red ? 0 : (k++)*80) + 'ms">' + c + "</span>"; }).join(" ")`);
+
+// 2b. 精簡版英文文案：整句替換（先於逐段翻譯），任何一句對不上就停下
+for(const [key, table] of Object.entries(COPY)){
+  const prop = key === 'say' ? 'say' : key;
+  const used = new Set();
+  src = src.replace(new RegExp('\\b' + prop + ':"((?:[^"\\\\]|\\\\.)*)"', 'g'), (m, v) => {
+    const zh = v.split('\\n').join('');
+    if(!(zh in table)) return m;
+    used.add(zh); return prop + ':' + JSON.stringify(table[zh]);
+  });
+  const unused = Object.keys(table).filter(k => !used.has(k));
+  if(unused.length) throw new Error(`copy.mjs 的 ${key} 對不上中文版：\n` + unused.join('\n'));
+}
+for(const m of src.matchAll(/\b(sub|fact|ours|invite):"([^"]*)"/g)) if(/[一-鿿]/.test(m[2]) && m[2].length > 6) throw new Error('還沒有精簡英文：' + m[0]);
+patch(src.match(/var OP_LINES = \[[^\]]*\];/)[0], 'var OP_LINES = ["What could these materials become?"];');
+patch('"跟小森去" + SPOTS[nx].name + "島" : "打開地圖"', '"Explore " + SPOTS[nx].name + " Island" : "打開地圖"');
+patch('"跟小森去" + SPOTS[nx].name + "島" : "跟小森回工作室"', '"Next: " + SPOTS[nx].name + " Island" : "跟小森回工作室"');
+patch('nbShow("跟小森去" + t.name + "島"', 'nbShow("Next: " + t.name + " Island"');
+
+// 2c. 小屋結尾重新分主次（只改英文版）：一句對白、參與紀錄一行、Facts & sources 收合、一個主按鈕、其餘輕量連結
+const endLine = src.match(/<div class="hs-end" id="hsEnd">.*<\/div>(?=\n)/)[0];
+patch(endLine, '<button type="button" class="en-tex" id="hsMore" hidden></button>\n    <div class="hs-end en-end" id="hsEnd"><p class="en-ours" id="hsImpO"></p><details class="en-facts" id="hsImpact" hidden><summary>Facts &amp; sources</summary><div class="en-facts-body"><p id="hsImpF"></p><small id="hsImpS"></small></div></details><button type="button" class="main" id="hsOther"></button><p class="en-light"><button type="button" id="hsMap">Map</button><button type="button" id="hsPlan">Plan an activity</button></p><p class="en-light en-shop"><a id="hsWs" class="hs-link" href="#" target="_blank" rel="noopener">Workshops ↗</a><a id="hsWorks" class="hs-link" href="#" target="_blank" rel="noopener">Gifts &amp; kits ↗</a></p></div>');
+patch('var im = hs.S.impact; $("hsImpact").hidden = !im; if(im){', 'var im = hs.S.impact; $("hsImpact").hidden = !(im && im.fact); $("hsImpact").open = false; $("hs").classList.remove("facts"); $("hsImpO").hidden = !im; if(im){');
+patch('$("hsMore").hidden = hs.moreSeen || !hs.S.more; ', '$("hsMore").hidden = true; ');
+patch('$("hsEnd").classList.remove("on"); $("hsMore").hidden = false;', '$("hsEnd").classList.remove("on"); $("hsMore").hidden = true;');
+// 「看紋路」移到對應作品旁；看完回到那一幕
+patch('$("hs").classList.toggle("center", !!sc.center); hsShow(sc); hsSub(sc.sub);', '$("hs").classList.toggle("center", !!sc.center); $("hs").classList.remove("facts"); hsShow(sc); hsSub(sc.sub); hsTex(sc);');
+patch('function hsMore(){ $("hs").classList.remove("center");', 'function hsTex(sc){ var b = $("hsMore"), on = !!(hs.S.more && sc.img && sc.img.indexOf("work-oyster-crystal") >= 0); b.hidden = !on; if(on){ var st = $("hsStage"); b.style.top = (st.offsetTop + st.offsetHeight + 10) + "px"; } }\n$("hsImpact").addEventListener("toggle", function(){ $("hs").classList.toggle("facts", this.open); if(!this.open && hs) hsEndFit(); });\nfunction hsMore(){ hs.back = hs.i; $("hsMore").hidden = true; $("hs").classList.remove("center");');
+patch('hsMoreGo(hs.mk + 1); else hsEnd(); return; }', 'hsMoreGo(hs.mk + 1); else if(hs.back >= 0 && hs.back < hs.S.scenes.length){ hs.lastSub = null; hsGo(hs.back); } else hsEnd(); return; }');
 
 // 3. 逐段翻譯
 const {segs, regexes} = ranges(src);

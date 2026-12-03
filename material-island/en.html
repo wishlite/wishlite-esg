@@ -689,6 +689,7 @@ a{color:var(--moss)}
 @media (prefers-reduced-motion:reduce){.op-kicker,.opening h2 span,.op-sub{animation:none;opacity:1}.op-stop{transition:none}}
 .nextbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:6;width:min(380px,calc(100% - 32px));transform:translateX(-50%);padding:12px 12px 10px;border-radius:22px;background:rgba(255,253,248,.97);box-shadow:0 12px 32px rgba(46,70,48,.22);text-align:center}
 .nextbar[hidden]{display:none!important}
+.nextbar[data-kind="door"]{background:none;box-shadow:none;padding:6px 12px}.nextbar[data-kind="door"] .nb-k:empty,.nextbar[data-kind="door"] .nb-more:empty{display:none}
 #propTips{position:fixed;inset:0;pointer-events:none;z-index:5}
 .expop.find-strip{max-height:none;overflow:visible;padding:12px 44px 12px 12px;border-radius:18px;bottom:calc(88px + env(safe-area-inset-bottom))}
 .expop.find-strip #exPopBody{display:flex;gap:12px;align-items:center}
@@ -928,7 +929,7 @@ a{color:var(--moss)}
 
   <div class="intro" id="intro">
     <h2>Every material<br>still has somewhere to go.</h2>
-    <p>Pick an island and discover new possibilities with Xiaosen.</p>
+    <p>Choose an island. Discover what materials can become.</p>
   </div>
   <div class="zoom" role="group" aria-label="Zoom">
     <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
@@ -966,12 +967,12 @@ a{color:var(--moss)}
   <aside class="twcard" id="twCard" hidden role="dialog" aria-labelledby="twTitle">
     <button type="button" class="x" id="twClose" aria-label="Close">×</button>
     <div id="twMain">
-    <h2 id="twTitle">Which of these did you meet today?</h2>
-    <p>A cup of coffee, a plate of oysters, or that old pair of jeans in your wardrobe. Pick one and Xiaosen will show you what it can become.</p>
+    <h2 id="twTitle">Seen any of these today?</h2>
+    <p>Pick one to discover what it could become.</p>
     <div class="tw-opts">
-      <button type="button" data-spot="coffee" aria-label="Grounds left in the filter after your coffee: go to Coffee Island"><img src="img/tw-coffee.webp" alt=""><span>Grounds left in the filter after your coffee</span><i aria-hidden="true">→</i></button>
-      <button type="button" data-spot="oyster" aria-label="Shells left on the table after the oysters: go to Oyster-Shell Island"><img src="img/tw-oyster.webp" alt=""><span>Shells left on the table after the oysters</span><i aria-hidden="true">→</i></button>
-      <button type="button" data-spot="denim" aria-label="The old jeans you cannot let go of: go to Denim Island"><img src="img/tw-denim.webp" alt=""><span>The old jeans you cannot let go of</span><i aria-hidden="true">→</i></button>
+      <button type="button" data-spot="coffee" aria-label="Used coffee grounds: go to Coffee Island"><img src="img/tw-coffee.webp" alt=""><span>Used coffee grounds</span><i aria-hidden="true">→</i></button>
+      <button type="button" data-spot="oyster" aria-label="Leftover oyster shells: go to Oyster Shell Island"><img src="img/tw-oyster.webp" alt=""><span>Leftover oyster shells</span><i aria-hidden="true">→</i></button>
+      <button type="button" data-spot="denim" aria-label="Old jeans you still love: go to Denim Island"><img src="img/tw-denim.webp" alt=""><span>Old jeans you still love</span><i aria-hidden="true">→</i></button>
     </div>
     <button type="button" class="tw-cta" id="twStoryBtn"><svg viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg><span>Open the Taiwan map<small id="twCtaNum"></small></span><i aria-hidden="true">→</i></button>
     <div class="tw-links"><button type="button" class="tw-all" id="twAll">See all seven islands</button></div>
@@ -1013,12 +1014,12 @@ a{color:var(--moss)}
     <a class="pill site-return" href="https://wishlite.com.tw/" aria-label="Back to the Wishlite website">← Website</a>
     <div class="op-top"><p class="op-kicker">Material Island | Wishlite</p>
       <h2 id="opTitle"><span class="op-l1">Every material</span><span class="op-l2">still has somewhere to go.</span></h2>
-      <p class="op-sub">Visit seven islands with Xiaosen<br>and see what these materials can become.</p></div>
+      <p class="op-sub">Visit seven islands with Xiaosen<br>and see what they become.</p></div>
     <button type="button" class="op-stop" id="opStop" hidden><b id="opStopT"></b><span id="opStopQ"></span></button>
     <button type="button" class="op-skipanim" id="opSkipAnim">Skip</button>
     <span class="op-pin" id="opPin" aria-hidden="true">Xiaosen is here</span><p class="op-say" id="opSay" hidden aria-live="polite"></p>
     <div class="op-bottom"><button type="button" class="op-go" id="opGo">Set off with Xiaosen</button>
-      <div class="op-links"><button type="button" class="op-skip" id="opSkip">I’ll explore on my own</button><button type="button" class="op-skip" id="opReplay" hidden>Replay the opening</button></div></div>
+      <div class="op-links"><button type="button" class="op-skip" id="opSkip">Explore on my own</button><button type="button" class="op-skip" id="opReplay" hidden>Replay the opening</button></div></div>
   </section>
   <div class="nextbar" id="nextBar" hidden role="group" aria-label="Next">
     <p class="nb-k">Next</p>
@@ -1040,7 +1041,8 @@ a{color:var(--moss)}
     <img class="hs-sen" id="hsSen" alt="">
     <p class="hs-sub" id="hsSub" aria-live="polite"></p>
     <div class="hs-bar"><button type="button" class="hs-btn hs-prev" id="hsPrev" aria-label="Previous line">‹</button><button type="button" class="hs-btn hs-pause" id="hsPause" aria-label="Pause" hidden>❚❚</button><div class="hs-dots" id="hsDots"></div><button type="button" class="hs-btn hs-next" id="hsNext" aria-live="polite">Next ›</button></div>
-    <div class="hs-end" id="hsEnd"><div class="hs-impact" id="hsImpact" hidden><p class="f" id="hsImpF"></p><small id="hsImpS"></small><p class="o" id="hsImpO"></p></div><button type="button" class="main" id="hsOther">Visit another island</button><div class="hs-nav"><button type="button" id="hsMap">Open the map and choose</button><button type="button" id="hsMore">Look closer at the shell texture</button></div><div class="hs-join"><p class="hs-links"><a id="hsWs" class="hs-link" href="#" target="_blank" rel="noopener">See workshops ↗</a><a id="hsWorks" class="hs-link" href="#" target="_blank" rel="noopener">See gifts and kits ↗</a></p><button type="button" id="hsPlan">Prepare an activity enquiry</button></div></div>
+    <button type="button" class="en-tex" id="hsMore" hidden></button>
+    <div class="hs-end en-end" id="hsEnd"><p class="en-ours" id="hsImpO"></p><details class="en-facts" id="hsImpact" hidden><summary>Facts &amp; sources</summary><div class="en-facts-body"><p id="hsImpF"></p><small id="hsImpS"></small></div></details><button type="button" class="main" id="hsOther"></button><p class="en-light"><button type="button" id="hsMap">Map</button><button type="button" id="hsPlan">Plan an activity</button></p><p class="en-light en-shop"><a id="hsWs" class="hs-link" href="#" target="_blank" rel="noopener">Workshops ↗</a><a id="hsWorks" class="hs-link" href="#" target="_blank" rel="noopener">Gifts &amp; kits ↗</a></p></div>
   </div>
 
   <div class="reveal" id="reveal" inert aria-hidden="true" role="group" aria-label="Material discovery">
@@ -1087,7 +1089,7 @@ const ENTERPRISE_LINE_MSG = "https://line.me/R/oaMessage/@728zvmqz/?";
 
 var SEN_BASE = "img/sen-base.webp";
 var SPOTS = [
-  { id:"coffee", pier:[.366, .698], ritual:{ say:"What can the grounds in your cup become?", wear:"Put on the coffee gear", fx:"pop", walk:.3, wave:true, v2:true, spin:true, more:["b2"], path:[.6, .45], depth:[.47, .58], decor:true, shell:[0.625, 0.7781, 0.9886, 0.9844] }, showcase:true, theater:["img/en/ch1-coffee.jpg", "Material theatre: tiny figures carry and shovel coffee grounds beside a cup of coffee"], finder:"coffee", body3d:"img/v2-isl-coffee.webp", plaza:0.58, brief:"The cup’s job is done. The story on the making table is just starting.", name:"Coffee", line:"The coffee’s finished. I’m still busy.",
+  { id:"coffee", pier:[.366, .698], ritual:{ say:"What can coffee grounds become?", wear:"Put on the coffee gear", fx:"pop", walk:.3, wave:true, v2:true, spin:true, more:["b2"], path:[.6, .45], depth:[.47, .58], decor:true, shell:[0.625, 0.7781, 0.9886, 0.9844] }, showcase:true, theater:["img/en/ch1-coffee.jpg", "Material theatre: tiny figures carry and shovel coffee grounds beside a cup of coffee"], finder:"coffee", body3d:"img/v2-isl-coffee.webp", plaza:0.58, brief:"The cup’s job is done. The story on the making table is just starting.", name:"Coffee", line:"The coffee’s finished. I’m still busy.",
     img:"img/en/ch1-coffee.jpg", obj:"img/obj-coffee.webp", sen:"img/sen-coffee-original-pack-v2.webp", alt:"A small pile of coffee grounds and a few coffee beans",
     body:"<p>Grounds left from daily brewing become materials for making by hand. The aroma and texture are still there, bringing sustainability from an idea into everyday life.</p>",
     ws:[["Coffee-ground prosperity aroma tag", "https://wishlite.com.tw/service/detail/30", "", "img/work-coffee-paiv.webp"], ["Coffee-ground aroma lamp", 410, "", "img/work-coffee-lamp.webp"], ["Coffee-ground sea turtle texture painting", 377, "", "img/work-coffee-turtle.webp"], ["Coffee-ground aroma stone", 448, "", "img/work-coffee-stone.webp"]],
@@ -1099,7 +1101,7 @@ var SPOTS = [
     ws:[["Denim and metal-letter charm", 413, "", "img/work-denim-letter.webp"], ["Denim coaster", 411, "Fixed in place with craft glue.", "img/work-denim-coaster.webp"]],
     kits:[["Denim coaster DIY kit", NOTION + "DIY-32570427468180848f8dd1ee3dc4cd7c", "img/kit-denim-coaster.webp"], ["Denim letter charm DIY kit", NOTION + "362b534f7ba64382b196c207df02df83", "img/kit-denim-letter-clean.webp"]],
     gifts:[], pending:"Details on the denim’s source and preparation will be added once confirmed." },
-  { id:"oyster", pier:[.37, .74], ritual:{ say:"Oh, here’s an oyster shell.", wear:"Put on the oyster gear", tap:true, invite:"Come inside. What else can oyster shells become?", walk:-.32, v2:true, shell:[0.0379, 0.8203, 0.3617, 0.9828] }, finder:"oyster", body3d:"img/v2-isl-oyster.webp", plaza:.46, brief:"From shell to planter. Now it’s my turn to look after a plant.", name:"Oyster Shell", line:"Dinner’s over. The shell gets a second half.",
+  { id:"oyster", pier:[.37, .74], ritual:{ say:"An oyster shell!", wear:"Put on the oyster gear", tap:true, invite:"Step inside. See what it can become.", walk:-.32, v2:true, shell:[0.0379, 0.8203, 0.3617, 0.9828] }, finder:"oyster", body3d:"img/v2-isl-oyster.webp", plaza:.46, brief:"From shell to planter. Now it’s my turn to look after a plant.", name:"Oyster Shell", line:"Dinner’s over. The shell gets a second half.",
     img:"img/en/ch3-oyster.jpg", obj:"img/obj-oyster.webp", sen:"img/sen-oyster-holding-shell.webp", alt:"Two oyster shells, broken pieces and a small pile of shell powder",
     body:"<p>The oyster gets eaten, but the shell doesn’t disappear. Made mainly of calcium carbonate, it is sorted, cleaned, dried, crushed and ground before it can become a material again.</p>",
     kits:[["Ocean breeze aroma stone DIY kit", NOTION + "32570427468180488f1de0a7385b3061", "img/kit-oyster-ocean.webp"], ["Crystal Wish aroma stone DIY kit", NOTION + "33570427468180058989fdc895ed3d6f", "img/kit-oyster-crystal.webp"]],
@@ -1125,7 +1127,7 @@ var SPOTS = [
     ws:[["Seed Earth", 259, "", "img/work-diaper-seedearth.webp"], ["Earth Tree of Life", 419, "", "img/work-diaper-tree.webp"], ["Earth pulp-painting fridge magnet", 437, "", "img/work-diaper-magnet.webp"]],
     kits:[["Seed Earth DIY kit", OFFICIAL + "258", "img/kit-diaper-seedearth.webp"]],
     gifts:[["Earth seed card", NOTION + "325704274681819bb9c7c8ce0b70cc3d", "img/gift-diaper-card.webp"], ["Seed Earth (boxed edition)", NOTION + "325704274681818cbb06eb283f54dc56", "img/gift-diaper-box.webp"]] },
-  { id:"caps", pier:[.340, .677], ritual:{ say:"What can these bottle caps become?", wear:"Put on the bottle-cap gear", fx:"turtles", walk:.3, wave:true, spin:true, depth:[0.42, 0.52], bigShell:true, v2:true, shell:[0.6856, 0.8422, 0.9678, 0.9812] }, showcase:true, theater:["img/ch5-caps-v2.jpg", "Material theatre: bottle caps are cut into flakes and pressed into colourful sea turtles"], finder:"caps", body3d:"img/v2-isl-caps.webp", plaza:0.52, brief:"Small and round, and with a little imagination they swim into everyday life.", name:"Bottle Cap", line:"The bottle’s empty. The cap has new ideas.",
+  { id:"caps", pier:[.340, .677], ritual:{ say:"What can bottle caps become?", wear:"Put on the bottle-cap gear", fx:"turtles", walk:.3, wave:true, spin:true, depth:[0.42, 0.52], bigShell:true, v2:true, shell:[0.6856, 0.8422, 0.9678, 0.9812] }, showcase:true, theater:["img/ch5-caps-v2.jpg", "Material theatre: bottle caps are cut into flakes and pressed into colourful sea turtles"], finder:"caps", body3d:"img/v2-isl-caps.webp", plaza:0.52, brief:"Small and round, and with a little imagination they swim into everyday life.", name:"Bottle Cap", line:"The bottle’s empty. The cap has new ideas.",
     img:"img/en/ch5-caps.jpg", obj:"img/obj-caps.webp", sen:"img/sen-caps.webp", alt:"Five colourful plastic bottle caps and chopped cap flakes",
     body:"<p>The drink is finished. The cap has somewhere else to go.</p><p>With their round shape, bright colours and a little imagination, they swim as fish, turn into turtles and stay in our daily lives.</p>",
     ws:[["Bottle-cap sea turtle workshop", 375, "", "img/work-caps-turtle.webp"]],
@@ -3055,7 +3057,7 @@ function nextIslandGuide(s){   // 下一站：推薦一座還沒去過的島（�
   if(nx < 0){ var home = function(){ nbHide("next"); openEnd(); };   // 七座島都走完：明確邀請回 Wishlite 總部坐坐（Apple 11/12 00:12）
     nbShow("Back to the studio with Xiaosen", home, [["Open the map", openMap]], "next", "All seven material islands visited! Come back to Wishlite HQ and sit a while."); say("All seven material islands visited! Come back to Wishlite HQ and sit a while."); return; }
   var t = SPOTS[nx];
-  nbShow("Join Xiaosen at " + t.name + " Island", function(){ nbHide("next"); openSpot(nx, "explore"); }, [["Open the map and choose", openMap]], "next", "Which material shall we see next?");
+  nbShow("Next: " + t.name + " Island", function(){ nbHide("next"); openSpot(nx, "explore"); }, [["Open the map and choose", openMap]], "next", "Which material shall we see next?");
   say("Which material shall we see next?");
 }
 function exLeave(){ nbHide("next"); if(!exp) return; var s = exp.s; exPopClose(true); exp = null; $("exBar").hidden = true; nbHide("ex"); if(s._sen){ s._sen.userData.ox = 0; if(s._lay) s._sen.userData.plazaAt = s.plaza; s._sen.material.opacity = 1; if(s._sen.userData.rit) s._sen.userData.rit.ly = 0; } }
@@ -3137,12 +3139,12 @@ var WORK_LINE = { "Oyster-shell succulent planter":"A new home for a bit of gree
 // 換裝提示剪短，只留「點點○○」（Apple 11/11 21:16）
 var TAP = {   // 各島：點材料拿起即變身 → 箭頭邀請進屋 → 材料轉變圖 → 真實作品（六島文字：Apple 11/08 13:53 正式版）
   oyster:{ tip:"oyster shells", title:"From one shell to small things for daily life.", cap:"Oyster shells are prepared and ground, then combined with other materials into small things for daily life.", steps:["Whole shell", "Pieces and powder", "Finished piece"] },
-  coffee:{ tip:"coffee grounds", say:"What can the grounds in your cup become?", invite:"Come inside and see coffee grounds in a new form.", title:"After the coffee, the story goes on.", cap:"Grounds are collected and dried, then combined with other materials into small things for daily life.", steps:["Coffee beans", "Brewed grounds", "Dried grounds", "Coffee-ground charm"] },
-  denim:{ tip:"denim", say:"What else can these jeans become?", invite:"Come inside and see what else your jeans can do with you.", title:"A new shape, still part of your days.", cap:"Old jeans are sorted, keeping the grain of the cloth, and become new pocket or desk items.", steps:["Old jeans", "Denim strips", "Denim coaster"] },
-  diaper:{ tip:"paper fibre", say:"This clump of fibre came from off-spec diapers!", invite:"Come inside and see what diapers can become!", title:"From an off-spec diaper to a little Earth in your hand.", cap:"Fibre from off-spec diapers is prepared, then combined with other materials into different pieces.", steps:["Off-spec diaper", "Paper fibre", "Seed Earth"] },
-  caps:{ tip:"bottle caps", say:"What can these bottle caps become?", invite:"Come inside and see how caps become sea turtles.", title:"A familiar cap becomes a sea turtle in your palm.", cap:"Recovered caps are sorted, cleaned, shredded and remade into sea turtles.", steps:["Recovered caps", "Sorted flakes", "Sea turtle"] },
-  board:{ tip:"drink bottles", say:"What can a finished probiotic drink bottle become?", invite:"Come inside and see how recovered plastic becomes board.", title:"From recovered plastic to a new place in daily life.", cap:"Recovered plastics such as drink bottles and foam trays are sorted and reprocessed into JLM recycled board, then used in everyday pieces.", src:"Material source | JLM Technology", steps:["Drink bottles and foam", "Plastic flakes", "Recycled pellets", "JLM recycled board"] },
-  natural:{ tip:"leaf", say:"Look closer. Fine lines are hidden in the leaf.", invite:"Come inside and see what natural materials can keep.", title:"Keep a little nature in everyday life.", stepsHead:"The journey of a leaf", cap:"Once prepared, the fine veins remain and become a bookmark to read with.", worksLead:"More everyday uses for natural materials.", steps:["Fresh green leaf", "Leaf veins", "Leaf-vein bookmark"] } };
+  coffee:{ tip:"coffee grounds", say:"What can coffee grounds become?", invite:"Step inside. See their new look.", title:"After the coffee, the story goes on.", cap:"Grounds are collected and dried, then combined with other materials into small things for daily life.", steps:["Coffee beans", "Brewed grounds", "Dried grounds", "Coffee-ground charm"] },
+  denim:{ tip:"denim", say:"What can old jeans become?", invite:"Step inside. See what jeans can do.", title:"A new shape, still part of your days.", cap:"Old jeans are sorted, keeping the grain of the cloth, and become new pocket or desk items.", steps:["Old jeans", "Denim strips", "Denim coaster"] },
+  diaper:{ tip:"paper fibre", say:"Fibre from unused factory-reject diapers!", invite:"Step inside. See what it becomes.", title:"From an off-spec diaper to a little Earth in your hand.", cap:"Fibre from off-spec diapers is prepared, then combined with other materials into different pieces.", steps:["Off-spec diaper", "Paper fibre", "Seed Earth"] },
+  caps:{ tip:"bottle caps", say:"What can bottle caps become?", invite:"Step inside. Meet the little turtles.", title:"A familiar cap becomes a sea turtle in your palm.", cap:"Recovered caps are sorted, cleaned, shredded and remade into sea turtles.", steps:["Recovered caps", "Sorted flakes", "Sea turtle"] },
+  board:{ tip:"drink bottles", say:"What can empty drink bottles become?", invite:"Step inside. See plastic become board.", title:"From recovered plastic to a new place in daily life.", cap:"Recovered plastics such as drink bottles and foam trays are sorted and reprocessed into JLM recycled board, then used in everyday pieces.", src:"Material source | JLM Technology", steps:["Drink bottles and foam", "Plastic flakes", "Recycled pellets", "JLM recycled board"] },
+  natural:{ tip:"leaf", say:"Look closer. Leaves hide fine veins.", invite:"Step inside. See what nature can leave.", title:"Keep a little nature in everyday life.", stepsHead:"The journey of a leaf", cap:"Once prepared, the fine veins remain and become a bookmark to read with.", worksLead:"More everyday uses for natural materials.", steps:["Fresh green leaf", "Leaf veins", "Leaf-vein bookmark"] } };
 SPOTS.forEach(function(s){ var T = TAP[s.id]; if(!T || !s.ritual) return; s.ritual.tap = true; if(T.say) s.ritual.say = T.say; if(T.invite) s.ritual.invite = T.invite; });
 function STEP_NAMES_OF(s){ return (TAP[s.id] && TAP[s.id].steps) || []; }
 function STEPS_HTML(s){   // 手機：轉變階段分格左右滑，露出下一格圖片一角，標籤固定顯示目前這格；桌機：完整橫圖
@@ -3765,7 +3767,7 @@ function placeReveal(dt){
 var introBox = null;
 function placeTags(){
   introBox = intro.hidden ? null : intro.getBoundingClientRect();
-  if(TW){ if(!twTag){ twTag = document.createElement("button"); twTag.type = "button"; twTag.className = "tag here"; twTag.setAttribute("aria-label", "Taiwan, where we are: Which of these did you meet today?"); twTag.innerHTML = "<i>♥</i><span>Taiwan, where we are</span>"; twTag.addEventListener("click", twOpen); tagsEl.appendChild(twTag); } placeTag(twTag, TW.p, TW.n); }
+  if(TW){ if(!twTag){ twTag = document.createElement("button"); twTag.type = "button"; twTag.className = "tag here"; twTag.setAttribute("aria-label", "Taiwan, where we are: Seen any of these today?"); twTag.innerHTML = "<i>♥</i><span>Taiwan, where we are</span>"; twTag.addEventListener("click", twOpen); tagsEl.appendChild(twTag); } placeTag(twTag, TW.p, TW.n); }
   SPOTS.forEach(function(sp){
     if(!sp._isl) return;
     // 名牌錨在島體圖本身的上緣（島體圖會轉向鏡頭並浮在地球前），才不會落到後方的島上
@@ -3784,7 +3786,7 @@ function opNext(){ return SPOTS.findIndex(function(s){ return s.ritual && !dress
 function opReturning(){ return seenCount() > 0 || Object.keys(dressed).length > 0; }
 function openingShow(replay){
   var o = $("opening"), back = !replay && opReturning(); appEl.classList.add("op-on"); o.hidden = false; o.classList.remove("out"); intro.hidden = true; chips.hidden = true;
-  var nx = opNext(); $("opGo").textContent = nx >= 0 ? "Join Xiaosen at " + SPOTS[nx].name + " Island" : "Open the map"; $("opReplay").hidden = !back; opStopOff();   // 主按鈕寫出實際目的地（Apple 11/15）
+  var nx = opNext(); $("opGo").textContent = nx >= 0 ? "Explore " + SPOTS[nx].name + " Island" : "Open the map"; $("opReplay").hidden = !back; opStopOff();   // 主按鈕寫出實際目的地（Apple 11/15）
   [].forEach.call(o.querySelectorAll(".op-kicker,.opening h2 span"), function(e){ e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
   clearTimeout(opAnim); $("opSkipAnim").classList.add("gone");
   if(back || opReduced()){ flyTo(homePose(), true); opPinOn(); opStopLater(); return; }   // 回訪或減少動態：直接看見地球
@@ -3796,7 +3798,7 @@ function opFrame(){ var s = size(), tr = document.querySelector("#opening .op-to
   var L = side ? tr.right + 24 : 0, T = side ? 60 : tr.bottom + 96, Rr = s.w, B = bt.top - 12;
   return { ox: s.w/2 - (L + Rr)/2, oy: s.h/2 - (T + B)/2, fh: B - T }; }   // fh：可用高度太矮（橫放小螢幕）時鏡頭退遠一點
 function opPull(){ viewTo = { ox:0, oy:0 }; flyTo(homePose(), false, 3.4); (function wait(){ opAnim = setTimeout(function(){ if(flying) wait(); else opDone(); }, 120); })(); }   // 等鏡頭真的停下來才算拉遠完成
-var OP_LINES = ["Hi, I’m Xiaosen! Welcome to Wishlite.", "Today we sail from here to visit seven material islands.", "Let’s see what coffee grounds, denim, oyster shells and more can become."];   // Apple 11/11 17:51 定稿
+var OP_LINES = ["What could these materials become?"];   // Apple 11/11 17:51 定稿
 var OP_TYPE = 60;   // 每個字 60 毫秒，三句約 9 秒
 function opTalk(done){ var b = $("opSay"), li = 0; b.hidden = false; b.textContent = "";   // 泡泡大小跟著每一句的字數走：整句的字先排好（還沒出現的字是透明的），所以打字時泡泡不會變大變小（Apple 11/11 20:25）
   requestAnimationFrame(opSayTick); b.classList.add("on");
@@ -3901,59 +3903,59 @@ var STEP_LABEL = {   // 製程每一步的名稱（取自原本總覽頁的名�
   natural:[["img/v2-story-natural-r1.webp","Osmanthus leaves",1],["img/v2-story-natural-r3.webp","Removing leaf flesh",2],["img/v2-story-natural-r4.webp","Leaf veins",3],["img/v2-story-natural-r5.webp","Dyed leaf veins",4]] };   // 第三個值＝第幾步（同一步可有兩張照片）
 var STORY = {
   coffee:{ place:"Coffee house", sen:"img/sen-coffee-original-pack-v2.webp", manualNext:true,
-    impact:{ fact:"Taiwan drinks more than 3.7 billion cups of coffee a year,\nleaving about 111,000 tonnes of grounds.", src:"Source: Ministry of Environment, December 2025", ours:"At Wishlite, about 1,350 participants\nhave turned coffee grounds into new pieces by hand." },   // Apple 11/23 定：環境部數據，參與人次約 1350
+    impact:{ fact:"Taiwan drinks more than 3.7 billion cups of coffee a year, leaving about 111,000 tonnes of grounds.", src:"Source: Ministry of Environment, December 2025", ours:"Around 1,350 attendances across Wishlite’s coffee-grounds workshops." },   // Apple 11/23 定：環境部數據，參與人次約 1350
     acts:["See the change", "Back to daily life"], more:null, scenes:[
     { act:0, video:"video/en/coffee-material-story.mp4", poster:"video/en/coffee-material-story-poster.jpg", clickPlay:true, waitForEnd:true, sub:"" },
-    { act:0, clear:true, center:true, sub:"So even after brewing,\ncoffee grounds can still be used." },
-    { act:1, img:"img/v2-story-coffee-4.webp", at:"72% 52%", z0:1.3, z1:1.4, sub:"In a new form,\ncoffee grounds become part of the things we carry." },
-    { act:1, clear:true, center:true, sub:"The coffee is finished,\nbut the story of the grounds is not.\nDried and prepared,\nthey become material for making." } ] },
+    { act:0, clear:true, center:true, sub:"Brewing is over. The grounds still have a use." },
+    { act:1, img:"img/v2-story-coffee-4.webp", at:"72% 52%", z0:1.3, z1:1.4, sub:"Now the grounds are part of something you carry." },
+    { act:1, clear:true, center:true, sub:"Dried and prepared, used coffee grounds become craft material." } ] },
   hub:{ place:"Wishlite studio", acts:["Look back at the material","Meet Wishlite","home with you"], wide:true, sen:"img/sen-base.webp", more:null, scenes:[
-    { act:0, img:"img/hub-desk.webp", at:"50% 42%", z0:1, z1:1.03, sub:"Some materials change shape,\nsome keep their original lines." },
-    { act:0, pair:[["img/hub-m-oyster.webp", "Oyster shells"], ["img/case-oyster-pot.webp", "Oyster-shell planter"], ["img/hub-m-denim.webp", "Denim"], ["img/work-denim-coaster.webp", "Denim coaster"]], sub:"Some materials change shape,\nsome keep their original lines." },
-    { act:1, img:"img/case-group-event.webp", cover:true, at:"50% 40%", z0:1, z1:1.04, sub:"At Wishlite, we turn these changes\ninto experiences you can make together." },
-    { act:1, img:"img/case-group-event.webp", cover:true, at:"40% 78%", z0:1.15, z1:1.28, sub:"Start by getting to know a material,\nand let everyone make their own choices." },
-    { act:2, img:"img/hub-inside.webp", at:"50% 50%", z0:1, z1:1.02, clearWide:true, sub:"After the islands, perhaps you’ll take a second look\nat the things about to be thrown away." } ] },
+    { act:0, img:"img/hub-desk.webp", at:"50% 42%", z0:1, z1:1.03, sub:"Some materials change shape. Others keep their texture." },
+    { act:0, pair:[["img/hub-m-oyster.webp", "Oyster shells"], ["img/case-oyster-pot.webp", "Oyster-shell planter"], ["img/hub-m-denim.webp", "Denim"], ["img/work-denim-coaster.webp", "Denim coaster"]], sub:"Some materials change shape. Others keep their texture." },
+    { act:1, img:"img/case-group-event.webp", cover:true, at:"50% 40%", z0:1, z1:1.04, sub:"At Wishlite, we turn these changes into hands-on experiences." },
+    { act:1, img:"img/case-group-event.webp", cover:true, at:"40% 78%", z0:1.15, z1:1.28, sub:"Get to know a material, then make your own choices." },
+    { act:2, img:"img/hub-inside.webp", at:"50% 50%", z0:1, z1:1.02, clearWide:true, sub:"Next time, take a second look at what’s headed for the bin." } ] },
   denim:{ place:"Denim house", manualNext:true,
-    impact:{ fact:"About 500 garments are thrown away every minute in Taiwan,\nnearly 82,000 tonnes a year.", src:"Source: Resource Circulation Administration, Ministry of Environment", ours:"At Wishlite, about 500 participants\nhave turned old jeans into new pieces by hand." },   // Apple 11/23 定：環境部舊衣數據，參與人次約 500
+    impact:{ fact:"Taiwan throws away about 500 garments a minute: nearly 82,000 tonnes a year.", src:"Source: Resource Circulation Administration, Ministry of Environment", ours:"Around 500 attendances across Wishlite’s denim workshops." },   // Apple 11/23 定：環境部舊衣數據，參與人次約 500
     acts:["See the change","Back to daily life"], more:null, scenes:[
     { act:0, video:"video/en/denim-coaster-intro.mp4", poster:"video/en/denim-coaster-intro-poster.jpg", clickPlay:true, waitForEnd:true, seconds:17.5, sub:"" },
-    { act:1, img:"img/work-denim-coaster.webp", at:"50% 58%", z0:1.05, z1:1.25, note:"Fixed with craft glue", sub:"Look closely:\nwhich denim textures can you spot on the coaster?" },
-    { act:1, clear:true, center:true, sub:"Those rings in the coaster\nare wound from strips of denim!\nWhen clothes wear out, the fabric can still\nstay with us in another way." } ] },
+    { act:1, img:"img/work-denim-coaster.webp", at:"50% 58%", z0:1.05, z1:1.25, note:"Fixed with craft glue", sub:"Which denim details can you spot on the coaster?" },
+    { act:1, clear:true, center:true, sub:"This coaster is coiled from denim strips. Worn clothes, new use." } ] },
   diaper:{ place:"Fibre house", manualNext:true,
-    impact:{ fact:"Taiwan produces about 1,300 tonnes of waste diapers a day,\nmost of them incinerated or sent to landfill.", src:"Source: Yi Jun Environmental Technology estimate, 2026", ours:"At Wishlite, about 5,000 participants have made paper-fibre pieces,\nand Earth seed cards have reached more than 30,000 people." },   // Apple 11/23 定：益鈞估計；手作約 5000 人次，種子卡禮贈品超過 30000 人次
+    impact:{ fact:"Taiwan produces about 1,300 tonnes of waste diapers a day, mostly incinerated or landfilled.", src:"Source: Yi Jun Environmental Technology estimate, 2026", ours:"Around 5,000 attendances at Wishlite paper-fibre workshops. Earth seed cards: over 30,000 handed out." },   // Apple 11/23 定：益鈞估計；手作約 5000 人次，種子卡禮贈品超過 30000 人次
     acts:["See the change","Back to daily life"], more:null, scenes:[
     { act:0, video:"video/en/diaper-monster-story.mp4", poster:"video/en/diaper-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:33, sub:"" },
-    { act:1, img:"img/work-diaper-seedearth.webp", at:"50% 50%", z0:1, z1:1, sub:"Recovered fibre plus seeds\nmakes a Seed Earth." },
-    { act:1, clear:true, center:true, sub:"It turns out a diaper holds\npaper fibre, absorbent polymer and plastic.\nThe fibre we craft with\ncomes from unused off-spec diapers,\nand becomes new pieces." } ] },
+    { act:1, img:"img/work-diaper-seedearth.webp", at:"50% 50%", z0:1, z1:1, sub:"Recycled paper fibre and seeds make a Seed Earth." },
+    { act:1, clear:true, center:true, sub:"Diapers hold fibre, absorbent polymer and plastic. Our craft fibre comes from unused factory rejects." } ] },
   caps:{ place:"Bottle-cap house", manualNext:true,
-    impact:{ fact:"Of the litter picked up on Taiwan’s coasts,\nbottle caps rank second, behind only PET bottles.", src:"Source: Taiwan ICC marine debris monitoring 2015–2019 (cited by the EPA)", ours:"At Wishlite, about 1,600 participants\nhave turned bottle caps into new pieces by hand." },   // Apple 11/23 定：ICC 淨灘數據，參與人次約 1600
+    impact:{ fact:"In litter collected on Taiwan’s coasts, plastic bottle caps rank second, behind only PET bottles.", src:"Source: Taiwan ICC marine debris monitoring 2015–2019 (cited by the EPA)", ours:"Around 1,600 attendances across Wishlite’s bottle-cap workshops." },   // Apple 11/23 定：ICC 淨灘數據，參與人次約 1600
     acts:["See the change","Back to daily life"], more:null, scenes:[
     { act:0, video:"video/en/caps-turtles-original.mp4", poster:"video/en/caps-bottle-turtles-poster.jpg", clickPlay:true, waitForEnd:true, seconds:24.5, sub:"" },
-    { act:1, img:"img/work-caps-turtle.webp", cover:true, at:"50% 50%", z0:1, z1:1, sub:"Compare:\nhow do the colours of these turtles differ?" },
-    { act:1, clear:true, center:true, sub:"The colours on the turtles\ncome from recovered bottle caps!\nSorted by colour, shredded and reshaped,\nthey take on a new look." } ] },
+    { act:1, img:"img/work-caps-turtle.webp", cover:true, at:"50% 50%", z0:1, z1:1, sub:"How do the little turtles’ colours differ?" },
+    { act:1, clear:true, center:true, sub:"The turtles’ colours come from recovered caps: sorted, shredded, reshaped." } ] },
   board:{ place:"Recycled-board house", sen:"img/rit-board-g.webp", manualNext:true,
-    impact:{ fact:"Of all the plastic in the world,\nonly about 10% is actually recycled.", src:"Source: Tsinghua University, Beijing, 2025 (2022 global data)", ours:"At Wishlite, about 1,000 participants\nhave turned recycled-plastic board into new pieces by hand." },   // Apple 11/23 定：全球回收率 10%，參與人次約 1000
+    impact:{ fact:"Only about 10% of the world’s plastic is actually recycled.", src:"Source: Tsinghua University, Beijing, 2025 (2022 global data)", ours:"Around 1,000 attendances across Wishlite’s recycled-board workshops." },   // Apple 11/23 定：全球回收率 10%，參與人次約 1000
     acts:["See the change","Back to daily life"], more:null, scenes:[
     { act:0, video:"video/en/board-material-story-coaster.mp4", poster:"video/en/board-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
-    { act:1, img:"img/work-board-memo.webp", cover:true, at:"50% 50%", z0:1, z1:1.05, sub:"Guess:\nwhat is this little cabinet made of?" },   // Apple 12/01：板材島補一幕作品照（塑木擴香 Memo 夾），與其他島一致
-    { act:1, clear:true, center:true, sub:"The name sounds like wood, but this board\nis made from recovered plastic.\nNext time you see a piece, ask it:\nwhat were you before?" } ] },
+    { act:1, img:"img/work-board-memo.webp", cover:true, at:"50% 50%", z0:1, z1:1.05, sub:"Guess what this little cabinet is made of." },   // Apple 12/01：板材島補一幕作品照（塑木擴香 Memo 夾），與其他島一致
+    { act:1, clear:true, center:true, sub:"Its Chinese name says “wood”, but it’s recycled plastic. What was it before?" } ] },
   natural:{ place:"Nature house", manualNext:true,
-    impact:{ ours:"A fallen leaf, a pine cone, a bunch of grasses:\nall materials from nature.\nAt Wishlite, about 1,500 participants\nhave turned them into new pieces." },   // Apple 11/23 定：自然素材不放公開數據，只放參與人次約 1500
+    impact:{ ours:"Leaves, pine cones and grasses: around 1,500 attendances at Wishlite natural-material workshops." },   // Apple 11/23 定：自然素材不放公開數據，只放參與人次約 1500
     acts:["See the change","Back to daily life"], more:null, scenes:[
     { act:0, video:"video/en/natural-material-story.mp4", poster:"video/en/natural-material-story-poster.jpg", clickPlay:true, waitForEnd:true, seconds:35, sub:"" },
-    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, note:"Leaf-vein material", sub:"Once prepared, a leaf keeps its fine lines.\nThese veins can make a bookmark." },
-    { act:1, clear:true, center:true, sub:"With the leaf flesh removed,\nthe fine veins remain.\nNext time you look at leaves,\nare their patterns all the same?" } ] },
+    { act:1, img:"img/natural-leafvein-plate.webp", cover:true, at:"50% 50%", z0:1.02, z1:1.1, note:"Leaf-vein material", sub:"Prepared leaves keep fine veins, ready for bookmarks." },
+    { act:1, clear:true, center:true, sub:"Remove the leaf flesh and fine veins remain. Are any two alike?" } ] },
   oyster:{ place:"Oyster-shell house", sen:"img/sen-oyster-holding-shell.webp", manualNext:true,
-    impact:{ fact:"Taiwan produces about 160,000 tonnes of waste oyster shells a year on average,\nand about 23,000 tonnes are not properly handled.", src:"Source: Council of Agriculture (now Ministry of Agriculture) waste statistics, 2007–2019", ours:"At Wishlite, about 2,000 participants\nhave turned oyster shells into new pieces by hand." },   // Apple 11/23 定：公開數據用農委會版本，參與人次約 2000
+    impact:{ fact:"From 2007 to 2019, Taiwan averaged about 160,000 tonnes of waste oyster shells a year; about 23,000 tonnes were not properly handled.", src:"Source: Council of Agriculture (now Ministry of Agriculture) waste statistics, 2007–2019", ours:"Around 2,000 attendances across Wishlite’s oyster-shell workshops." },   // Apple 11/23 定：公開數據用農委會版本，參與人次約 2000
     scenes:[
     { act:0, k:"Discover", video:"video/en/oyster-island-intro.mp4", poster:"video/en/oyster-island-intro-poster.jpg", clickPlay:true, waitForEnd:true, seconds:21, sub:"" },   // Apple 11/21：前兩段照片輪播換成影片（影片內容為準）；21:44 定案版 window-pot
-    { act:0, k:"Understand", clear:true, center:true, sub:"So in a new shape, the shell\ncan still be used." },
-    { act:1, k:"Look back", img:"img/work-oyster-crystal.webp", cover:true, at:"50% 50%", z0:1, z1:1.05, sub:"In a new form, would you still recognise it?" },
-    { act:1, k:"Everyday life", clear:true, center:true, sub:"Ground oyster shell, mixed\nwith other materials, can make a planter.\nIn its new form, can you still\nrecognise what it was?" } ],
-    acts:["See the change", "Back to daily life"], more:{ label:"Look closer at the shell texture", list:[
-      { img:"img/real-oyster-out.webp", cover:true, real:true, at:"55% 40%", z0:1.02, z1:1.12, sub:"The outside of the shell\nis layer upon layer of light and dark lines." },
-      { img:"img/real-oyster-in.webp", cover:true, real:true, at:"50% 45%", z0:1.02, z1:1.1, sub:"Turn it over\nand inside is smooth and white." },
-      { img:"img/real-oyster-many.webp", cover:true, real:true, at:"50% 50%", z0:1.02, z1:1.08, sub:"Each one has a shape and pattern\nall its own." } ] } } };
+    { act:0, k:"Understand", clear:true, center:true, sub:"A new shape gives the shell another use." },
+    { act:1, k:"Look back", img:"img/work-oyster-crystal.webp", cover:true, at:"50% 50%", z0:1, z1:1.05, sub:"Can you still recognise it?" },
+    { act:1, k:"Everyday life", clear:true, center:true, sub:"Oyster-shell powder, mixed with other materials, becomes a planter. Can you recognise the shell?" } ],
+    acts:["See the change", "Back to daily life"], more:{ label:"Explore the texture", list:[
+      { img:"img/real-oyster-out.webp", cover:true, real:true, at:"55% 40%", z0:1.02, z1:1.12, sub:"Outside: layers of light and dark." },
+      { img:"img/real-oyster-in.webp", cover:true, real:true, at:"50% 45%", z0:1.02, z1:1.1, sub:"Flip it over: smooth and white." },
+      { img:"img/real-oyster-many.webp", cover:true, real:true, at:"50% 50%", z0:1.02, z1:1.08, sub:"No two shells look quite alike." } ] } } };
 var hs = null;   // 目前的小屋導覽狀態
 function hsHas(s){ return !!STORY[s.id]; }
 function hsOpen(p, s0){
@@ -3962,7 +3964,7 @@ function hsOpen(p, s0){
   $("hsSen").src = S.sen || "img/sen-" + s.id + ".webp"; $("hsSen").alt = "Xiaosen";
   $("hsDots").innerHTML = S.acts.map(function(){ return "<i></i>"; }).join(""); $("hsMore").textContent = S.more ? S.more.label : "";
   $("hsPause").hidden = false; $("hsPause").textContent = "❚❚"; $("hsPause").setAttribute("aria-label", "Pause");
-  $("hs").classList.remove("ending", "under"); appEl.classList.remove("hs-under"); $("hsEnd").classList.remove("on"); $("hsMore").hidden = false;
+  $("hs").classList.remove("ending", "under"); appEl.classList.remove("hs-under"); $("hsEnd").classList.remove("on"); $("hsMore").hidden = true;
   [0, 1].forEach(function(k){ $("hsL" + k).className = "hs-layer"; });
   $("exPop").hidden = true; $("exBar").hidden = true; nbHide("ex");
   (s.ws || s.works || []).forEach(function(x){ if(x[3]) new Image().src = x[3]; }); S.scenes.forEach(function(c){ if(c.img) new Image().src = c.img; });   // 先載好作品與故事圖，結尾點「看看相關作品」時不會空白
@@ -4031,7 +4033,7 @@ function hsSub(t){ if(hs && hs.lastSub === t) return; if(hs) hs.lastSub = t; var
 function hsGo(i){
   clearTimeout(hs.timer); var n = hs.S.scenes.length; if(i < 0) return; if(i >= n){ hsEnd(); return; }
   hs.i = i; var sc = hs.S.scenes[i]; $("hs").classList.remove("ending"); $("hsEnd").classList.remove("on");
-  $("hs").classList.toggle("center", !!sc.center); hsShow(sc); hsSub(sc.sub);
+  $("hs").classList.toggle("center", !!sc.center); $("hs").classList.remove("facts"); hsShow(sc); hsSub(sc.sub); hsTex(sc);
   var a = sc.act, lastAct = hs.S.acts.length - 1; [].forEach.call($("hsDots").children, function(d, k){ d.className = k === a ? "on" : ""; });
   $("hsPrev").disabled = a === 0; var nxs = hs.S.scenes[i + 1], actEnd = !nxs || nxs.act !== a; $("hsNext").textContent = i === n - 1 || (!hs.S.manualNext && a === lastAct) ? "All done ›" : "Next scene ›"; var nb = $("hsNext"); nb.classList.remove("show"); clearTimeout(hs.nbT); if(!sc.waitForEnd && (actEnd || hs.S.manualNext)) hs.nbT = setTimeout(function(){ nb.classList.add("show"); }, 600 + Array.from(sc.sub).length*40);   // 這一幕播完、最後一句讀完，才浮出「下一幕」，避免先按而跳過四格總覽（Apple 11/09 03:36）
   $("hsStage").querySelector(".hs-demo") && ($("hsStage").querySelector(".hs-demo").hidden = true);
@@ -4049,9 +4051,9 @@ function hsEnd(){   // 單島結尾：先留下感受，再給三個選擇
   clearTimeout(hs.timer); var fromMore = hs.i === -2; hs.i = hs.S.scenes.length; var last = hs.S.scenes[hs.S.scenes.length - 1];
   $("hsStage").classList.remove("vid"); $("hs").classList.remove("vidmode"); if(vd){ vd.controls = false; vd.hidden = true; } $("hs").classList.toggle("center", !fromMore && !!last.center);   // 播放中按「看結尾」：先清掉影片狀態，結尾樣式與正常播完一致（11/28）
   $("hsStage").classList.add("off"); $("hs").classList.add("ending"); if(!fromMore && $("hsSub").textContent !== last.sub.replace(/\n/g, "")) hsSub(last.sub);
-  var im = hs.S.impact; $("hsImpact").hidden = !im; if(im){ $("hsImpF").textContent = im.fact || ""; $("hsImpF").hidden = !im.fact; $("hsImpS").textContent = im.src || ""; $("hsImpS").hidden = !im.src; $("hsImpO").textContent = im.ours || ""; $("hsImpO").hidden = !im.ours; $("hsImpact").classList.toggle("solo", !im.fact); }   // 影響數字（Apple 11/23）
-  $("hsMore").hidden = hs.moreSeen || !hs.S.more; $("hsWs").href = finderView("activities", hs.s); $("hsWorks").href = finderView("gifts", hs.s); $("hsWorks").hidden = !!GIFT_EMPTY[hs.s.id];
-  var nx = nextPick(hs.s); $("hsOther").textContent = nx >= 0 ? "Join Xiaosen at " + SPOTS[nx].name + " Island" : "Back to the studio with Xiaosen";   // 片尾直接寫出下一站（R2，11/29）
+  var im = hs.S.impact; $("hsImpact").hidden = !(im && im.fact); $("hsImpact").open = false; $("hs").classList.remove("facts"); $("hsImpO").hidden = !im; if(im){ $("hsImpF").textContent = im.fact || ""; $("hsImpF").hidden = !im.fact; $("hsImpS").textContent = im.src || ""; $("hsImpS").hidden = !im.src; $("hsImpO").textContent = im.ours || ""; $("hsImpO").hidden = !im.ours; $("hsImpact").classList.toggle("solo", !im.fact); }   // 影響數字（Apple 11/23）
+  $("hsMore").hidden = true; $("hsWs").href = finderView("activities", hs.s); $("hsWorks").href = finderView("gifts", hs.s); $("hsWorks").hidden = !!GIFT_EMPTY[hs.s.id];
+  var nx = nextPick(hs.s); $("hsOther").textContent = nx >= 0 ? "Next: " + SPOTS[nx].name + " Island" : "Back to the studio with Xiaosen";   // 片尾直接寫出下一站（R2，11/29）
   $("hsEnd").classList.add("on"); hsEndFit(); var sn = $("hsSen"); if(!sn.complete) sn.addEventListener("load", hsEndFit, { once:true }); setTimeout(hsEndFit, 700); say("Where would you like to go next?");
 }
 function hsEndFit(){   // 片尾配置：量結尾區（數字卡＋按鈕）頂端，小森站在它上方，對話泡泡再往上；空間不夠時小森等比縮小（最小 64px 寬）
@@ -4071,14 +4073,16 @@ function hsEndFit(){   // 片尾配置：量結尾區（數字卡＋按鈕）頂
   h.style.setProperty("--senW", w + "px"); h.style.setProperty("--senTop", senTop + "px"); h.style.setProperty("--subTop", subTop + "px"); h.classList.add("fit");
 }
 window.addEventListener("resize", function(){ if(hs) hsEndFit(); });
-function hsMore(){ $("hs").classList.remove("center"); hs.moreSeen = true; $("hsEnd").classList.remove("on"); $("hs").classList.remove("ending"); [].forEach.call($("hsDots").children, function(d){ d.className = ""; }); $("hsPrev").disabled = true; $("hsNext").textContent = "All done ›"; $("hsNext").classList.add("show"); hsMoreGo(0); }
+function hsTex(sc){ var b = $("hsMore"), on = !!(hs.S.more && sc.img && sc.img.indexOf("work-oyster-crystal") >= 0); b.hidden = !on; if(on){ var st = $("hsStage"); b.style.top = (st.offsetTop + st.offsetHeight + 10) + "px"; } }
+$("hsImpact").addEventListener("toggle", function(){ $("hs").classList.toggle("facts", this.open); if(!this.open && hs) hsEndFit(); });
+function hsMore(){ hs.back = hs.i; $("hsMore").hidden = true; $("hs").classList.remove("center"); hs.moreSeen = true; $("hsEnd").classList.remove("on"); $("hs").classList.remove("ending"); [].forEach.call($("hsDots").children, function(d){ d.className = ""; }); $("hsPrev").disabled = true; $("hsNext").textContent = "All done ›"; $("hsNext").classList.add("show"); hsMoreGo(0); }
 function hsMoreGo(k){ clearTimeout(hs.timer); var L = hs.S.more.list; if(k >= L.length){ hs.i = -2; return; } hs.i = -2; hs.mk = k; var m = L[k]; if(hs.S.manualNext) $("hsNext").textContent = k + 1 < L.length ? "Next scene ›" : "All done ›";   // 延伸觀察：真實殼面照片，幾句接續播放，可暫停
   hsShow(m); hsSub(m.sub); var dm = $("hsStage").querySelector(".hs-demo"); if(dm){ dm.hidden = false; dm.textContent = "Real photo"; }
   if(!hs.S.manualNext && !hs.paused && k + 1 < L.length) hs.timer = setTimeout(function(){ hsMoreGo(k + 1); }, 2600 + Array.from(m.sub).length*110); }
 function hsClose(then){ if(!hs) return; clearTimeout(hs.timer);
   var vd = $("hsStage").querySelector(".hs-vid"); if(vd) vd.pause();
   $("hsFilmPlay").hidden = true; $("hs").classList.remove("center"); var p = hs.p; hs = null; $("hs").hidden = true; appEl.classList.remove("hs-on"); if(then) then(p); }
-$("hsNext").addEventListener("click", function(){ if(!hs) return; if(hs.i === -2){ if(hs.S.manualNext && hs.mk + 1 < hs.S.more.list.length) hsMoreGo(hs.mk + 1); else hsEnd(); return; } var cur = hs.S.scenes[hs.i], nxs = hs.S.scenes[hs.i + 1]; if(cur && cur.waitForEnd && !$("hsNext").classList.contains("show")) return; hsGo(nxs && nxs.act === cur.act ? hs.i + 1 : hsActStart(cur.act + 1)); });   // 下一幕
+$("hsNext").addEventListener("click", function(){ if(!hs) return; if(hs.i === -2){ if(hs.S.manualNext && hs.mk + 1 < hs.S.more.list.length) hsMoreGo(hs.mk + 1); else if(hs.back >= 0 && hs.back < hs.S.scenes.length){ hs.lastSub = null; hsGo(hs.back); } else hsEnd(); return; } var cur = hs.S.scenes[hs.i], nxs = hs.S.scenes[hs.i + 1]; if(cur && cur.waitForEnd && !$("hsNext").classList.contains("show")) return; hsGo(nxs && nxs.act === cur.act ? hs.i + 1 : hsActStart(cur.act + 1)); });   // 下一幕
 $("hsPrev").addEventListener("click", function(){ if(!hs || hs.i < 0) return; var a = hs.S.scenes[hs.i].act; if(a > 0) hsGo(hsActStart(a - 1)); });   // 上一幕
 $("hsStage").addEventListener("click", function(){ if(!hs || hs.S.manualNext) return; if(hs.i === -2 && hs.mk != null && hs.mk + 1 < hs.S.more.list.length){ hsMoreGo(hs.mk + 1); return; } if(hs.i >= 0 && hs.i < hs.S.scenes.length) hsGo(hs.i + 1); });   // 點圖也能往下看
 $("hsSkip").addEventListener("click", function(){ if(hs) hsEnd(); });
@@ -4226,7 +4230,35 @@ html,body{font-family:"Noto Sans","Noto Sans TC",system-ui,-apple-system,"Segoe 
 }
 .hs-top .hs-back,.hs-top .hs-place,.hs-top button{white-space:nowrap}
 @media (min-width:900px){.opening .op-sub{margin-left:0}}
-.hs-sub .ln{white-space:normal;text-wrap:balance}
-@media (max-width:640px) and (max-height:700px){.hs.ending .hs-sub,.hs.ending.center .hs-sub.tight{font-size:14px;line-height:1.45;padding:10px 14px}}
+.hs-sub .ln{white-space:normal;text-wrap:pretty}
+/* 小屋結尾（Tony 12/04）：輕量版面 */
+.hs-end.en-end{gap:6px;align-items:center}
+.en-end .en-ours{margin:0;max-width:100%;box-sizing:border-box;padding:7px 14px;border-radius:14px;background:rgba(30,42,30,.66);color:#f1dca6;font-size:12.5px;line-height:1.45;font-weight:600;text-align:center;text-wrap:balance}
+.en-facts{width:100%;color:#fffdf8;text-align:center}
+.en-facts summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:13.5px;font-weight:600}
+.en-facts summary::-webkit-details-marker{display:none}
+.en-facts summary::after{content:"▾";font-size:12px}.en-facts[open] summary::after{content:"▴"}
+.en-facts-body{padding:12px 16px;border-radius:14px;background:rgba(30,42,30,.92)}
+.en-facts-body p{margin:0;font-size:14px;line-height:1.55;text-wrap:pretty}
+.en-facts-body small{display:block;margin-top:6px;font-size:11.5px;line-height:1.45;opacity:.8}
+.hs.facts .hs-sub,.hs.facts .hs-sen{visibility:hidden}
+.hs-end.en-end button.main{width:100%;height:46px;font-size:15.5px}
+.en-light{display:flex;justify-content:center;flex-wrap:wrap;gap:0 30px;margin:0}
+.hs-end.en-end .en-light button,.hs-end.en-end .en-light a{display:inline-flex;align-items:center;height:44px;padding:0 4px;background:none;border:0;border-radius:0;color:#fffdf8;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,253,248,.5)}
+.en-light.en-shop{margin-top:-6px}
+.hs-end.en-end .en-shop a{font-size:13px;font-weight:500}
+.en-tex{position:absolute;left:50%;transform:translateX(-50%);z-index:4;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:rgba(255,253,248,.96);color:#3d5a3e;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.22);cursor:pointer}
+.en-tex[hidden]{display:none}
+/* 泡泡與按鈕：字級不縮，收內距（Tony 12/04） */
+.rt-say{text-wrap:balance}
+@media (max-width:640px){
+  .rt-say{max-width:min(270px,76vw);padding:9px 15px;line-height:1.4;border-radius:22px}
+  .op-say{max-width:min(82vw,300px);padding:9px 15px;line-height:1.4;text-wrap:balance}
+  .hs-sub{letter-spacing:0}
+  .hs.center .hs-sub{width:max-content;max-width:calc(100vw - 20px);padding:10px 12px;line-height:1.45;text-wrap:pretty}
+  .hs.ending.center .hs-sub.tight{padding:9px 10px;line-height:1.4}
+  .op-go{min-height:48px;font-size:16px}
+  .nb-go{min-height:48px;font-size:16px}
+}
 </style>
 </body></html>

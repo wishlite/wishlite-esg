@@ -690,6 +690,7 @@ a{color:var(--moss)}
 @media (prefers-reduced-motion:reduce){.op-kicker,.opening h2 span,.op-sub{animation:none;opacity:1}.op-stop{transition:none}}
 .nextbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:6;width:min(380px,calc(100% - 32px));transform:translateX(-50%);padding:12px 12px 10px;border-radius:22px;background:rgba(255,253,248,.97);box-shadow:0 12px 32px rgba(46,70,48,.22);text-align:center}
 .nextbar[hidden]{display:none!important}
+.nextbar[data-kind="door"]{background:none;box-shadow:none;padding:6px 12px}.nextbar[data-kind="door"] .nb-k:empty,.nextbar[data-kind="door"] .nb-more:empty{display:none}
 #propTips{position:fixed;inset:0;pointer-events:none;z-index:5}
 .expop.find-strip{max-height:none;overflow:visible;padding:12px 44px 12px 12px;border-radius:18px;bottom:calc(88px + env(safe-area-inset-bottom))}
 .expop.find-strip #exPopBody{display:flex;gap:12px;align-items:center}
