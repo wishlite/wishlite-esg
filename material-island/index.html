@@ -952,17 +952,17 @@ a{color:var(--moss)}
       <button type="button" data-spot="oyster" aria-label="吃完蚵仔，桌上留下的殼：前往牡蠣殼島"><img src="img/tw-oyster.webp" alt=""><span>吃完蚵仔，桌上留下的殼</span><i aria-hidden="true">→</i></button>
       <button type="button" data-spot="denim" aria-label="衣櫃裡那件捨不得丟的牛仔褲：前往牛仔褲島"><img src="img/tw-denim.webp" alt=""><span>衣櫃裡那件捨不得丟的牛仔褲</span><i aria-hidden="true">→</i></button>
     </div>
-    <button type="button" class="tw-cta" id="twStoryBtn"><svg viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg><span>打開台灣故事地圖<small id="twCtaNum"></small></span><i aria-hidden="true">→</i></button>
+    <button type="button" class="tw-cta" id="twStoryBtn"><svg viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg><span>打開台灣地圖<small id="twCtaNum"></small></span><i aria-hidden="true">→</i></button>
     <div class="tw-links"><button type="button" class="tw-all" id="twAll">看看全部七座島</button></div>
     </div>
     <div id="twMap" hidden>
-      <h2 id="twMapTitle" tabindex="-1">台灣故事亮燈地圖</h2>
+      <h2 id="twMapTitle" tabindex="-1">台灣地圖</h2>
       <p class="tw-sum" id="twMapSum"></p>
-      <p id="twMapHint" aria-live="polite">點開亮起的縣市，認識材料、創作與地方相遇的故事。</p>
+      <p id="twMapHint" aria-live="polite">點選縣市，看看在這裡發生的故事。</p>
       <div class="tw-map" id="twMapBox"><svg viewBox="0 0 320 344" aria-hidden="true" focusable="false"></svg></div>
       <div class="tw-pick" id="twPick" hidden></div>
       <p class="tw-foot">更多故事，持續收錄中。</p>
-      <div class="tw-links"><button type="button" class="tw-all" id="twMapBack">返回材料選項</button><button type="button" class="tw-all" id="twMoreStories">更多材料故事 →</button></div>
+      <div class="tw-links"><button type="button" class="tw-all" id="twMapBack">返回材料選項</button><button type="button" class="tw-all" id="twMoreStories">更多故事 →</button></div>
     </div>
     <div id="twStory" hidden>
       <p class="tw-kick" id="twStKick">一個地方，一件作品</p>
@@ -2359,7 +2359,7 @@ var twSi = 0;
 function twView(v){ v = v === true ? "story" : v || "main";
   $("twCard").classList.toggle("st", v === "story"); $("twCard").classList.toggle("mp", v === "map");
   $("twMain").hidden = v !== "main"; $("twMap").hidden = v !== "map"; $("twStory").hidden = v !== "story"; $("twCard").scrollTop = 0; }
-// 亮燈條件：故事要能回答「為什麼在這裡」（材料來源、製作、活動、有具體內容的在地合作、設計靈感）；只有公司地址或寄送範圍不加 m；沒有 m 的故事收在「更多材料故事」
+// 上地圖條件（光點只作地點提示；內容可以是材料、人物、活動、合作或設計靈感）：故事要能回答「為什麼在這裡」（材料來源、製作、活動、有具體內容的在地合作、設計靈感）；只有公司地址或寄送範圍不加 m；沒有 m 的故事收在獨立入口
 // 台灣地圖：海岸線用經緯度點描出來。新增故事：m:{ city, x, y }（x = 78+(經度-120)*82.4，y = 14+(25.3-緯度)*90）
 // 新縣市再到 TW_CITY 加標籤位置
 var twPins = [], twSeen = {};
@@ -2388,16 +2388,16 @@ var TW_CITY = { "台北":[278,112], "新北":[278,36], "桃園":[42,42], "台中
     b.addEventListener("click", function(){ if(ids.length === 1) return twShow(ids[0]); twPickShow(k, ids); });
     box.appendChild(b); ids.forEach(function(i){ twPins[i] = b; }); });
   var off = TW_STORIES.filter(function(x){ return !x.m; }), more = $("twMoreStories"); more.hidden = !off.length;
-  more.textContent = off.length === 1 && off[0].cta ? off[0].cta + " →" : "更多材料故事 →";
-  $("twCtaNum").textContent = "看看哪些地方亮起來了";
+  more.textContent = off.length === 1 && off[0].cta ? off[0].cta + " →" : "更多故事 →";
+  $("twCtaNum").textContent = "看看地方的故事";
   $("twStoryBtn").querySelector("path").setAttribute("d", d + "Z");
-  $("twMapSum").textContent = "跟著材料，看看台灣各地的故事。";
+  $("twMapSum").textContent = "從不同地方，認識我們一起走過的故事。";
 })();
 // 同一縣市有多則：在地圖下方列出來讓人挑
 function twPickShow(city, ids){ var p = $("twPick"); p.textContent = "";
   // 手機：清單固定在視線內，附標題與「返回地圖」
   var hd = document.createElement("div"), hn = document.createElement("span"), hb = document.createElement("button");
-  hd.className = "tw-pick-head"; hn.textContent = (city || "更多材料故事") + "｜" + ids.length + " 則故事"; hb.type = "button"; hb.textContent = "返回地圖";
+  hd.className = "tw-pick-head"; hn.textContent = (city || "更多故事") + "｜" + ids.length + " 則故事"; hb.type = "button"; hb.textContent = "返回地圖";
   hb.addEventListener("click", function(){ twMapShow(document.querySelector('.tw-city[data-city="' + city + '"]') || $("twMoreStories")); });
   hd.append(hn, hb); p.appendChild(hd);
   ids.forEach(function(i){ var s = TW_STORIES[i], b = document.createElement("button"); b.type = "button"; if(twSeen[i]) b.className = "seen";
@@ -2407,12 +2407,12 @@ function twPickShow(city, ids){ var p = $("twPick"); p.textContent = "";
   [].forEach.call(document.querySelectorAll(".tw-city"), function(c){ c.classList.toggle("on", c.dataset.city === city); c.setAttribute("aria-pressed", String(c.dataset.city === city)); });
   $("twMapHint").textContent = (city ? city + "有 " : "還有 ") + ids.length + " 個故事，想先看哪一個？"; p.hidden = false; p.children[1].focus({ preventScroll:true }); p.scrollIntoView({ block:"nearest" }); }
 function twPickHide(){ $("twPick").hidden = true; [].forEach.call(document.querySelectorAll(".tw-city"), function(c){ c.classList.remove("on"); c.removeAttribute("aria-pressed"); }); }
-function twMapShow(focus){ twPickHide(); var k = Object.keys(twSeen).length; $("twMapHint").textContent = k ? "已瀏覽 " + k + " 則故事，再點開一個亮起的縣市。" : "點開亮起的縣市，認識材料、創作與地方相遇的故事。";
+function twMapShow(focus){ twPickHide(); $("twMapHint").textContent = "點選縣市，看看在這裡發生的故事。";
   twView("map"); (focus || $("twMapTitle")).focus({ preventScroll:true }); }
 // 「下一個」只在同一組裡輪：地圖上的故事一組，還沒有地點的「更多材料故事」一組
 function twGroup(d){ return TW_STORIES.map(function(x, j){ return j; }).filter(function(j){ return !TW_STORIES[j].m === !d.m; }); }
 function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i; twSeen[i] = 1; if(twPins[i] && TW_STORIES.every(function(x, j){ return twPins[j] !== twPins[i] || twSeen[j]; })) twPins[i].classList.add("seen");
-  $("twStTitle").textContent = (d.place ? d.place + "｜" : "") + d.title; $("twStKick").textContent = d.m ? "一個地方，一件作品" : "更多材料故事"; $("twStImg").src = d.img; $("twStImg").alt = d.alt; $("twStImg").style.objectPosition = d.pos || ""; $("twStImg").style.filter = d.flt || "";
+  $("twStTitle").textContent = (d.place ? d.place + "｜" : "") + d.title; $("twStKick").textContent = d.m ? "一個地方，一件作品" : "更多故事"; $("twStImg").src = d.img; $("twStImg").alt = d.alt; $("twStImg").style.objectPosition = d.pos || ""; $("twStImg").style.filter = d.flt || "";
   $("twStRel").textContent = d.rel; $("twStTxt").textContent = d.txt;
   var m = $("twStMore"); if(d.url){ m.href = d.url; m.hidden = false; } else m.hidden = true;
   $("twStNext").hidden = twGroup(d).length < 2; twView(true); $("twStTitle").focus({ preventScroll:true }); }
