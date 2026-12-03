@@ -7,6 +7,12 @@
 <script>window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-15W3Y6S38E");
 // 小島專用事件：哪座島、進小屋、影片看完、點 LINE／官網
 var GA_ISL = ""; function track(n, p){ try{ p = p || {}; if(GA_ISL && !p.island) p.island = GA_ISL; gtag("event", n, p); }catch(_){ } }
+// 活動詢問的 LINE 按鈕：訊息含訪客填的內容，平常連結裡不放，只在開啟的瞬間帶入；
+// 並在 window 捕捉階段攔住事件，讓 GA（含內建外連點擊）收不到。統計只記按鈕與島別。
+function openMsgLink(e){ var a = e.target.closest && e.target.closest("a[data-msglink]"); if(!a || !a._msgHref || (e.type === "auxclick" && e.button !== 1)) return;
+  e.stopImmediatePropagation(); var clean = a.getAttribute("href"); a.setAttribute("href", a._msgHref); setTimeout(function(){ a.setAttribute("href", clean); }, 0);
+  track("line_click", { button:a.id, island:a.dataset.island }); if(a._before) a._before(); }
+window.addEventListener("click", openMsgLink, true); window.addEventListener("auxclick", openMsgLink, true);
 document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a[href]"); if(!a) return; var h = a.href || "", t = (a.textContent || "").trim().slice(0, 40);
   if(/line\.me|lin\.ee/.test(h)) track("line_click", { link_text:t, link_url:h }); else if(/wishlite\.com\.tw/.test(h)) track("official_click", { link_text:t, link_url:h }); }, true);
 </script>
@@ -1859,7 +1865,7 @@ function showPlanForm(){
     '<h3 id="planTitle" tabindex="-1">規劃一場活動</h3>' +
     '<p class="hint">公司、學校、社團、親子團體都可以。可以先比較幾種材料；不確定的欄位可以留白，會寫成「尚未確定」。</p>' +
     '<p class="plan-now">正在整理：<b>' + esc(sp.name) + "</b></p>" +
-    '<div class="plan-quick"><a class="btn solid" id="planQuick" href="' + ENTERPRISE_LINE_MSG + encodeURIComponent("你好，我在材料小島看到「" + sp.name + "」，想詢問活動。") + '" target="_blank" rel="noopener">直接用 LINE 問 ↗</a><span>不用填表，直接聊也可以。</span></div>' +   // Apple 12/01：首週 13 次打開規劃只有 2 次到 LINE，第一屏加直接詢問捷徑
+    '<div class="plan-quick"><a class="btn solid" id="planQuick" data-msglink data-island="' + sp.id + '" href="' + ENTERPRISE_LINE_MSG + '" target="_blank" rel="noopener">直接用 LINE 問 ↗</a><span>不用填表，直接聊也可以。</span></div>' +   // Apple 12/01：首週 13 次打開規劃只有 2 次到 LINE，第一屏加直接詢問捷徑
     "<label>想了解的作品（可複選）</label>" +
       ["手作體驗", "商品／材料包", "之前收藏"].map(function(g){ var L = opts.filter(function(o){ return o.grp === g; }); if(!L.length) return "";
         return '<p class="pick-grp">' + g + '</p><ul class="picks">' + L.map(function(o){ return planBox(sp.id, o.id, o.name, B.picks.indexOf(o.id) >= 0, o.sub); }).join("") + "</ul>"; }).join("") +
@@ -1873,6 +1879,7 @@ function showPlanForm(){
     '<label for="planNote">想補充的事（選填）</label><textarea id="planNote" placeholder="例：家庭日，有小朋友一起參加">' + esc(F.note) + "</textarea>" +
     '<div class="acts"><button type="button" class="btn solid" id="planMake">整理詢問摘要</button><button type="button" class="btn" id="planCancel">取消</button></div>';
   $("planBack").onclick = $("planCancel").onclick = closePlan;
+  $("planQuick")._msgHref = ENTERPRISE_LINE_MSG + encodeURIComponent("你好，我在材料小島看到「" + sp.name + "」，想詢問活動。");
   $("planMake").onclick = function(){ track("plan_make", { island:planState.spot }); readPlan(); planState._openOther = false; showPlanSummary(); };
   planState.view = "form"; savePlan();
   [].forEach.call(v.querySelectorAll("input,textarea"), function(el){ if(el.closest(".plan-other-slot")) return; el.addEventListener(el.type === "checkbox" ? "change" : "input", function(){ readPlan(); savePlan(); if(el.type === "checkbox") planZero(); }); });
@@ -1903,12 +1910,12 @@ function showPlanSummary(){
   v.innerHTML = '<button type="button" class="back" id="planEdit0">← 修改內容</button>' +
     '<h3 id="planTitle" tabindex="-1">詢問摘要</h3><pre id="planText">' + esc(t) + "</pre>" +
     '<p class="warn" id="planWarn">這裡還沒有送出。開啟 LINE 後，訊息會先帶入對話框，請確認內容再自己按送出。</p>' +
-    '<div class="acts"><a class="btn solid" id="planLine" href="' + ENTERPRISE_LINE_MSG + encodeURIComponent(t) + '" target="_blank" rel="noopener">開啟 LINE ↗</a>' +
+    '<div class="acts"><a class="btn solid" id="planLine" data-msglink data-island="' + planState.spot + '" href="' + ENTERPRISE_LINE_MSG + '" target="_blank" rel="noopener">開啟 LINE ↗</a>' +
     '<button type="button" class="btn" id="planCopy">複製詢問摘要</button></div>' +
     '<p class="hint">電腦上或沒有安裝 LINE 時，請按「複製詢問摘要」，再到 LINE 貼上。</p>';
   $("planEdit0").onclick = function(){ showPlanForm(); };
   planState.view = "summary"; savePlan();
-  $("planLine").addEventListener("click", function(){ savePlan(); });
+  $("planLine")._msgHref = ENTERPRISE_LINE_MSG + encodeURIComponent(t); $("planLine")._before = savePlan;
   $("planCopy").onclick = function(){
     var done = function(){ toast("已複製詢問摘要"); };
     try{ navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); }); }catch(_){ fallbackCopy(t); done(); }
