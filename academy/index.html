@@ -588,7 +588,7 @@ body{font-weight:400;--brown-soft:#54594d}body>section{padding:48px 0}.wrap{max-
   // 漏斗事件信標：pageview + 連結/按鈕點擊 → n8n WF-Funnel-Track → Notion「📊 漏斗事件紀錄」。
   // 全程 try/catch 靜默失敗，絕不影響頁面功能。
   (function(){
-    var EP='https://wishlite-n8n.zeabur.app/webhook/funnel-track';
+    var EP='https://n8n.wishlite.com.tw/webhook/funnel-track';
     function send(d){
       try{
         d.page=location.pathname;
