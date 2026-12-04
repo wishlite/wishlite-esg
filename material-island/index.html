@@ -446,6 +446,22 @@ a{color:var(--moss)}
 .chips{padding:4px 6px;gap:4px;background:rgba(249,246,240,.82);box-shadow:0 3px 10px rgba(30,42,30,.08)}
 .chips ol{gap:4px}
 .chips button{padding:4px 10px;font-size:12px;min-height:32px}
+/* 台灣入口：和七種材料分開一組，只用間距、細分隔線和台灣輪廓區分（Tony 12/04） */
+.tw-ico{flex:none;width:11px;height:20px;fill:#c49a3c}
+.chips .chip-tw{position:relative;display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:12px;border-color:transparent;background:transparent;color:var(--moss-dark)}
+.chips .chip-tw::before{content:"";position:absolute;left:-9px;top:5px;bottom:5px;width:1px;background:#cfc2a6}
+.chips .chip-tw small{display:none}
+@media (max-width:640px){
+  .chips .chip-tw{display:none}
+  .chips.open .chip-tw{display:flex;justify-content:center;gap:10px;margin:2px 4px 4px;padding:8px 10px 4px;min-height:48px;border:0;border-top:1px solid var(--sand);border-radius:0;text-align:left}
+  .chips .chip-tw::before{display:none}
+  .chips .chip-tw span{font-size:13px;font-weight:600}
+  .chips .chip-tw small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+}
+.sheet li.sheet-group{margin:10px 10px 2px;padding-top:12px;border-top:1px solid var(--sand);font-size:12px;color:var(--muted)}
+.sheet .n.n-tw{border-color:transparent}
+.compact .tag.here{padding:3px 10px 3px 3px;gap:5px}
+.compact .tag.here .short{display:inline;font-size:12px;font-weight:700;color:#fff}
 /* 我的材料集章冊 */
 .bookBtn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--moss-dark);font:inherit;font-size:13px}
 .bookBtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -939,7 +955,7 @@ a{color:var(--moss)}
     <button type="button" id="zoomOut" aria-label="縮小">−</button>
   </div>
 
-  <nav class="chips" id="chips" aria-label="七種材料快捷入口"><span>從一種材料開始</span><button type="button" class="chipsToggle" id="chipsToggle" aria-expanded="false" aria-controls="chipList">選材料開始探索 ▾</button><ol id="chipList"></ol></nav>
+  <nav class="chips" id="chips" aria-label="材料與台灣地圖快捷入口"><span>從一種材料開始</span><button type="button" class="chipsToggle" id="chipsToggle" aria-expanded="false" aria-controls="chipList">選材料開始探索 ▾</button><ol id="chipList"></ol><button type="button" class="chip-tw" id="chipTw"><svg class="tw-ico" viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg><span>台灣地圖<small>看看地方的故事</small></span></button></nav>
   <nav class="dock" aria-label="小島操作">
     <button type="button" class="primary" id="tourBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19l5-14 4 9 3-5 4 10"/></svg><span>精選導覽</span></button>
     <button type="button" id="listBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>地點清單</span></button>
@@ -1985,6 +2001,11 @@ SPOTS.forEach(function(s, i){
   var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "hubitem";
   b.innerHTML = '<span class="n">W</span><span><b>Wishlite 總部</b><span class="s">這些材料的下一站，也可以是你。</span></span>';
   b.addEventListener("click", function(){ closeSheet(false); openEnd(); }); li.appendChild(b); list.appendChild(li);
+  // 地方故事：台灣地圖入口（不是第八座材料島，不集章）
+  var gh = document.createElement("li"); gh.className = "sheet-group"; gh.textContent = "地方故事"; list.appendChild(gh);
+  var tl = document.createElement("li"), tb = document.createElement("button"); tb.type = "button"; tb.id = "listTw";
+  tb.innerHTML = '<span class="n n-tw"><svg class="tw-ico" viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg></span><span><b>台灣地圖</b><span class="s">看看地方的故事</span></span>';
+  tb.addEventListener("click", function(e){ twOpenMap(e); }); tl.appendChild(tb); list.appendChild(tl);
 })();
 // 七材料快捷入口：點了就把那座島轉到前景
 var chips = $("chips");
@@ -2426,6 +2447,7 @@ var TW_CITY = { "台北":[278,112], "新北":[278,36], "桃園":[42,42], "台中
     box.appendChild(ab); twPins[ai] = ab; more.hidden = true; }
   $("twCtaNum").textContent = "看看地方的故事";
   $("twStoryBtn").querySelector("path").setAttribute("d", d + "Z");
+  [].forEach.call(document.querySelectorAll(".tw-ico path"), function(p){ p.setAttribute("d", d + "Z"); });
   $("twMapSum").textContent = "從不同地方，認識我們一起走過的故事。";
 })();
 // 同一縣市有多則：在地圖下方列出來讓人挑
@@ -2451,14 +2473,22 @@ function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i; twSeen[i] = 
   $("twStRel").textContent = d.rel; $("twStTxt").textContent = d.txt;
   var m = $("twStMore"); if(d.url){ m.href = d.url; m.hidden = false; } else m.hidden = true;
   $("twStNext").hidden = twGroup(d).length < 2; twView(true); $("twStTitle").focus({ preventScroll:true }); }
-$("twStoryBtn").addEventListener("click", function(){ twMapShow(); });
+$("twStoryBtn").addEventListener("click", function(){ $("twMapBack").textContent = "返回材料選項"; twMapShow(); });
 $("twMapBack").addEventListener("click", function(){ twView("main"); $("twStoryBtn").focus({ preventScroll:true }); });
 $("twStNext").addEventListener("click", function(){ var g = twGroup(TW_STORIES[twSi]); twShow(g[(g.indexOf(twSi) + 1) % g.length]); });
 $("twMoreStories").addEventListener("click", function(){ var g = twGroup({}); if(g.length === 1) return twShow(g[0]); twPickShow("", g); });
 $("twBack").addEventListener("click", function(){ twMapShow(twPins[twSi] || $("twMoreStories")); });
 TW_STORIES.forEach(function(d){ var im = new Image(); im.src = d.img; });   // 先載好，切換時不空白
 function twOpen(e){ if(e) e.stopPropagation(); var c = $("twCard"); if(!c.hidden){ twClose(); return; } closeSheet(false); closeBook(false); twView(false); c.hidden = false; twTag && twTag.setAttribute("aria-expanded", "true"); setTimeout(function(){ c.querySelector(".tw-opts button").focus({ preventScroll:true }); }, 0); }
-function twClose(refocus){ var c = $("twCard"); if(c.hidden) return; c.hidden = true; if(twTag){ twTag.setAttribute("aria-expanded", "false"); if(refocus) twTag.focus({ preventScroll:true }); } }
+// 愛心、材料列末端與地點清單：直接開台灣地圖；「你今天遇過哪一樣？」從地圖下方的材料選項進去
+var twOpener = null;
+function twOpenMap(e){ if(e) e.stopPropagation(); var c = $("twCard"), from = e ? e.currentTarget : null;
+  if(!c.hidden && from === twTag){ twClose(); return; }
+  closeSheet(false); closeBook(false); $("chips").classList.remove("open"); $("chipsToggle").setAttribute("aria-expanded", "false"); $("chipsToggle").textContent = "選材料開始探索 ▾";
+  twOpener = from; c.hidden = false; twTag && twTag.setAttribute("aria-expanded", "true"); $("twMapBack").textContent = "看看材料選項"; twMapShow(); }
+$("chipTw").addEventListener("click", twOpenMap);
+function twClose(refocus){ var c = $("twCard"); if(c.hidden) return; c.hidden = true; if(twTag) twTag.setAttribute("aria-expanded", "false");
+  if(!refocus) return; var f = twOpener && twOpener.id === "listTw" ? listBtn : twOpener; if(!f || !f.getClientRects().length) f = twTag; if(f) f.focus({ preventScroll:true }); }
 // 左上角「材料小島｜Wishlite」：點了回到地球全景，等於按「回到全景」（Apple 11/15）
 $("backEarth").addEventListener("click", function(){ track("back_earth", { from:"button" }); goEarth(); });
 $("hsBack").addEventListener("click", function(){ $("hsX").click(); });
@@ -3769,7 +3799,7 @@ function placeReveal(dt){
 var introBox = null;
 function placeTags(){
   introBox = intro.hidden ? null : intro.getBoundingClientRect();
-  if(TW){ if(!twTag){ twTag = document.createElement("button"); twTag.type = "button"; twTag.className = "tag here"; twTag.setAttribute("aria-label", "台灣・我們在這裡：你今天遇過哪一樣？"); twTag.innerHTML = "<i>♥</i><span>台灣・我們在這裡</span>"; twTag.addEventListener("click", twOpen); tagsEl.appendChild(twTag); } placeTag(twTag, TW.p, TW.n); }
+  if(TW){ if(!twTag){ twTag = document.createElement("button"); twTag.type = "button"; twTag.className = "tag here"; twTag.setAttribute("aria-label", "台灣・我們在這裡：打開台灣地圖"); twTag.innerHTML = "<i>♥</i><span>台灣・我們在這裡</span><em class=\"short\">台灣</em>"; twTag.addEventListener("click", twOpenMap); tagsEl.appendChild(twTag); } placeTag(twTag, TW.p, TW.n); }
   SPOTS.forEach(function(sp){
     if(!sp._isl) return;
     // 名牌錨在島體圖本身的上緣（島體圖會轉向鏡頭並浮在地球前），才不會落到後方的島上

@@ -78,4 +78,10 @@ export const UI = {
   '衣櫃裡那件捨不得丟的牛仔褲：前往牛仔褲島': 'Old jeans you still love: go to Denim Island',
   '靠近看看殼的紋路': 'Explore the texture',
   '看看這些材料還能變成什麼。': 'and see what they become.',
+  '看看地方的故事': 'Discover local stories',
+  '地方故事': 'Local stories',
+  '台灣': 'Taiwan',
+  '看看材料選項': 'See material choices',
+  '材料與台灣地圖快捷入口': 'Material and Taiwan map shortcuts',
+  '台灣・我們在這裡：打開台灣地圖': 'Taiwan, where we are: open the Taiwan map',
 };
