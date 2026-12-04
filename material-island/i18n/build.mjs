@@ -70,7 +70,6 @@ for(const [key, table] of Object.entries(COPY)){
 }
 for(const m of src.matchAll(/\b(sub|fact|ours|invite):"([^"]*)"/g)) if(/[一-鿿]/.test(m[2]) && m[2].length > 6) throw new Error('還沒有精簡英文：' + m[0]);
 patch(src.match(/var OP_LINES = \[[^\]]*\];/)[0], 'var OP_LINES = ["What could these materials become?"];');
-patch('"跟小森去" + SPOTS[nx].name + "島" : "打開地圖"', '"Explore " + SPOTS[nx].name + " Island" : "打開地圖"');
 patch('"跟小森去" + SPOTS[nx].name + "島" : "跟小森回工作室"', '"Next: " + SPOTS[nx].name + " Island" : "跟小森回工作室"');
 patch('nbShow("跟小森去" + t.name + "島"', 'nbShow("Next: " + t.name + " Island"');
 

@@ -457,6 +457,17 @@ a{color:var(--moss)}
   .chips .chip-tw span{font-size:13px;font-weight:600}
   .chips .chip-tw small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
 }
+/* 起點面板：七種材料展開、台灣地圖獨立一組（不用厚色塊） */
+.tw-opts[hidden],.tw-seven[hidden]{display:none}
+.tw-seven{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0 0;border-top:1px solid var(--sand)}
+.tw-seven button{min-height:44px;padding:4px 8px;border:1px solid var(--sand);border-radius:12px;background:var(--white);font:inherit;font-size:14px;color:var(--moss-dark);cursor:pointer}
+.tw-seven button:hover{background:var(--cream)}
+.tw-seven button.seen::after{content:" ✓";color:var(--moss)}
+.tw-place{margin-top:2px;border-top:1px solid var(--sand)}
+.twcard .tw-place .tw-cta{margin:0;padding:6px 4px;min-height:52px;border-radius:10px;background:transparent;color:var(--moss-dark);box-shadow:none}
+.twcard .tw-place .tw-cta:hover{background:var(--cream)}
+.twcard .tw-place .tw-cta svg{width:18px;height:32px;margin:0 11px;fill:#c49a3c;stroke:none}
+.twcard .tw-place .tw-cta small{color:var(--muted);opacity:1}
 .sheet li.sheet-group{margin:10px 10px 2px;padding-top:12px;border-top:1px solid var(--sand);font-size:12px;color:var(--muted)}
 .sheet .n.n-tw{border-color:transparent}
 .compact .tag.here{padding:3px 10px 3px 3px;gap:5px}
@@ -984,14 +995,15 @@ a{color:var(--moss)}
     <button type="button" class="x" id="twClose" aria-label="Close">×</button>
     <div id="twMain">
     <h2 id="twTitle">Seen any of these today?</h2>
-    <p>Pick one to discover what it could become.</p>
-    <div class="tw-opts">
+    <p>Pick something familiar. Discover what it could become.</p>
+    <div class="tw-opts" id="twLife">
       <button type="button" data-spot="coffee" aria-label="Used coffee grounds: go to Coffee Island"><img src="img/tw-coffee.webp" alt=""><span>Used coffee grounds</span><i aria-hidden="true">→</i></button>
       <button type="button" data-spot="oyster" aria-label="Leftover oyster shells: go to Oyster Shell Island"><img src="img/tw-oyster.webp" alt=""><span>Leftover oyster shells</span><i aria-hidden="true">→</i></button>
       <button type="button" data-spot="denim" aria-label="Old jeans you still love: go to Denim Island"><img src="img/tw-denim.webp" alt=""><span>Old jeans you still love</span><i aria-hidden="true">→</i></button>
     </div>
-    <button type="button" class="tw-cta" id="twStoryBtn"><svg viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg><span>Open the Taiwan map<small id="twCtaNum"></small></span><i aria-hidden="true">→</i></button>
-    <div class="tw-links"><button type="button" class="tw-all" id="twAll">See all seven islands</button></div>
+    <div class="tw-seven" id="twSeven" hidden></div>
+    <div class="tw-links"><button type="button" class="tw-all" id="twAll" aria-expanded="false" aria-controls="twSeven">See all seven islands</button></div>
+    <div class="tw-place"><button type="button" class="tw-cta" id="twStoryBtn"><svg viewBox="74 10 176 316" aria-hidden="true" focusable="false"><path></path></svg><span>Taiwan map<small id="twCtaNum"></small></span><i aria-hidden="true">→</i></button></div>
     </div>
     <div id="twMap" hidden>
       <h2 id="twMapTitle" tabindex="-1">Taiwan map</h2>
@@ -1034,7 +1046,7 @@ a{color:var(--moss)}
     <button type="button" class="op-stop" id="opStop" hidden><b id="opStopT"></b><span id="opStopQ"></span></button>
     <button type="button" class="op-skipanim" id="opSkipAnim">Skip</button>
     <span class="op-pin" id="opPin" aria-hidden="true">Xiaosen is here</span><p class="op-say" id="opSay" hidden aria-live="polite"></p>
-    <div class="op-bottom"><button type="button" class="op-go" id="opGo">Set off with Xiaosen</button>
+    <div class="op-bottom"><button type="button" class="op-go" id="opGo">Explore with Xiaosen</button>
       <div class="op-links"><button type="button" class="op-skip" id="opSkip">Explore on my own</button><button type="button" class="op-skip" id="opReplay" hidden>Replay the opening</button></div></div>
   </section>
   <div class="nextbar" id="nextBar" hidden role="group" aria-label="Next">
@@ -2477,7 +2489,11 @@ $("twStNext").addEventListener("click", function(){ var g = twGroup(TW_STORIES[t
 $("twMoreStories").addEventListener("click", function(){ var g = twGroup({}); if(g.length === 1) return twShow(g[0]); twPickShow("", g); });
 $("twBack").addEventListener("click", function(){ twMapShow(twPins[twSi] || $("twMoreStories")); });
 TW_STORIES.forEach(function(d){ var im = new Image(); im.src = d.img; });   // 先載好，切換時不空白
-function twOpen(e){ if(e) e.stopPropagation(); var c = $("twCard"); if(!c.hidden){ twClose(); return; } closeSheet(false); closeBook(false); twView(false); c.hidden = false; twTag && twTag.setAttribute("aria-expanded", "true"); setTimeout(function(){ c.querySelector(".tw-opts button").focus({ preventScroll:true }); }, 0); }
+var twStarting = false, twShifted = false;
+function twSevenSet(open){ $("twLife").hidden = open; $("twSeven").hidden = !open; $("twAll").textContent = open ? "Back to everyday picks" : "See all seven islands"; $("twAll").setAttribute("aria-expanded", String(open)); }
+function twOpen(){ var c = $("twCard"); closeSheet(false); closeBook(false); twSevenSet(false); twView(false); c.hidden = false; twFrame(); setTimeout(function(){ var b = c.querySelector("#twLife button"); b && b.focus({ preventScroll:true }); }, 0); }
+// 手機：面板在下方時把地球往上移到剩下的畫面中間，不讓場景整個被遮住
+function twFrame(){ var s = size(); if(s.w > 640) return; var top = intro.hidden ? 100 : intro.getBoundingClientRect().bottom, bottom = s.h - $("twCard").offsetHeight; viewTo = { ox:0, oy:Math.max(0, s.h/2 - (top + bottom)/2) }; twShifted = true; }
 // 愛心、材料列末端與地點清單：直接開台灣地圖；「你今天遇過哪一樣？」從地圖下方的材料選項進去
 var twOpener = null;
 function twOpenMap(e){ if(e) e.stopPropagation(); var c = $("twCard"), from = e ? e.currentTarget : null;
@@ -2486,6 +2502,8 @@ function twOpenMap(e){ if(e) e.stopPropagation(); var c = $("twCard"), from = e 
   twOpener = from; c.hidden = false; twTag && twTag.setAttribute("aria-expanded", "true"); $("twMapBack").textContent = "See material choices"; twMapShow(); }
 $("chipTw").addEventListener("click", twOpenMap);
 function twClose(refocus){ var c = $("twCard"); if(c.hidden) return; c.hidden = true; if(twTag) twTag.setAttribute("aria-expanded", "false");
+  if(twShifted){ twShifted = false; viewTo = { ox:0, oy:0 }; }
+  if(twStarting){ twStarting = false; if(refocus){ say("Explore on your own: tap any island to set off"); dragHint(); } return; }
   if(!refocus) return; var f = twOpener && twOpener.id === "listTw" ? listBtn : twOpener; if(!f || !f.getClientRects().length) f = twTag; if(f) f.focus({ preventScroll:true }); }
 // 左上角「材料小島｜Wishlite」：點了回到地球全景，等於按「回到全景」（Apple 11/15）
 $("backEarth").addEventListener("click", function(){ track("back_earth", { from:"button" }); goEarth(); });
@@ -2496,7 +2514,11 @@ $("skipSail").addEventListener("click", function(){ if(hop && !hop.landed){ hop.
 $("brandHome").addEventListener("click", function(){ twClose(false); closeSheet(false); closeBook(false); $("homeBtn").click(); });
 $("brandHome").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); this.click(); } });
 $("twClose").addEventListener("click", function(){ twClose(true); });
-$("twAll").addEventListener("click", function(){ twClose(true); });   // 想自己探索：收起小卡，留在地球
+// 看看全部七座島：在同一個面板展開七種材料，點了直接出發；集章只是紀錄，不分先後
+$("twAll").addEventListener("click", function(){ var open = $("twSeven").hidden, box = $("twSeven");
+  if(open){ box.textContent = ""; SPOTS.forEach(function(s, i){ var b = document.createElement("button"); b.type = "button"; b.textContent = s.name; if(seen[s.id]) b.className = "seen";
+    b.addEventListener("click", function(){ twClose(false); openSpot(i, "explore"); }); box.appendChild(b); }); }
+  twSevenSet(open); twFrame(); });
 [].forEach.call(document.querySelectorAll("#twCard [data-spot]"), function(b){ b.addEventListener("click", function(){ var i = SPOTS.findIndex(function(s){ return s.id === b.dataset.spot; }); twClose(false); if(i >= 0) openSpot(i, "explore"); }); });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("twCard").hidden){ twClose(true); } });
 document.addEventListener("keydown", function(e){
@@ -3816,10 +3838,10 @@ function opNext(){ return SPOTS.findIndex(function(s){ return s.ritual && !dress
 function opReturning(){ return seenCount() > 0 || Object.keys(dressed).length > 0; }
 function openingShow(replay){
   var o = $("opening"), back = !replay && opReturning(); appEl.classList.add("op-on"); o.hidden = false; o.classList.remove("out"); intro.hidden = true; chips.hidden = true;
-  var nx = opNext(); $("opGo").textContent = nx >= 0 ? "Explore " + SPOTS[nx].name + " Island" : "Open the map"; $("opReplay").hidden = !back; opStopOff();   // 主按鈕寫出實際目的地（Apple 11/15）
+  $("opReplay").hidden = !back; opStopOff();   // 主按鈕固定「跟小森去探險」，不指定起點（Tony 12/04）
   [].forEach.call(o.querySelectorAll(".op-kicker,.opening h2 span"), function(e){ e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
   clearTimeout(opAnim); $("opSkipAnim").classList.add("gone");
-  if(back || opReduced()){ flyTo(homePose(), true); opPinOn(); opStopLater(); return; }   // 回訪或減少動態：直接看見地球
+  if(back || opReduced()){ flyTo(homePose(), true); opPinOn(); return; }   // 回訪或減少動態：直接看見地球
   flyTo(islPose(HUB.isl, 2.6, null, size().w <= 640 ? 1.05 : 1.5), true); $("opSkipAnim").classList.remove("gone");   // 近一點看清楚工作室與小森
   opAnim = setTimeout(function(){ viewTo = opFrame(); flyTo(islPose(HUB.isl, 2.6, null, (size().w <= 640 ? .5 : .75)*Math.min(1.3, Math.max(1, size().h*.55/Math.max(80, viewTo.fh)))), false, 1.4); opAnim = setTimeout(function(){ opTalk(opPull); }, 1400 + 500); }, 400);   // 鏡頭停穩後再留半秒讓人看清小森、小屋和層架   // 鏡頭再靠近一點，看清楚小森和工作室   // 小森先在工作室自我介紹、說明接下來的旅程（文字一個個跳出來），講完再拉遠（Apple 11/11 17:25）
 }
@@ -3843,7 +3865,7 @@ function opSayOff(){ var b = $("opSay"); b.classList.remove("on"); setTimeout(fu
 function opSayTick(){ var b = $("opSay"); if(b.hidden || !HUB.sen) return; var m = HUB.sen, v = m.localToWorld(new THREE.Vector3(0, m.userData.H*1.02, 0)).project(camera), S = size(), w = b.offsetWidth, h = b.offsetHeight;   // 圓圓的小泡泡從小森頭上冒出來，兩顆小圓點指向小森（Apple 11/11 18:24）
   var sx = (v.x + 1)/2*S.w, x = Math.max(12, Math.min(S.w - w - 12, sx - w/2)), tr = document.querySelector("#opening .op-top").getBoundingClientRect(), tb = (x < tr.right + 12 && x + w > tr.left - 12) ? tr.bottom + 16 : 70, y = Math.max(tb, (1 - v.y)/2*S.h - h - 30);   // 不壓到上方的開場標題
   b.style.setProperty("--x", Math.round(x) + "px"); b.style.setProperty("--y", Math.round(y) + "px"); b.style.setProperty("--tail", Math.round(Math.max(18, Math.min(w - 18, sx - x))) + "px"); requestAnimationFrame(opSayTick); }
-function opDone(){ clearTimeout(opAnim); opAnim = null; $("opSkipAnim").classList.add("gone"); opPinOn(); opStopLater(); }
+function opDone(){ clearTimeout(opAnim); opAnim = null; $("opSkipAnim").classList.add("gone"); opPinOn(); }
 // 首訪：「小森在這裡」淡出後，再標出第一站（一次只看一個重點）
 var opStopT = null;
 function opStopLater(){ clearTimeout(opStopT); if(opReturning()) return; var nx = opNext(); if(nx < 0) return; opStopT = setTimeout(function(){ opStopOn(nx); }, 3100); }
@@ -3874,11 +3896,8 @@ function dragHint(){   // 第一次自己逛：提示地球可以拖著轉，地
   setTimeout(function(){ if(exp || hop || current >= 0) return; store("wl-drag-hint", "1"); el.hidden = false; requestAnimationFrame(function(){ el.classList.add("on"); }); idle = 5; controls.autoRotateSpeed = 3;   // 先轉快一點，讓背面的島轉出來
     controls.addEventListener("start", off); setTimeout(off, 4500); setTimeout(function(){ controls.autoRotateSpeed = .45; }, 5000); }, 1400);
 }
-$("opGo").addEventListener("click", function(){ if(opNext() < 0){ var anim = !!opAnim; openingHide(); if(anim) flyTo(homePose(), false, .8); intro.hidden = false; chips.hidden = false; $("listBtn").click(); return; }   // 七島都走完：直接打開地圖
-  openingHide();   // 鏡頭平順回到工作室的小森身旁，接現有的登船與航行
-  flyTo(islPose(HUB.isl, 2.6, null, size().w <= 640 ? 1.6 : 1), false, 1.3); toast("Xiaosen sets sail from Wishlite!");
-  var next = opNext(); if(next < 0) next = 0;
-  setTimeout(function(){ var t0 = Date.now(); (function go(){ if(sailBoat && !sailBoat.userData.ready && Date.now() - t0 < 6000) return setTimeout(go, 150); openSpot(next, "explore"); })(); }, 1700); });   // 新船還在載就等一下（最多 6 秒）再出航
+// 跟小森去探險 → 生活選擇面板就是起點選擇；關掉面板＝自己逛地球（Tony 12/04）
+$("opGo").addEventListener("click", function(){ var anim = !!opAnim; openingHide(); if(anim) flyTo(homePose(), false, .8); intro.hidden = false; chips.hidden = false; twOpener = null; twStarting = true; twOpen(); });
 var isReady = false;
 function ready(){
   if(isReady) return; isReady = true;
