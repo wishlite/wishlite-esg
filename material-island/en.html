@@ -182,7 +182,7 @@ a{color:var(--moss)}
   .tw-city b{font-size:17px}
   .tw-city span{font-size:12px}
 }
-@media (max-width:640px){ .twcard{left:0;right:0;bottom:0;width:auto;transform:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:44vh;max-height:44svh;padding-bottom:calc(8px + env(safe-area-inset-bottom));animation-name:twUp} .twcard.st{max-height:48vh;max-height:48svh} 
+@media (max-width:640px){ .twcard{left:0;right:0;bottom:0;width:auto;transform:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:44vh;max-height:44svh;padding-bottom:calc(8px + env(safe-area-inset-bottom));animation-name:twUp} .twcard.st{max-height:58vh;max-height:58svh} .twcard.st .tw-acts{position:sticky;bottom:0;padding-top:6px;background:var(--soft)} 
   .twcard.mp{top:calc(8px + env(safe-area-inset-top));bottom:0;max-height:none;box-shadow:0 0 0 100vmax rgba(36,40,28,.42)}
   .twcard.mp #twMap:not([hidden]){display:flex;flex-direction:column;min-height:calc(100% - 4px)}
   #twMap > .tw-map{flex:none;margin:6px auto 0}
@@ -2410,9 +2410,14 @@ var TW_STORIES = [
   { place:"Taoyuan", kind:"Where it was made", title:"A utility-pole crossarm becomes a light on the table", rel:"Where it was made | Taoyuan", txt:"Crossarms developed from recovered plastic finished their work on power lines and were machined into square and round candle holders, made in Taoyuan.", img:"img/tw-story-taoyuan.webp", alt:"Square and round empty candle holders machined from a crossarm", url:"https://wishlite.com.tw/blog/article/42", m:{ city:"Taoyuan", x:185.1, y:41.9 } },
   { place:"Tainan", kind:"Where it was made", title:"Making a pocket-sized Earth at an archaeology museum", rel:"Where it was made | 7th anniversary of the Museum of Archaeology, Tainan Branch", txt:"At the Sustainable Creation Lab, visitors made Earth Trees of Life from recovered paper fibre, and the children held up the ones they made.", img:"img/tw-story-tainan.webp", alt:"Children holding their finished Earth Trees of Life", url:"https://wishlite.com.tw/blog/article/41", m:{ city:"Tainan", x:100.2, y:210 } },
   { place:"Tainan", kind:"Design inspiration", title:"Keeping the memory of a station on your desk", rel:"Design inspiration | The old and new buildings of Tainan Station", txt:"A keepsake made with recovered oyster-shell material that holds a phone or tablet and diffuses scent.", img:"img/tw-story-tainan-station.webp", pos:"30% 50%", alt:"Front of the Tainan Station oyster-shell stand with the building in relief and a fragrance bottle", url:"https://wishlite.com.tw/blog/article/40", m:{ city:"Tainan", x:95.3, y:222 } },
-  { place:"Kaohsiung", kind:"Where it happened", title:"Collected bottle caps become sea turtles to take home", rel:"Where it happened | ASE employee and family days, Kaohsiung", txt:"Staff washed and sorted the caps they collected. Families came to see the recycling process and assembled sea turtles together.", img:"img/tw-story-kaohsiung.webp", alt:"Sea turtle charms in different colours made from recovered caps", url:"https://wishlite.com.tw/blog/article/35", m:{ city:"Kaohsiung", x:102.7, y:256 } }
+  { place:"Kaohsiung", kind:"Where it happened", title:"Collected bottle caps become sea turtles to take home", rel:"Where it happened | ASE employee and family days, Kaohsiung", txt:"Staff washed and sorted the caps they collected. Families came to see the recycling process and assembled sea turtles together.", img:"img/tw-story-kaohsiung.webp", alt:"Sea turtle charms in different colours made from recovered caps", url:"https://wishlite.com.tw/blog/article/35", m:{ city:"Kaohsiung", x:102.7, y:256 } },
+  { sid:"watsons", place:"", kind:"Material source", title:"Watsons | Bringing care for the ocean into more hands", rel:"Material source | Feicui Bay beach clean-up", txt:"Feicui Bay nets and bottles, with caps and more returned to stores, went to a members’ making session in Taipei. The shared trees then toured stores across Taiwan.", img:"img/tw-story-watsons-beach.webp", alt:"Volunteers on the shore at the tenth Watsons beach clean-up", url:"https://wishlite.com.tw/blog/article/47?lang=en", m:{ city:"New Taipei", x:213.1, y:23.9 } },
+  { sid:"watsons", place:"", kind:"Where it happened", title:"Watsons | Bringing care for the ocean into more hands", rel:"Where it happened | Members’ making session", txt:"Feicui Bay nets and bottles, with caps and more returned to stores, went to a members’ making session in Taipei. The shared trees then toured stores across Taiwan.", img:"img/tw-story-watsons-taipei.webp", alt:"Group photo from the Watsons members’ making session", url:"https://wishlite.com.tw/blog/article/47?lang=en", m:{ city:"Taipei", x:205.7, y:37.4 } },
+  { sid:"loccitane", place:"", kind:"Where it happened", title:"L’OCCITANE | A new way to keep everyday care close", rel:"Where it happened | VIP making experience", txt:"400 empty bottles from stores across Taiwan became making materials. VIP experience: Shin Kong Mitsukoshi, Taichung. Staff Christmas session: Taipei.", img:"img/tw-story-loccitane.webp", alt:"Colourful bottle pieces and a handmade bracelet", url:"https://wishlite.com.tw/blog/article/46?lang=en", m:{ city:"Taichung", x:131.6, y:116.6 } },
+  { sid:"loccitane", place:"", kind:"Where it happened", title:"L’OCCITANE | A new way to keep everyday care close", rel:"Where it happened | Staff Christmas making session", txt:"400 empty bottles from stores across Taiwan became making materials. VIP experience: Shin Kong Mitsukoshi, Taichung. Staff Christmas session: Taipei.", img:"img/tw-story-loccitane.webp", alt:"Colourful bottle pieces and a handmade bracelet", url:"https://wishlite.com.tw/blog/article/46?lang=en", m:{ city:"Taipei", x:205.7, y:37.4 } }
 ];
 var twSi = 0;
+function twKey(i){ return TW_STORIES[i].sid || i; }   // 同一篇故事的多個地方入口共用一個編號
 function twView(v){ v = v === true ? "story" : v || "main";
   $("twCard").classList.toggle("st", v === "story"); $("twCard").classList.toggle("mp", v === "map");
   $("twMain").hidden = v !== "main"; $("twMap").hidden = v !== "map"; $("twStory").hidden = v !== "story"; $("twCard").scrollTop = 0; }
@@ -2467,7 +2472,7 @@ function twPickShow(city, ids){ var p = $("twPick"); p.textContent = "";
   hd.className = "tw-pick-head"; hn.textContent = (city || "More stories") + " | " + ids.length + (ids.length === 1 ? " story" : " stories"); hb.type = "button"; hb.textContent = "Back to map";
   hb.addEventListener("click", function(){ twMapShow(document.querySelector('.tw-city[data-city="' + city + '"]') || $("twMoreStories")); });
   hd.append(hn, hb); p.appendChild(hd);
-  ids.forEach(function(i){ var s = TW_STORIES[i], b = document.createElement("button"); b.type = "button"; if(twSeen[i]) b.className = "seen";
+  ids.forEach(function(i){ var s = TW_STORIES[i], b = document.createElement("button"); b.type = "button"; if(twSeen[twKey(i)]) b.className = "seen";
     var im = new Image(); im.alt = ""; im.src = s.img; if(s.pos) im.style.objectPosition = s.pos; if(s.flt) im.style.filter = s.flt;
     var t = document.createElement("span"); t.textContent = s.title; var go = document.createElement("i"); go.setAttribute("aria-hidden", "true"); go.textContent = "→";
     b.append(im, t, go); b.addEventListener("click", function(){ twShow(i); }); p.appendChild(b); });
@@ -2477,8 +2482,9 @@ function twPickHide(){ $("twPick").hidden = true; [].forEach.call(document.query
 function twMapShow(focus){ twPickHide(); $("twMapHint").textContent = "Tap a city to see what happened there.";
   twView("map"); (focus || $("twMapTitle")).focus({ preventScroll:true }); }
 // 「下一個」只在同一組裡輪：地圖上的故事一組，還沒有地點的「更多材料故事」一組
-function twGroup(d){ return TW_STORIES.map(function(x, j){ return j; }).filter(function(j){ return !TW_STORIES[j].m === !d.m; }); }
-function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i; twSeen[i] = 1; if(twPins[i] && TW_STORIES.every(function(x, j){ return twPins[j] !== twPins[i] || twSeen[j]; })) twPins[i].classList.add("seen");
+function twGroup(d){ var out = [], at = {}; TW_STORIES.forEach(function(x, j){ if(!x.m !== !d.m) return; var k = twKey(j); if(!(k in at)){ at[k] = out.length; out.push(j); } else if(x === d) out[at[k]] = j; });
+  var me = TW_STORIES.indexOf(d); if(me >= 0 && at[twKey(me)] !== undefined) out[at[twKey(me)]] = me; return out; }
+function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i; twSeen[twKey(i)] = 1; twPins.forEach(function(p){ if(p && TW_STORIES.every(function(x, j){ return twPins[j] !== p || twSeen[twKey(j)]; })) p.classList.add("seen"); });
   $("twStTitle").textContent = (d.place ? d.place + " | " : "") + d.title; $("twStKick").textContent = d.m ? "One place, one creation" : d.island ? "All Taiwan" : "More stories"; $("twStImg").src = d.img; $("twStImg").alt = d.alt; $("twStImg").style.objectPosition = d.pos || ""; $("twStImg").style.filter = d.flt || "";
   $("twStRel").textContent = d.rel; $("twStTxt").textContent = d.txt;
   var m = $("twStMore"); if(d.url){ m.href = d.url; m.hidden = false; } else m.hidden = true;
@@ -4309,5 +4315,9 @@ html,body{font-family:"Noto Sans","Noto Sans TC",system-ui,-apple-system,"Segoe 
   .op-go{min-height:48px;font-size:16px}
   .nb-go{min-height:48px;font-size:16px}
 }
+
+/* 641–759px：英文材料名較長，收緊間距讓七種材料不被台灣地圖入口擠壓 */
+@media (min-width:641px) and (max-width:759px){.chips ol{gap:3px}.chips ol button{padding-left:7px;padding-right:7px;font-size:12px}.chips .chip-tw{margin-left:4px;font-size:12px}}
+@media (min-width:641px) and (max-width:680px){.chips ol{gap:2px}.chips ol button{padding-left:5px;padding-right:5px;font-size:11.5px}}
 </style>
 </body></html>

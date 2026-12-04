@@ -183,7 +183,7 @@ a{color:var(--moss)}
   .tw-city b{font-size:17px}
   .tw-city span{font-size:12px}
 }
-@media (max-width:640px){ .twcard{left:0;right:0;bottom:0;width:auto;transform:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:44vh;max-height:44svh;padding-bottom:calc(8px + env(safe-area-inset-bottom));animation-name:twUp} .twcard.st{max-height:48vh;max-height:48svh} 
+@media (max-width:640px){ .twcard{left:0;right:0;bottom:0;width:auto;transform:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:44vh;max-height:44svh;padding-bottom:calc(8px + env(safe-area-inset-bottom));animation-name:twUp} .twcard.st{max-height:58vh;max-height:58svh} .twcard.st .tw-acts{position:sticky;bottom:0;padding-top:6px;background:var(--soft)} 
   .twcard.mp{top:calc(8px + env(safe-area-inset-top));bottom:0;max-height:none;box-shadow:0 0 0 100vmax rgba(36,40,28,.42)}
   .twcard.mp #twMap:not([hidden]){display:flex;flex-direction:column;min-height:calc(100% - 4px)}
   #twMap > .tw-map{flex:none;margin:6px auto 0}
@@ -2412,9 +2412,14 @@ var TW_STORIES = [
   { place:"桃園", kind:"製作地點", title:"電線桿上的橫擔木，變成桌上的一盞光", rel:"製作地點｜桃園", txt:"回收塑膠開發的橫擔木，完成電力設施上的任務後，加工成方形與圓形燭杯。燭杯的製作地點在桃園。", img:"img/tw-story-taoyuan.webp", alt:"橫擔木加工成的方形與圓形空燭杯", url:"https://wishlite.com.tw/blog/article/42", m:{ city:"桃園", x:185.1, y:41.9 } },
   { place:"台南", kind:"創作地點", title:"在考古館，做一顆掌心裡的小地球", rel:"創作地點｜南科考古館七週年館慶", txt:"大家在「永續創作實驗室」用再生紙纖做成地球生命樹，孩子捧起各自完成的那一顆。", img:"img/tw-story-tainan.webp", alt:"孩子們捧著完成的地球生命樹", url:"https://wishlite.com.tw/blog/article/41", m:{ city:"台南", x:100.2, y:210 } },
   { place:"台南", kind:"設計靈感", title:"把車站的記憶，留在桌上", rel:"設計靈感｜臺南車站的新舊站體", txt:"用牡蠣殼再生材料做成紀念禮品，可以放手機平板，也能擴香。", img:"img/tw-story-tainan-station.webp", pos:"30% 50%", alt:"臺南車站牡蠣殼支架正面，可見站體浮雕與香氛瓶", url:"https://wishlite.com.tw/blog/article/40", m:{ city:"台南", x:95.3, y:222 } },
-  { place:"高雄", kind:"活動地點", title:"收集來的瓶蓋，變成帶得走的小海龜", rel:"活動地點｜高雄・日月光員工日與親子日", txt:"同仁先把收集的瓶蓋清洗、分類，家人也到現場看再生過程，一起組裝小海龜。", img:"img/tw-story-kaohsiung.webp", alt:"不同顏色的小海龜再生吊飾", url:"https://wishlite.com.tw/blog/article/35", m:{ city:"高雄", x:102.7, y:256 } }
+  { place:"高雄", kind:"活動地點", title:"收集來的瓶蓋，變成帶得走的小海龜", rel:"活動地點｜高雄・日月光員工日與親子日", txt:"同仁先把收集的瓶蓋清洗、分類，家人也到現場看再生過程，一起組裝小海龜。", img:"img/tw-story-kaohsiung.webp", alt:"不同顏色的小海龜再生吊飾", url:"https://wishlite.com.tw/blog/article/35", m:{ city:"高雄", x:102.7, y:256 } },
+  { sid:"watsons", place:"", kind:"材料來源", title:"屈臣氏｜把對海洋的在意，交到更多人手裡", rel:"材料來源｜翡翠灣淨灘", txt:"翡翠灣淨灘的漁網、寶特瓶與全台門市回收的瓶蓋等材料，讓寵 i 會員在台北手作；永續大樹接著到全台門市巡展。", img:"img/tw-story-watsons-beach.webp", alt:"屈臣氏淨灘十週年，志工在海岸共同合影", url:"https://wishlite.com.tw/blog/article/47", m:{ city:"新北", x:213.1, y:23.9 } },
+  { sid:"watsons", place:"", kind:"活動地點", title:"屈臣氏｜把對海洋的在意，交到更多人手裡", rel:"活動地點｜會員手作", txt:"翡翠灣淨灘的漁網、寶特瓶與全台門市回收的瓶蓋等材料，讓寵 i 會員在台北手作；永續大樹接著到全台門市巡展。", img:"img/tw-story-watsons-taipei.webp", alt:"屈臣氏會員手作活動的大合照", url:"https://wishlite.com.tw/blog/article/47", m:{ city:"台北", x:205.7, y:37.4 } },
+  { sid:"loccitane", place:"", kind:"活動地點", title:"歐舒丹｜讓熟悉的照顧，換一種方式留在身邊", rel:"活動地點｜VIP 手作體驗", txt:"全台門市收集的四百支空瓶，成為手作材料。VIP 手作體驗在台中新光三越；員工聖誕活動在台北市。", img:"img/tw-story-loccitane.webp", alt:"瓶器整理成的彩色素材與手作手鍊", url:"https://wishlite.com.tw/blog/article/46", m:{ city:"台中", x:131.6, y:116.6 } },
+  { sid:"loccitane", place:"", kind:"活動地點", title:"歐舒丹｜讓熟悉的照顧，換一種方式留在身邊", rel:"活動地點｜員工聖誕手作", txt:"全台門市收集的四百支空瓶，成為手作材料。VIP 手作體驗在台中新光三越；員工聖誕活動在台北市。", img:"img/tw-story-loccitane.webp", alt:"瓶器整理成的彩色素材與手作手鍊", url:"https://wishlite.com.tw/blog/article/46", m:{ city:"台北", x:205.7, y:37.4 } }
 ];
 var twSi = 0;
+function twKey(i){ return TW_STORIES[i].sid || i; }   // 同一篇故事的多個地方入口共用一個編號
 function twView(v){ v = v === true ? "story" : v || "main";
   $("twCard").classList.toggle("st", v === "story"); $("twCard").classList.toggle("mp", v === "map");
   $("twMain").hidden = v !== "main"; $("twMap").hidden = v !== "map"; $("twStory").hidden = v !== "story"; $("twCard").scrollTop = 0; }
@@ -2469,7 +2474,7 @@ function twPickShow(city, ids){ var p = $("twPick"); p.textContent = "";
   hd.className = "tw-pick-head"; hn.textContent = (city || "更多故事") + "｜" + ids.length + " 則故事"; hb.type = "button"; hb.textContent = "返回地圖";
   hb.addEventListener("click", function(){ twMapShow(document.querySelector('.tw-city[data-city="' + city + '"]') || $("twMoreStories")); });
   hd.append(hn, hb); p.appendChild(hd);
-  ids.forEach(function(i){ var s = TW_STORIES[i], b = document.createElement("button"); b.type = "button"; if(twSeen[i]) b.className = "seen";
+  ids.forEach(function(i){ var s = TW_STORIES[i], b = document.createElement("button"); b.type = "button"; if(twSeen[twKey(i)]) b.className = "seen";
     var im = new Image(); im.alt = ""; im.src = s.img; if(s.pos) im.style.objectPosition = s.pos; if(s.flt) im.style.filter = s.flt;
     var t = document.createElement("span"); t.textContent = s.title; var go = document.createElement("i"); go.setAttribute("aria-hidden", "true"); go.textContent = "→";
     b.append(im, t, go); b.addEventListener("click", function(){ twShow(i); }); p.appendChild(b); });
@@ -2479,8 +2484,9 @@ function twPickHide(){ $("twPick").hidden = true; [].forEach.call(document.query
 function twMapShow(focus){ twPickHide(); $("twMapHint").textContent = "點選縣市，看看在這裡發生的故事。";
   twView("map"); (focus || $("twMapTitle")).focus({ preventScroll:true }); }
 // 「下一個」只在同一組裡輪：地圖上的故事一組，還沒有地點的「更多材料故事」一組
-function twGroup(d){ return TW_STORIES.map(function(x, j){ return j; }).filter(function(j){ return !TW_STORIES[j].m === !d.m; }); }
-function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i; twSeen[i] = 1; if(twPins[i] && TW_STORIES.every(function(x, j){ return twPins[j] !== twPins[i] || twSeen[j]; })) twPins[i].classList.add("seen");
+function twGroup(d){ var out = [], at = {}; TW_STORIES.forEach(function(x, j){ if(!x.m !== !d.m) return; var k = twKey(j); if(!(k in at)){ at[k] = out.length; out.push(j); } else if(x === d) out[at[k]] = j; });
+  var me = TW_STORIES.indexOf(d); if(me >= 0 && at[twKey(me)] !== undefined) out[at[twKey(me)]] = me; return out; }
+function twShow(i){ var d = TW_STORIES[i]; if(!d) return; twSi = i; twSeen[twKey(i)] = 1; twPins.forEach(function(p){ if(p && TW_STORIES.every(function(x, j){ return twPins[j] !== p || twSeen[twKey(j)]; })) p.classList.add("seen"); });
   $("twStTitle").textContent = (d.place ? d.place + "｜" : "") + d.title; $("twStKick").textContent = d.m ? "一個地方，一件作品" : d.island ? "全台" : "更多故事"; $("twStImg").src = d.img; $("twStImg").alt = d.alt; $("twStImg").style.objectPosition = d.pos || ""; $("twStImg").style.filter = d.flt || "";
   $("twStRel").textContent = d.rel; $("twStTxt").textContent = d.txt;
   var m = $("twStMore"); if(d.url){ m.href = d.url; m.hidden = false; } else m.hidden = true;

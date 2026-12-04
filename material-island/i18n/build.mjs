@@ -37,6 +37,8 @@ patch('"wl-island-plan"', '"wl-island-plan-en"', true);
 patch('"wl-island-wish"', '"wl-island-wish-en"', true);
 // 集章圓圈放不下英文名稱
 patch('(on ? s.name.replace(/^(NG |回收)/, "").slice(0, 2) : (SPOTS.indexOf(s) + 1))', '(on ? "✓" : (SPOTS.indexOf(s) + 1))');
+// 英文入口連到官網同篇的英文版
+for(const n of [46, 47]) patch('url:"https://wishlite.com.tw/blog/article/' + n + '"', 'url:"https://wishlite.com.tw/blog/article/' + n + '?lang=en"', true);
 patch('ids.length + " 則故事"', 'ids.length + (ids.length === 1 ? " story" : " stories")', true);
 patch('"<small>／共 " + stT + " 步</small>"', '"<small> / " + stT + " steps</small>"');
 // 小屋門口招牌：中文直式一字一格，英文改成一個詞一行並自動縮字
