@@ -90,7 +90,7 @@ export const UI = {
   '活動地點｜會員手作': 'Where it happened | Members’ making session',
   '活動地點｜VIP 手作體驗': 'Where it happened | VIP making experience',
   '活動地點｜員工聖誕手作': 'Where it happened | Staff Christmas making session',
-  '翡翠灣淨灘的漁網、寶特瓶與全台門市回收的瓶蓋等材料，讓寵 i 會員在台北手作；永續大樹接著到全台門市巡展。': 'Feicui Bay nets and bottles, with caps and more returned to stores, went to a members’ making session in Taipei. The shared trees then toured stores across Taiwan.',
+  '翡翠灣淨灘的漁網、寶特瓶與門市回收的塑膠，讓寵 i 會員在台北手作；永續大樹接著到全台門市巡展。': 'Feicui Bay nets and bottles, with plastic collected through store recycling, went to a members’ making session in Taipei. The shared trees then toured stores across Taiwan.',
   '全台門市收集的四百支空瓶，成為手作材料。VIP 手作體驗在台中新光三越；員工聖誕活動在台北市。': '400 empty bottles from stores across Taiwan became making materials. VIP experience: Shin Kong Mitsukoshi, Taichung. Staff Christmas session: Taipei.',
   '屈臣氏淨灘十週年，志工在海岸共同合影': 'Volunteers on the shore at the tenth Watsons beach clean-up',
   '屈臣氏會員手作活動的大合照': 'Group photo from the Watsons members’ making session',
