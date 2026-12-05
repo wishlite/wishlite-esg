@@ -1163,7 +1163,7 @@ var SPOTS = [
     ws:[["瓶蓋小海龜工作坊", 375, "", "img/work-caps-turtle.webp"]],
     kits:[["瓶蓋票卡夾｜字母串珠 DIY 材料包", "https://wishlite.com.tw/product/detail/483", "img/kit-caps-cardholder.webp", "成品示意"]],   // 官網材料包頁 Apple 11/10 22:08 提供，已確認可公開開啟
     gifts:[["瓶蓋新生 ECO 證件票卡夾", NOTION + "3af477ea33b441f0b68d0acfeb06085d", "img/gift-caps-cardholder.webp"]] },
-  { id:"board", pier:[.669, .727], ritual:{ say:"這些養樂多瓶，還能變成什麼呢？", wear:"穿上再生板材裝備", fx:"build", walk:.3, wave:true, spin:true, depth:[0.45, 0.55], bigShell:true, v2:true, shell:[0.6496, 0.5109, 0.9621, 0.9828] }, showcase:true, theater:["img/ch6-board-v2.jpg", "材料小劇場：養樂多瓶和保麗龍打碎、造粒，壓成一塊再生板材"], finder:"wood", body3d:"img/v2-isl-board.webp", plaza:0.55, brief:"養樂多瓶、保麗龍，原來也有變成板材的一面。", name:"捷綠木", sub:"捷綠木", line:"換個模樣，還認得我嗎？",
+  { id:"board", pier:[.669, .727], ritual:{ say:"這些養樂多瓶，還能變成什麼呢？", wear:"穿上再生板材裝備", fx:"build", walk:.3, wave:true, spin:true, depth:[0.45, 0.55], bigShell:true, v2:true, shell:[0.6496, 0.5109, 0.9621, 0.9828] }, showcase:true, theater:["img/ch6-board-v2.jpg", "材料小劇場：養樂多瓶和保麗龍打碎、造粒，壓成一塊再生板材"], finder:"wood", body3d:"img/v2-isl-board.webp", plaza:0.55, brief:"養樂多瓶、保麗龍，原來也有變成板材的一面。", name:"回收塑膠", sub:"捷綠木", line:"換個模樣，還認得我嗎？",
     img:"img/ch6-board.jpg", obj:"img/obj-board.webp", sen:"img/rit-board-g.webp", alt:"三塊回收塑膠再生板材，旁邊是無標籤的小塑膠瓶與保麗龍底托",
     body:"<p>養樂多瓶、保麗龍底托這些回收塑膠，經過分選、清洗、破碎、造粒，壓成一塊塊再生板材，做成的產品叫捷綠木。</p><p>裁切成杯墊底座，拼上馬賽克磚，循環就變成看得見、用得到的作品。</p>",
     ws:[["馬賽克杯墊", 182, "底座使用回收塑膠再生板材（捷綠木）。", "img/work-board-coaster.webp", ["img/work-board-coaster-p1.webp", "img/work-board-coaster-p2.webp", "img/work-board-coaster-p3.webp"]], ["馬賽克星球燈", 291, "燈座與支架使用回收塑膠再生板材（捷綠木）；馬賽克拼貼片與燈具零件為其他素材。", "img/work-board-lamp.webp"]],
@@ -1993,7 +1993,7 @@ function renderSeen(){
 // ---------- 名牌與清單 ----------
 var hubTag;
 var TOON_C = { coffee:"#7a4a2a", denim:"#2f5d9a", oyster:"#5f8796", diaper:"#3f86b8", caps:"#d9534a", board:"#8a7457", natural:"#4f8a3c" };   // 島名卡通字顏色
-var SHORT = { coffee:"咖啡渣", denim:"牛仔褲", oyster:"牡蠣殼", diaper:"尿布紙纖", caps:"瓶蓋", board:"捷綠木", natural:"自然素材" };   // 手機名牌用的短名稱
+var SHORT = { coffee:"咖啡渣", denim:"牛仔褲", oyster:"牡蠣殼", diaper:"尿布紙纖", caps:"瓶蓋", board:"回收塑膠", natural:"自然素材" };   // 手機名牌用的短名稱
 SPOTS.forEach(function(s, i){
   var t = document.createElement("button"); t.type = "button"; t.className = "tag"; t.id = "tag-" + s.id;
   t.innerHTML = "<i>" + (i+1) + "</i><span>" + s.name + '</span><em class="short">' + (SHORT[s.id] || s.name) + "</em>"; t.setAttribute("aria-label", "第 " + (i+1) + " 站：" + s.name);
