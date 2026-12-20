@@ -26,11 +26,13 @@
   button.addEventListener('click', function () {
     var shareFile = window.PostcardComposer ? window.PostcardComposer.file : readyFile;
     var payload = { title: title, url: publicURL };
+    var named = window.PostcardComposer && window.PostcardComposer.personalized;
     try {
       if (shareFile && typeof navigator.canShare === 'function' &&
           navigator.canShare({ files: [shareFile] })) {
         payload = { title: title, files: [shareFile] };
       }
+      if (named && !payload.files) { fallback('這個瀏覽器目前無法分享帶名字的圖片，請下載這張 PNG 再分享。通用連結不含名字。'); return; }
       if (typeof navigator.share !== 'function') {
         fallback('這個瀏覽器未提供分享選單。'); return;
       }
