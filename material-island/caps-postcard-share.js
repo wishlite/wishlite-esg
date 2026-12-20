@@ -24,11 +24,12 @@
       readyFile = new File([blob], '瓶蓋島旅行明信片.png', { type: 'image/png' });
     }).catch(function () { readyFile = null; });
   button.addEventListener('click', function () {
+    var shareFile = window.PostcardComposer ? window.PostcardComposer.file : readyFile;
     var payload = { title: title, url: publicURL };
     try {
-      if (readyFile && typeof navigator.canShare === 'function' &&
-          navigator.canShare({ files: [readyFile] })) {
-        payload = { title: title, files: [readyFile] };
+      if (shareFile && typeof navigator.canShare === 'function' &&
+          navigator.canShare({ files: [shareFile] })) {
+        payload = { title: title, files: [shareFile] };
       }
       if (typeof navigator.share !== 'function') {
         fallback('這個瀏覽器未提供分享選單。'); return;
