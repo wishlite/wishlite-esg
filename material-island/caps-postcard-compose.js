@@ -7,12 +7,17 @@
   var preview = document.getElementById('customPostcardPreview');
   var status = document.getElementById('composeStatus');
   var originalFile, version = 0, blobURL = null;
+  var qr = new Image(), qrReady = false;
+  qr.onload = function(){qrReady=true;render();};
+  qr.onerror = function(){state.file=null;status.textContent="QR 暫時無法準備，請重新整理。";};
+  qr.src = window.PostcardConfig.qrImage;
   function render() {
     var mine = ++version, sender = name.value.trim();
     state.file = null; state.personalized = !!sender;
     status.textContent = '正在準備明信片…';
-    if (!originalFile || !image.complete || !image.naturalWidth) return;
+    if (!originalFile || !image.complete || !image.naturalWidth || !qrReady) return;
     ctx.clearRect(0,0,1536,1024); ctx.drawImage(image,0,0,1536,1024);
+    ctx.save(); ctx.imageSmoothingEnabled=false; ctx.drawImage(qr,855,605,280,280); ctx.restore();
     if (sender) {
     ctx.save(); ctx.beginPath(); ctx.rect(64,690,648,304); ctx.clip();
     ctx.fillStyle = '#72583c'; ctx.textBaseline = 'alphabetic'; ctx.font = '24px sans-serif';
