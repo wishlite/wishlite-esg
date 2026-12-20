@@ -8,6 +8,10 @@
   var status = document.getElementById('composeStatus');
   var originalFile, version = 0, blobURL = null;
   var qr = new Image(), qrReady = false;
+  var cleanBase = new Image(), baseReady=false;
+  cleanBase.onload=function(){baseReady=true;render();};
+  cleanBase.onerror=function(){state.file=null;status.textContent="底圖暫時無法準備，請重新整理。";};
+  cleanBase.src="img/postcard-"+window.PostcardConfig.id+"-approved-v1.png";
   qr.onload = function(){qrReady=true;render();};
   qr.onerror = function(){state.file=null;status.textContent="QR 暫時無法準備，請重新整理。";};
   qr.src = window.PostcardConfig.qrImage;
@@ -15,9 +19,12 @@
     var mine = ++version, sender = name.value.trim();
     state.file = null; state.personalized = !!sender;
     status.textContent = '正在準備明信片…';
-    if (!originalFile || !image.complete || !image.naturalWidth || !qrReady) return;
+    if (!originalFile || !image.complete || !image.naturalWidth || !qrReady || !baseReady) return;
     ctx.clearRect(0,0,1536,1024); ctx.drawImage(image,0,0,1536,1024);
-    ctx.save(); ctx.imageSmoothingEnabled=false; ctx.drawImage(qr,855,605,280,280); ctx.restore();
+    // Move only the existing material crop up 60px; preserve the original character and title.
+    ctx.drawImage(cleanBase,850,370,270,230,850,370,270,230);
+    ctx.drawImage(image,850,370,270,230,850,310,270,230);
+    ctx.save(); ctx.imageSmoothingEnabled=false; ctx.drawImage(qr,835,570,315,315); ctx.restore();
     if (sender) {
     ctx.save(); ctx.beginPath(); ctx.rect(64,690,648,304); ctx.clip();
     ctx.fillStyle = '#72583c'; ctx.textBaseline = 'alphabetic'; ctx.font = '24px sans-serif';
