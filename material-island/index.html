@@ -2296,7 +2296,8 @@ function tasksHTML(s){
 }
 function finderView(kind, s){ return SELECTOR + "?view=" + kind + "&material=" + s.finder; }   // 官網依材料找：activities＝手作體驗，gifts＝作品／禮品
 function finderURL(s){ return SELECTOR + (s ? "?view=material-" + s.finder : "?view=activities"); }
-function setBiz(s){ $("capsPostcardLink").hidden = !(s && s.id === "caps"); var b = $("bizLink"); b.href = finderURL(s); b.setAttribute("aria-label", "直接找" + (s ? s.name + "相關" : "") + "活動（官網活動選擇器，另開新頁）"); }
+function postcardURL(id){ return id === "caps" ? "caps-postcard.html" : "postcard.html?island=" + encodeURIComponent(id); }
+function setBiz(s){ $("capsPostcardLink").hidden = !s; if(s){ $("capsPostcardLink").href = postcardURL(s.id); $("capsPostcardLink").textContent = "旅行明信片"; } var b = $("bizLink"); b.href = finderURL(s); b.setAttribute("aria-label", "直接找" + (s ? s.name + "相關" : "") + "活動（官網活動選擇器，另開新頁）"); }
 function casesHTML(s){
   if(!s.cases) return "";
   var c = s.cases;
@@ -3105,7 +3106,7 @@ function nbShow(label, go, more, kind, cap){ var b = $("nextBar"); $("nbGoTxt").
 function nbHide(kind){ var b = $("nextBar"); if(!kind || b.dataset.kind === kind) b.hidden = true; }
 function nbExplore(){ if(!exp) return; var sc = SCENES[exp.s.id], h = sc.props[0], more = [];
   sc.props.slice(1).forEach(function(p){ more.push([p.title, function(){ var m = exMesh(p.id); if(m) exGo(m); }]); });
-  if(exp.s.id === "caps") more.push(["瓶蓋島旅行明信片", function(){ location.href = "caps-postcard.html"; }]);
+  more.push(["旅行明信片", function(){ location.href = postcardURL(exp.s.id); }]);
   more.push(["島嶼介紹", function(){ exToCard(); }]);
   nbShow(h.title, function(){ var m = exMesh(h.id); if(m) exGo(m); }, more, "ex"); }
 function nextPick(s){   // 下一站推薦（片尾與島上提示共用）：照導覽順序找下一座還沒蓋章的島；都去過回傳 -1

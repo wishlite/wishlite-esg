@@ -11,7 +11,7 @@
     try {
       if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function' || !navigator.canShare({files:[file]})) { unsupported(); return; }
       status.textContent = '請從手機顯示的 App 中選擇分享對象。';
-      Promise.resolve(navigator.share({title:'瓶蓋島旅行明信片', files:[file]})).then(function () {
+      Promise.resolve(navigator.share({title:window.PostcardConfig.title, files:[file]})).then(function () {
         status.textContent = '已交給手機分享功能。';
       }).catch(function (error) {
         if (error && error.name === 'AbortError') status.textContent = '';
