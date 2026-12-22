@@ -944,7 +944,9 @@ a{color:var(--moss)}
     <span class="sp"></span>
     <a class="pill site-return" href="https://wishlite.com.tw/" aria-label="返回 Wishlite 官網">← 返回官網</a>
     <a class="pill biz" id="bizLink" href="https://wishlite.com.tw/service/detail/42?view=activities" target="_blank" rel="noopener" aria-label="直接找活動（官網活動選擇器，另開新頁）">直接找活動 ↗</a>
-    <a class="pill" id="capsPostcardLink" href="caps-postcard.html" hidden>瓶蓋島旅行明信片</a>
+    <details data-island-guide="coffee" hidden style="position:fixed;top:110px;left:12px;right:12px;max-width:24rem;max-height:60vh;overflow:auto;background:#faf7ef;color:#352e26;padding:12px;border:1px solid #bba88e;border-radius:12px;z-index:20;box-sizing:border-box"><summary>咖啡渣還能變成什麼？</summary><p>臺中市中西區清潔隊將曬乾的咖啡渣，裝進回收麻布袋製成的除臭包。</p><a href="https://www.taichung.gov.tw/8868/8872/9962/2345606" target="_blank" rel="noopener">看臺中市政府的咖啡渣再利用案例</a></details>
+<details data-island-guide="diaper" hidden style="position:fixed;top:110px;left:12px;right:12px;max-width:24rem;max-height:60vh;overflow:auto;background:#faf7ef;color:#352e26;padding:12px;border:1px solid #bba88e;border-radius:12px;z-index:20;box-sizing:border-box"><summary>紙餐盒怎麼回收？</summary><p>先清理殘渣，再將紙餐盒與紙箱分開回收，整理堆疊後交給清潔隊或回收商。</p><a href="https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2981" target="_blank" rel="noopener"><img style="display:block;width:100%;height:auto" loading="lazy" alt="環境部圖解：紙餐具回收清、分、疊" src="https://enews.moenv.gov.tw/File/Get/moenv-news/zh-tw/A70BB2179DF6CA5A">環境部原文與圖解</a></details>
+<a class="pill" id="capsPostcardLink" href="caps-postcard.html" hidden>瓶蓋島旅行明信片</a>
     <!-- lang:zh-only -->
     <a class="pill langBtn" id="langBtn" href="en.html" lang="en" hreflang="en" onclick="this.href='en.html'+location.hash">English</a>
     <!-- /lang:zh-only -->
@@ -2297,7 +2299,7 @@ function tasksHTML(s){
 function finderView(kind, s){ return SELECTOR + "?view=" + kind + "&material=" + s.finder; }   // 官網依材料找：activities＝手作體驗，gifts＝作品／禮品
 function finderURL(s){ return SELECTOR + (s ? "?view=material-" + s.finder : "?view=activities"); }
 function postcardURL(id){ return id === "caps" ? "caps-postcard.html" : "postcard.html?island=" + encodeURIComponent(id); }
-function setBiz(s){ $("capsPostcardLink").hidden = !s; if(s){ $("capsPostcardLink").href = postcardURL(s.id); $("capsPostcardLink").textContent = "旅行明信片"; } var b = $("bizLink"); b.href = finderURL(s); b.setAttribute("aria-label", "直接找" + (s ? s.name + "相關" : "") + "活動（官網活動選擇器，另開新頁）"); }
+function setBiz(s){ document.querySelectorAll("[data-island-guide]").forEach(function(el){el.hidden=!s||el.dataset.islandGuide!==s.id;}); $("capsPostcardLink").hidden = !s; if(s){ $("capsPostcardLink").href = postcardURL(s.id); $("capsPostcardLink").textContent = "旅行明信片"; } var b = $("bizLink"); b.href = finderURL(s); b.setAttribute("aria-label", "直接找" + (s ? s.name + "相關" : "") + "活動（官網活動選擇器，另開新頁）"); }
 function casesHTML(s){
   if(!s.cases) return "";
   var c = s.cases;

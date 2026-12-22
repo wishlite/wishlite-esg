@@ -38,7 +38,7 @@ function render(){
   var index=Array.from(document.querySelectorAll('input[name=phrase]')).indexOf(chosen);var sentences=window.PostcardConfig.pairs[index],lines=[],fontSize=87;
   ctx.font='100 87px CardHand';lines=sentences;
   if(lines.length!==2||lines.some(function(t){return ctx.measureText(t).width>1000;})){ctx.restore();status.textContent='寄語超出兩行範圍。';return;}
-  lines.forEach(function(t,i){ctx.fillText(t,70,720+i*105);});ctx.restore();
+  lines.forEach(function(t,i){ctx.fillText(t,70,i===1&&ctx.measureText(t).width>930?900:720+i*105);});ctx.restore();
  }
 
 
