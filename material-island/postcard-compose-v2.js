@@ -33,7 +33,7 @@ function render(){
  ctx.font='28px CardUI';ctx.fillText('寄件人',335,1028);
  // Remove original fixed greeting and CTA; keep only selected two sentences.
  ctx.drawImage(image,100,620,700,40,100,665,700,280);
- if(chosen){
+ if(chosen&&chosen.dataset.nameOnly!=="true"){
   ctx.save();ctx.fillStyle='#352e26';ctx.textBaseline='alphabetic';
   var index=Array.from(document.querySelectorAll('input[name=phrase]')).indexOf(chosen);var sentences=window.PostcardConfig.pairs[index],lines=[],fontSize=87;
   ctx.font='100 87px CardHand';lines=sentences;
@@ -54,7 +54,7 @@ function render(){
   state.file=chosen&&sender?new File([blob],window.PostcardConfig.fileName,{type:"image/png"}):null;button.disabled=!state.file;
   if(blobURL)URL.revokeObjectURL(blobURL);blobURL=URL.createObjectURL(blob);
   preview.src=blobURL;preview.hidden=false;image.hidden=true;
-  status.textContent=state.file?'句子與名字已放上明信片，可以分享了。':'請選一句話並填寫名字，再分享。';
+  status.textContent=state.file?(chosen.dataset.nameOnly==='true'?'名字已放上明信片，可以分享了。':'句子與名字已放上明信片，可以分享了。'):'請選一句話或只留名字，並填寫名字，再分享。';
  },'image/png');
 }
 input.addEventListener('input',render);image.addEventListener('load',render);
