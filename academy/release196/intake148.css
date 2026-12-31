@@ -1,0 +1,8 @@
+#popup .contact148{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}
+#popup .contact148 input{display:block;margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;padding:8px;border:1px solid #bdc8bb;border-radius:5px;font:inherit;color:#284334;background:#fff}
+#popup label.agree148{display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.6;margin:14px 0}
+#popup #consent148{flex:none;width:18px;height:18px;margin:4px 0}
+#popup #reply148,#reserve90 #fail148{color:#704721;font-weight:600;overflow-wrap:anywhere}
+#popup #reply148:empty,#reserve90 #fail148:empty{display:none}
+#reserve90 #result90{overflow-wrap:anywhere}
+@media(max-width:540px){#popup .contact148{grid-template-columns:1fr;gap:0}}

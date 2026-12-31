@@ -1,0 +1,21 @@
+/* R6.18: One editorial cover family. Photos are conceptual illustrations, not learner work. */
+#frame .a78-photo{background-image:url("assets/academy-course-series78.png");background-repeat:no-repeat;background-size:100% 300%;aspect-ratio:2/1;width:100%;display:block;background-color:#f4f2eb}
+#frame .a78-live{background-position:center top}
+#frame .a78-l1{background-position:center center}
+#frame .a78-l2{background-position:center bottom}
+#frame .a77-cover{aspect-ratio:auto;display:block;overflow:hidden;background:#fff}
+#frame .a78-cover-label{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#3D5A3E;color:white;border-top:3px solid #C49A3C;min-height:56px}
+#frame .a78-cover-label b{font-size:23px;line-height:1.15;white-space:nowrap;color:white;font-family:var(--serif,serif)}
+#frame .a78-cover-label span{font-size:14px;line-height:1.5;color:white;font-weight:500;border-left:1px solid #ffffff50;padding-left:11px}
+#frame .a77-course{border-radius:7px}
+#frame .a78-caption{font-size:12px;color:#657065;margin:11px 0 0;text-align:right}
+#frame .a78-hero{margin:0;min-width:0;align-self:center}
+#frame .a78-hero .a78-photo{border-radius:6px}
+#frame .a78-hero figcaption{font-size:12px;color:#657065;margin-top:7px;text-align:right}
+#frame .a78-method{padding-top:24px;padding-bottom:40px}
+#frame .a78-method h2{margin:0 0 20px}
+#frame .a78-method .a77-l2-system{max-width:760px;margin:auto}
+#frame .d75-live-topics>.a77-flow{margin:20px 0 24px}
+@container(max-width:510px){#frame .a78-cover-label{min-height:48px;padding:10px 12px}#frame .a78-cover-label b{font-size:21px}#frame .a78-caption{text-align:left}}
+#frame .a77-cover{place-items:initial}
+#frame .a78-cover-label{width:100%;box-sizing:border-box}

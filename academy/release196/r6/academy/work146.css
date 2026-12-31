@@ -1,0 +1,10 @@
+#home #focus113 .frame113.pair115{padding-bottom:28px;box-sizing:content-box;background:white;overflow:visible}
+#home #focus113 .pair115>div{overflow:visible}
+#home #focus113 .pair115>div img{animation:none;transform:none;border-radius:8px}
+#home #focus113 .pair115 small{position:absolute;top:100%;bottom:auto;left:0;right:0;text-align:center;background:transparent;font:500 14px/28px system-ui;padding:0}
+#frame #works #pbook3 .art146{min-width:0;text-align:center}
+#frame #works #pbook3 .art146 .plate{width:100%;margin:auto;display:block}
+#frame #works #pbook3 .art146 .plate img{height:auto;width:100%;aspect-ratio:1;object-fit:contain}
+#frame .art146 [role=group]{display:flex;gap:4px 9px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+#frame .art146 [role=group] button{font:500 14px/1.5 system-ui;padding:4px;min-height:44px;color:#324e39;background:white;border:0;border-bottom:2px solid transparent;cursor:pointer}
+#frame .art146 [role=group] button[aria-pressed=true]{color:#7d491e;border-color:#bc8b30;font-weight:700}

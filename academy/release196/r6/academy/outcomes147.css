@@ -1,0 +1,9 @@
+#frame #works .learn147{border-top:1px solid #d9e1d8;margin-top:20px;padding:20px 0 0}
+#frame #works .learn147 small{color:#845025;font:600 14px/1.6 system-ui;letter-spacing:.09em}
+#frame #works .learn147 h4{color:#244937;font:600 21px/1.55 "Noto Serif TC",serif;margin:6px 0 8px}
+#frame #works .learn147 p,#frame #portfolio67 .lead147{font-size:17px;line-height:1.85;color:#304338;margin:0;text-wrap:pretty}
+#frame #portfolio67 .lead147{max-width:40em;margin:12px auto 24px;text-align:left}
+#frame .next147{display:flex;justify-content:center;align-items:center;gap:12px 26px;flex-wrap:wrap;margin:24px auto 0}
+#frame .next147 a{display:inline-flex;min-height:44px;align-items:center;text-align:center;line-height:1.6}
+#frame #portfolio67 #paper137{transition:background-color .2s}
+@media(max-width:650px){#frame .next147{flex-direction:column;gap:6px}#frame #works .learn147{margin-top:14px;padding-top:14px}#frame #works .learn147 h4{font-size:19px}}

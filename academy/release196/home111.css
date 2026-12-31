@@ -1,0 +1,30 @@
+#frame #home .hero85{padding-block:clamp(18px,2.6cqw,36px);grid-template-columns:51% 49%}
+#frame #home .hero85 p{max-width:29em;line-height:1.8;text-wrap:pretty}
+#frame #home .links85{margin-top:20px}
+#frame #home :is(#education-path,#specializations74,#real-world-impact,#books,#academy-intro){padding-block:clamp(32px,3.6cqw,52px);scroll-margin-top:106px}
+#frame #home #education-path{border-top:1px solid #dce3db}
+#frame #home .head85 p{margin:8px auto 0;max-width:45em;text-wrap:balance;line-height:1.75}
+#frame #home .steps85{margin-block:23px 20px}
+#frame #home .steps85 button{cursor:pointer}
+#frame #home #sample85>div:not([hidden]){line-height:1.75;text-wrap:pretty}
+#frame #home #specializations74 .head85 b{margin-top:7px}
+#frame #home #specializations74 .scenes85 article{text-align:center}
+#frame #home #specializations74 .scenes85 .ink98{width:clamp(88px,9cqw,111px);margin:0 auto 10px;display:block}
+#frame #home #specializations74 .scenes85 p{margin:7px auto 0;max-width:14em;text-wrap:pretty}
+#frame #home .branch85{margin:28px auto 10px}
+#frame #home .origin111{border-block:1px solid #dce3db;margin:20px auto 0}
+#frame #home .origin111 summary{padding:15px 0;font-weight:600;color:#3d5a3e;cursor:pointer}
+#frame #home .origin111 .source94{border:0;margin:0 auto}
+#frame #home #real-world-impact .rail109{margin-bottom:0}
+@container(max-width:800px){
+#frame #home .hero85{grid-template-columns:1fr;gap:10px}
+#frame #home .hero85 img[src*="island87-"]{width:min(82%,350px);margin:auto}
+#frame #home .hero85 .links85{gap:10px;justify-content:start;font-size:clamp(13px,3.7cqw,16px)}
+#frame #home .hero85 .links85 a.act{padding:10px 12px;font-size:inherit}
+#frame #home .hero85 .links85 a.text{font-size:inherit}
+#frame #home .steps85 button{padding-block:6px;grid-template-columns:32px 18% 1fr}
+#frame #home #specializations74 .scenes85 .ink98{width:74px}
+#frame #home #specializations74 .scenes85 h3{font-size:clamp(16px,4cqw,19px);text-wrap:balance}
+#frame #home .head85 p{font-size:15px}
+#frame #home #sample85>div:not([hidden]){justify-content:start}
+}

@@ -1,0 +1,158 @@
+#frame{--display:var(--wl-display);--section:var(--wl-section);--label:var(--wl-label);--space:var(--wl-space);--note:#5c655d}
+#frame main{font-size:var(--wl-copy)}
+#frame .wrap:not(.reading,.paths,#academy-intro){max-width:1040px}
+#frame h1,#frame .intro h1,#frame .hero h1{font:600 var(--display)/1.42 var(--wl-serif);letter-spacing:.035em}
+#frame main h2{font:600 var(--section)/1.46 var(--wl-serif);letter-spacing:.03em;margin:0 0 20px}
+#frame main h3{font:600 var(--label)/1.5 var(--wl-serif);letter-spacing:.02em}
+#frame .wrap.paths{max-width:1040px;box-shadow:none;border-radius:6px}
+#frame .paths a b{font-size:1.25rem;text-decoration:none;font-weight:600}
+#frame .paths a small{color:var(--accent);font:600 .8125rem/1.5 Arial,sans-serif;letter-spacing:.09em}
+#frame .paths a span{font-size:.9375rem;color:var(--note);font-weight:400}
+#frame .hero p,#frame .intro p{font-size:1rem;line-height:1.85;margin-top:24px;font-weight:400}
+#frame .intro .meta{font-size:.9375rem;letter-spacing:.02em;margin-top:12px;color:var(--note);font-weight:400}
+#frame .intro .buttons{margin-top:26px;gap:20px}
+#frame .hero .kicker,#frame .intro .kicker{font-size:.8125rem;letter-spacing:.1em;line-height:1.75;margin-bottom:16px;font-weight:500}
+#frame .intro .kicker:before,.hero .kicker:before{width:20px;border-width:1px;vertical-align:middle}
+#frame .kicker{font-size:.75rem;letter-spacing:.15em;font-weight:500}
+#frame p:not(.quiet){line-height:1.8}
+#frame .quiet,#frame figcaption:not(.sample figcaption){font:400 .875rem/1.75 var(--wl-sans);color:var(--note)}
+#frame .act,#frame .text,dialog .act,dialog .text{font-size:.9375rem;font-weight:500;min-height:44px;line-height:1.6;align-items:center}
+#frame .text,dialog .text{font-weight:400;border:0;text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:#c5ac94;text-underline-offset:6px}
+#frame .act,dialog .act{border-radius:6px}
+#frame .plate:after{font-weight:400}
+#frame .stats b{font-size:2.125rem;margin-bottom:.25rem;font-variant-numeric:tabular-nums}
+#frame .quad h3{margin-top:16px}
+#frame .quad p.quiet{margin-top:4px}
+#frame .matrix td strong,dialog .matrix td strong{font-size:1.125rem;font-weight:600}
+.matrix tbody td:nth-child(2),.matrix tbody td:nth-child(3){background:transparent}
+.matrix tbody td,.matrix tbody th{font-weight:400;padding-block:14px}
+.matrix thead th{font-size:1.125rem;font-weight:600}
+.matrix thead b{font-size:1.125rem}
+#frame .choose .choices{margin:22px 0 14px;gap:12px}
+#frame .choices button{font-size:1rem;font-weight:400;border-radius:5px;border-color:#ced5ca}
+#frame .choices button[aria-pressed=true]{border-color:var(--green);font-weight:500}
+#frame .choices button:hover{border-color:var(--accent)}
+#frame .sample{border-radius:0;background:transparent;padding:0}
+#frame .cover{rotate:0;box-shadow:none;background:#f5f1e7;border-radius:4px;overflow:hidden;margin:0 0 16px}
+#frame .cover h3{font-size:1.375rem;letter-spacing:.02em;line-height:1.6;margin:14px 0 0}
+#frame .cover span{display:none}
+#frame .cover small{font-weight:400;font-size:.875rem;color:var(--accent)}
+#frame .choose .cover>div:not(.focusPhoto){padding:14% 10%}
+#frame .sample figcaption{font:400 1rem/1.75 var(--wl-sans);color:var(--ink)}
+#frame #modules .titlebar h2,#frame .titlebar h2{margin:0}
+#frame .heads{background:transparent;border-block:1px solid var(--line);font-size:1rem;font-weight:400;padding:16px 0}
+#frame #modules .way h3{font-size:1.1875rem;letter-spacing:.025em}
+#frame .bigval b{font:500 1.25rem/1.35 Georgia,serif;color:var(--accent);margin-right:3px}
+#frame .bigval{font-weight:400;color:var(--note);font-size:.9375rem}
+#frame #lessons summary,#frame summary{font:400 1rem/1.65 var(--wl-sans);min-height:48px}
+#frame summary:after{font-size:1.125rem}
+#frame details[open] summary{font-weight:600}
+#frame #example .demo{background:transparent;padding:0;border-radius:0}
+#frame [role=tab]{font-size:1rem;font-weight:400;min-height:46px}
+#frame [role=tab][aria-selected=true]{font-weight:600}
+#frame #paths .teamstory .quiet,#frame .teamstory .quiet{font-size:.875rem;margin-top:16px}
+#frame .storycard b{font-weight:600}
+#frame .storycard span span{font-size:.875rem;font-weight:400;color:var(--note);margin-top:4px}
+#frame .storycard{align-items:center}
+#frame .join dt,.quick6 dt{font-weight:500}
+#frame .join dd,.quick6 dd{font-weight:400;line-height:1.7}
+#frame .end h2{margin-bottom:12px}
+#frame .signup .quiet{margin-top:22px}
+dialog:not(.pic){width:min(92vw,560px);padding:clamp(18px,4vw,32px);border-radius:10px}
+dialog .titlebar{margin-bottom:16px}
+dialog .titlebar h2{font-size:1.375rem;font-weight:600}
+dialog .close{min-width:44px;min-height:44px}
+.quick6 .picture6 h3{font-size:1.125rem;line-height:1.55}
+.quick6 .picker6 button{font-size:1rem;font-weight:400}
+.quick6 dl div{padding-block:13px}
+.quick6 .quiet{font-size:.875rem;line-height:1.7}
+.quick6 .buttons{gap:16px}
+#frame nav .act{min-height:44px}
+#frame nav a{font-weight:400;min-height:44px;display:inline-flex;align-items:center}
+#frame nav a.full span,#frame nav a span.full{margin-inline-start:4px}
+@container(min-width:761px){
+ #frame main>section:not(.paths,.hero,.end){padding-block:var(--space)}
+ #frame .intro .split,#frame .choose{grid-template-columns:43% 50%;gap:7%}
+ #frame .intro .split p,#frame .choose p{max-width:26em}
+ #frame .intro .split figure{align-self:center}
+ #frame #example .split{grid-template-columns:50% 43%;gap:7%}
+ #frame #example .split h3{font-size:1.375rem;margin-bottom:18px}
+ #frame .paths a{gap:6px;padding:24px 28px}
+ #frame .paths a:hover b{color:var(--accent)}
+ #frame .teamstory .storycard span span{max-width:11em;display:block}
+ #frame .heads{gap:5%}
+}
+@container(max-width:760px){
+ #frame main{--display:1.75rem;--section:1.375rem;--label:1.125rem;--space:2.125rem}
+ #frame nav a.full,#frame nav a .full{display:none}
+ #frame header .wrap{min-height:64px}
+ #frame .wrap:not(.reading){width:88%}
+ #frame main h2,#frame #l2-program h2{margin-bottom:16px}
+ #frame main .kicker:not(.intro .kicker,.hero .kicker){display:none}
+ #frame .hero .kicker{font-size:.6875rem;letter-spacing:.06em}
+ #frame .hero h1{font-size:clamp(1.375rem,6.15cqw,1.75rem)}
+ #frame .hero p{width:100%;max-width:19em;margin-top:16px;font-size:1rem}
+ #frame .hero p br{display:block}
+ #frame .hero{padding:30px 0 48px}
+ #frame .paths{margin-top:-20px}
+ #frame .paths a{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 12px;padding:15px 16px}
+ #frame .paths a small{grid-column:1;grid-row:1/3;font-size:.8125rem}
+ #frame .paths a b{grid-column:2;grid-row:1;font-size:1.125rem}
+ #frame .paths a span{grid-column:2;grid-row:2;font-size:.875rem}
+ #frame .paths a:after{content:'›';font-size:1.375rem;color:#98633c;position:absolute;right:14px;top:calc(50% - 19px)}
+ #frame #academy-intro,#frame #application-fields,#frame #partner-stories,#frame #faq,#frame #real-world-impact,#frame #works,#frame #upgrade,#frame #l2-program #course-comparison,#frame #l2-program #modules,#frame #l2-program #example,#frame #l2-program #paths{padding-block:var(--space)}
+ #frame #real-world-impact .stats b{font-size:1.5rem}
+ #frame #real-world-impact .stats span{font-size:.875rem}
+ #frame .intro p{margin-top:16px}
+ #frame .intro .kicker{font-size:.8125rem;margin-bottom:14px}
+ #frame .intro .meta{margin-top:8px;font-size:.9375rem}
+ #frame .intro .buttons,#frame #l2-program .intro .buttons{margin-top:18px;gap:16px}
+ #frame #l2-program .intro .split{gap:22px}
+ #frame .choices button{font-size:.9375rem}
+ #frame .choose .choices{margin:16px 0 12px;gap:10px}
+ #frame .choose{gap:16px}
+ #frame .choose .cover>div:not(.focusPhoto){padding:14% 8%}
+ #frame .cover h3{font-size:1.125rem;margin-top:8px}
+ #frame .cover{margin-bottom:12px}
+ #frame .matrix thead th,.matrix thead th{font-size:1rem}
+ #frame .matrix td strong{font-size:1rem}
+ #frame .matrix tbody td,#frame .matrix tbody th{font-size:.9375rem;line-height:1.65;padding-block:10px}
+ #frame .matrix tr>:first-child{width:14%}
+ #frame #modules .titlebar{margin-bottom:12px}
+ #frame .heads{font-size:.875rem;line-height:1.65;padding:12px 0;grid-template-columns:4fr .5fr 5fr .5fr 5fr}
+ #frame #modules .way>div{justify-content:space-between;gap:6px;align-items:baseline}
+ #frame #modules .way h3{font-size:1.125rem;font-weight:600}
+ #frame #modules .bigval{font-size:.875rem}
+ #frame #modules .bigval b{font:500 1.125rem/1.5 Georgia,serif}
+ #frame #modules .pathmap{margin-top:26px}
+ #frame #modules .pathmap article:not(:last-child){padding-bottom:26px}
+ #frame #modules .pair:not(:has(details[open])){gap:18px}
+ #frame #modules #lessons summary{font-size:.9375rem;min-height:46px}
+ #frame #modules #learning-hub-preview{margin-top:14px}
+ #frame #example .demo{margin-top:18px}
+ #frame #example .demo .split{gap:14px}
+ #frame #example .demo h3{margin-bottom:6px}
+ #frame #paths .past h2{margin:8px 0 10px}
+ #frame #paths .past figcaption{display:none}
+ #frame .storycard{gap:8px}
+ #frame .storycard b{font-size:1.0625rem}
+ #frame .quad{gap:24px 16px}
+ #frame .quad h3{font-size:1.0625rem;margin-top:10px}
+ #frame #paths .teamstory .quiet,#frame .teamstory .quiet{margin-top:12px;font-size:.875rem}
+ #frame .end{padding-block:32px}
+ #frame .end .buttons{gap:12px}
+}
+@container(max-width:360px){
+ #frame main{--display:1.625rem;--section:1.25rem;--space:1.875rem}
+ #frame .paths a{grid-template-columns:36px minmax(0,1fr);padding-inline:12px;gap:4px 10px}
+ #frame .paths a:after{display:none}
+ #frame .choices button{font-size:.9375rem}
+ #frame .wrap:not(.reading){width:90%}
+ #frame #modules .pair:not(:has(details[open])){gap:10px}
+ #frame .intro .buttons,#frame #l2-program .intro .buttons{gap:10px}
+ #frame #modules #lessons summary{font-size:.9375rem}
+ #frame .intro .meta{font-size:.875rem}
+}
+@media(max-width:390px){.quick6 .buttons{gap:9px}.quick6 .buttons .act{padding:8px 12px}.quick6 dl div{padding-block:9px}}
+#frame .choose .cover{transform:none;animation:none;rotate:0}
+#frame main[tabindex="-1"]:focus{outline:0}

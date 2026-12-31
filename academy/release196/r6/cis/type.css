@@ -1,0 +1,15 @@
+/* Wishlite Web typography candidate • R6.1 */
+:root{
+ --wl-display:clamp(2rem,3vw,2.375rem);
+ --wl-section:clamp(1.5rem,2.1vw,1.75rem);
+ --wl-label:1.125rem; --wl-copy:1rem; --wl-caption:.875rem;
+ --wl-serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
+ --wl-sans:"Noto Sans TC","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+ --wl-stack:1rem; --wl-block:2rem; --wl-space:4rem;
+}
+body{font:400 var(--wl-copy)/1.8 var(--wl-sans);letter-spacing:.018em}
+h1,h2,h3{font-family:var(--wl-serif);font-weight:600;text-wrap:balance}
+p{line-height:1.8;text-wrap:pretty}
+button,a,summary,input,textarea,select{letter-spacing:.01em}
+:where(main,dialog) button,:where(main,dialog) a,summary{font-weight:500}
+:where(button,a,summary):focus-visible{outline-offset:3px}

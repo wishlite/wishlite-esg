@@ -1,0 +1,35 @@
+/* R6.16: one meaningful visual, one concise outcome. Illustration crops from two original contact sheets. */
+#frame .v76-art{display:block;aspect-ratio:3/2;width:100%;background-color:#fff;background-repeat:no-repeat;margin:0;min-width:0}
+#frame .v76-mod{background-image:url('assets/academy-module-visual76.png');background-size:300% 200%}
+#frame .v76-mod1{background-position:0% 0%}#frame .v76-mod2{background-position:50% 0%}#frame .v76-mod3{background-position:100% 0%}#frame .v76-mod4{background-position:0% 100%}#frame .v76-mod5{background-position:50% 100%}#frame .v76-mod6{background-position:100% 100%}
+#frame .v76-path{background-image:url('assets/academy-path-visual76.png');background-size:200% 200%}
+#frame .v76-path1{background-position:0% 0%}#frame .v76-path2{background-position:100% 0%}#frame .v76-path3{background-position:0% 100%}#frame .v76-path4{background-position:100% 100%}
+#frame .v76-figure,#frame .v76-hero{margin:0;min-width:0;padding:0;background:#fff}
+#frame .v76-figure figcaption,#frame .v76-hero figcaption{font:600 clamp(15px,1.6cqw,19px)/1.65 var(--sans,sans-serif);color:#3D5A3E;text-align:center;letter-spacing:.02em;margin:8px 0 0;padding:0}
+#frame .v76-note{color:#657063;font-size:13px;text-align:center;line-height:1.5;margin:8px 0}
+#frame #l2-program .m72-layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4cqw,54px);align-items:center}
+#frame #l2-program .m72-heading h3{font-size:clamp(22px,2.6cqw,30px)}
+#frame #l2-program .m72-module{padding:clamp(32px,4cqw,52px) 0}
+#frame #l2-program .v76-module-copy{gap:12px}
+#frame #l2-program .v76-module-copy dt{font-size:14px;font-weight:600;margin:0 0 2px}
+#frame #l2-program .v76-module-copy dd{font-size:17px;line-height:1.5}
+#frame #l2-program .v76-module-copy>div:last-child{background:#f4f6f1;padding:12px 14px;border-top:2px solid #3D5A3E}
+#frame #l2-program .v76-module-copy>div:last-child dd{font-size:19px;line-height:1.55}
+#frame .bp74-track .v76-art{margin:5px 0 12px}
+#frame .bp74-track .bp74-stage{background:white}
+#frame .bp74-track .bp74-stage p{font-size:15px;line-height:1.65}
+#frame .bp74-track .bp74-action{font-size:14px!important}
+#frame .v76-l1-unit .d75-flow>li{background:white;border-top:1px solid #d9dfd6;padding-inline:0}
+#frame .v76-l1-unit .d75-flow>li::after{display:none!important}
+#frame .v76-l1-unit .d75-flow strong{font-size:13px}
+#frame .v76-l1-unit .d75-flow span{font-size:16px}
+@container(max-width:760px){
+#frame #l2-program .m72-layout{grid-template-columns:1fr;gap:15px}
+#frame #l2-program .v76-module-copy{gap:11px}
+#frame #l2-program .v76-module-copy dd{font-size:16px}
+#frame .v76-hero figcaption,#frame .v76-figure figcaption{font-size:16px}
+#frame .bp74-track .v76-art{max-width:245px;margin:5px auto 12px}
+}
+@media(max-width:600px){#frame #l2-program .m72-layout{grid-template-columns:1fr;gap:15px}}
+#frame .v76-mod{aspect-ratio:1/1}
+#frame .v76-path1{background-image:url('assets/showcase/coffee.webp');background-size:contain;background-position:center}

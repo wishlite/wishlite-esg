@@ -1,0 +1,11 @@
+#frame .gifts125{padding:38px 0 18px;text-align:center}
+#frame .gifts125 ol,#frame .units125 ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:24px 0 0;padding:0;counter-reset:course}
+#frame .gifts125 li,#frame .units125 li{counter-increment:course;padding:12px 8px;border-top:1px solid #c6d5c5;color:#294f40;text-wrap:balance;font-weight:600;line-height:1.75}
+#frame .gifts125 li:before,#frame .units125 li:before{content:counter(course,decimal-leading-zero);color:#96592d;font:italic 21px/1.6 Georgia;display:block}
+#frame .units125{margin:18px auto 32px;padding:14px 20px;background:#f6f7ef;text-align:center}
+#frame .units125 summary{cursor:pointer;color:#315745;font-weight:600}
+#frame .units125 small{display:block;font-weight:400}
+#frame .tour124 .lead124 h1{font-size:clamp(24px,3.2cqw,38px);text-wrap:balance}
+#frame #live .l90top h1{font-size:clamp(25px,3vw,41px);text-wrap:balance}
+@media(max-width:760px){#frame .gifts125 ol,#frame .units125 ol{grid-template-columns:1fr 1fr;gap:8px;font-size:15px}#frame .gifts125 li{padding-inline:3px}}
+@media(max-width:560px){#frame .tour124 .list124 b{font-size:clamp(11px,3.25vw,14px);white-space:normal;line-height:1.45;letter-spacing:0}#frame .tour124 .list124 button{padding-inline:2px}}

@@ -1,0 +1,37 @@
+#frame .method133{padding-block:clamp(32px,5vw,70px);text-align:center;border-top:1px solid #dfe6db}
+#frame .method133 .kicker{justify-content:center}
+#frame .method133 h2{margin:12px auto;line-height:1.45;text-wrap:balance}
+#frame .method133 p{margin:0 auto}
+#frame .goals133{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto 0}
+#frame .goals133 button{display:grid;grid-template-columns:54px auto;align-items:center;justify-content:center;gap:4px 12px;padding:17px 5px;background:transparent;color:#244a3a;font:inherit;text-align:left;border:0;border-bottom:2px solid #dddcd1;cursor:pointer;border-radius:8px 8px 0 0}
+#frame .goals133 button:hover,#frame .goals133 button[aria-pressed=true]{background:#f6f6ec;border-color:#b28a3c}
+#frame .goals133 svg{width:54px;grid-row:span 2;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#frame .goals133 strong{font:600 20px/1.4 "Noto Serif TC",serif}
+#frame .goals133 span{font-size:15px;color:#464e43;line-height:1.6}
+#frame .scene133{background:#fbf9f3;padding:26px 20px 30px}
+#frame .scene133 h3{margin:0 auto 22px;font-size:clamp(19px,2vw,24px);line-height:1.55;text-wrap:balance}
+#frame .steps133{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin:0;line-height:1.65}
+#frame .steps133 li{display:grid;gap:5px;padding:0 6px;align-content:start;position:relative;font-size:15px;color:#464e43}
+#frame .steps133 li:before{content:'';background:#b18b44;width:8px;height:8px;border-radius:50%;margin:0 auto 5px}
+#frame .steps133 li:not(:last-child):after{content:'';position:absolute;height:1px;top:4px;left:calc(50% + 9px);width:calc(100% - 18px);background:#d9cba9}
+#frame .steps133 b{color:#315744;font-size:17px}
+#frame #works .steps133{display:grid;grid-template-columns:1fr;gap:7px;margin:18px 0}
+#frame #works .steps133 li{grid-template-columns:3em auto;text-align:left;align-items:baseline;padding:0}
+#frame #works .steps133 li:before,#frame #works .steps133 li:after{display:none}
+#frame #works .after133,#frame .bridge133{background:#fbf9f3;padding:16px 22px;border-left:2px solid #bc984c;margin:20px auto;max-width:68em;line-height:1.85;text-align:left}
+@media(prefers-reduced-motion:no-preference){
+#frame .goals133 [aria-pressed=true] path{animation:trace133 .75s ease-out}
+@keyframes trace133{from{stroke-dasharray:220;stroke-dashoffset:220}to{stroke-dasharray:220;stroke-dashoffset:0}}}
+@media(max-width:980px){
+#frame .goals133 button{grid-template-columns:1fr;text-align:center;justify-items:center}
+#frame .goals133 svg{width:42px}}
+@media(max-width:720px){
+#frame .goals133{gap:4px;grid-template-columns:1fr}
+#frame .goals133 button{grid-template-columns:32px auto;justify-content:start;text-align:left;justify-items:start;padding:9px 11px}
+#frame .goals133 strong{font-size:17px}
+#frame .goals133 svg{width:32px}
+#frame .scene133{padding:20px 15px}
+#frame .steps133{grid-template-columns:1fr;gap:14px;text-align:left}
+#frame .steps133 li{grid-template-columns:12px 3em 1fr;align-items:baseline;padding:0}
+#frame .steps133 li:not(:last-child):after{width:1px;height:calc(100% + 1px);left:6px;top:18px}
+}

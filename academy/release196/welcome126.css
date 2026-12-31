@@ -1,0 +1,87 @@
+#frame nav .nav126,#frame:has(#live:not([hidden])) nav [data-ask="方向"],#frame:has(#live:not([hidden])) footer a{display:none!important}
+#frame:has(#live:not([hidden])) nav .nav126{display:inline-flex!important}
+#frame #live{--leaf:#214939;--rust:#965025;--paper:#faf8ef;container-type:inline-size}
+#live .inside126{width:min(88%,1130px);margin-inline:auto}
+#live .welcome126{background:linear-gradient(115deg,#faf8ef,#f2f3e9)}
+#live .grid126,#live .invite126>.inside126,#live .island126{display:grid;grid-template-columns:44% 50%;gap:6%;align-items:center;padding-block:clamp(36px,5cqw,76px)}
+#live .tag126{display:flex;align-items:center;gap:13px;font:600 14px/1.7 sans-serif;letter-spacing:.1em;color:var(--rust)}
+#live .tag126:before{content:"";width:30px;height:1px;background:currentColor}
+#frame #live .talk126 h1{font:700 clamp(32px,4.25cqw,60px)/1.32 var(--serif);margin:21px 0;color:var(--leaf);letter-spacing:.025em}
+#live .talk126 em{font-style:normal;color:#99562e}
+#frame #live .talk126 p,#frame #live .invite126 p{font-size:clamp(16px,1.34cqw,18px);line-height:1.88}
+#live .talk126 p+p{margin-top:10px}
+#frame #live .go90{margin-top:25px;background:#285844;gap:24px;border-radius:6px;min-height:52px;transition:background .2s}
+#frame #live .go90:hover{background:#143f30}
+#live .go90 span{font-size:20px;transition:transform .23s}
+#live .go90:hover span{transform:translateX(4px)}
+#live .go90+small{display:block;margin-top:10px;font-size:14px;color:#596556}
+#frame #live .wave126 img{display:block;aspect-ratio:1/1.02;object-position:50% 37%;border-radius:5px}
+#frame #live .wave126 figcaption{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:white;padding:56px 5% 5%;background:linear-gradient(transparent,#102e32e6);font-size:15px;font-weight:600;border-radius:0 0 5px 5px}
+#live .wave126 figcaption span{font-weight:400}
+#live .discovery126{padding-block:clamp(45px,6cqw,90px)}
+#frame #live h2{font-size:clamp(25px,2.65cqw,37px);line-height:1.5;margin:12px 0}
+#live .stories126{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;margin-top:32px}
+#live .stories126 img{width:100%;display:block;object-fit:cover;aspect-ratio:1.45;border-radius:5px}
+#live .stories126 article:first-child img{object-position:50% 66%}
+#live .stories126 article:nth-child(2) img{object-position:50% 60%}
+#live .stories126 small{color:var(--rust);display:block;margin:20px 0 8px;font-size:14px}
+#frame #live h3{font:600 clamp(20px,1.75cqw,25px)/1.55 var(--serif);margin:0 0 10px;color:var(--leaf);text-wrap:balance}
+#live .invite126{background:#214939}
+#frame #live .invite126 :is(h2,h3,p,small){color:#fffdf5}
+#frame #live .invite126 :is(.tag126,b){color:#e9c689}
+#frame #live .invite126 .go90{background:#f9efdb;color:var(--leaf)}
+#frame #live .ideas126 p{border-top:1px solid #ffffff40;padding-block:13px;font-size:16px}
+#live .ideas126 b{margin-right:15px;white-space:nowrap}
+#live .island126 img{width:100%;display:block;border-radius:6px}
+#live .island126 .sail126{display:inline-block;border-bottom:1px solid;margin-top:16px;padding:8px 0;font-weight:600;color:var(--leaf)}
+#live :is(#open107,#island126,#agenda90){scroll-margin-top:115px}
+@container(max-width:800px){
+#live .grid126,#live .invite126>.inside126,#live .island126,#live .stories126{grid-template-columns:1fr;gap:30px}
+#frame #live .talk126 h1{font-size:clamp(31px,8.4cqw,43px);margin-block:15px}
+#frame #live .wave126 img{aspect-ratio:1.3}
+#frame #live .wave126 figcaption{font-size:13px}
+#live .island126>div{grid-row:1}
+#live .stories126 small{margin-top:14px}
+#live .stories126 img{aspect-ratio:1.65}
+}
+
+#frame #live .talk126 h1{font-size:clamp(30px,3.8cqw,54px)}
+#live .trial107{display:block;margin-top:4px;color:#60675b;font-size:14px}
+#live .quiz107{display:grid;grid-template-columns:43% 51%;gap:6%;align-items:start;margin-top:22px}
+#live .quizphotos107 img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:5px;object-position:50% 57%}
+#live .quizphotos107 img[hidden]{display:none}
+#live .quiz107 button{line-height:1.55;font-weight:600;font-family:inherit;font-size:16px;cursor:pointer;color:#284c39;padding:10px 15px;border:1px solid #b3c0b3;background:white;border-radius:5px}
+#live .tabs107,#live .choices107{display:flex;gap:10px;flex-wrap:wrap}
+#live .tabs107{border-bottom:1px solid #d5dcca;gap:6%}
+#live .tabs107 button,#live .reveal107 button{border:0;border-radius:0;padding:10px 0;border-bottom:3px solid transparent}
+#live .tabs107 [aria-pressed=true],#live .reveal107 button{color:#904621;border-color:currentColor;font-weight:700}
+#live .choices107{margin:20px 0}
+#live .choices107 button:hover,#live .choices107 .right107{background:#285844;color:white}
+#frame #live #riddle107 h2{margin:24px 0 10px}
+#frame #live .reveal107 h3{margin:16px 0 4px}
+#live .reveal107 small{display:block;color:#945027;font-size:14px;margin:0 0 6px}
+#live .reveal107 button{padding:6px 0;margin-top:8px;border-width:1px}
+@media(prefers-reduced-motion:no-preference){#live .quizphotos107 img,#live .reveal107 h3{animation:show107 .32s ease-out both}@keyframes show107{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@container(max-width:800px){
+#frame #live .talk126 h1{font-size:clamp(29px,8.3cqw,43px)}
+#live .quiz107{grid-template-columns:1fr;gap:10px}
+#live .quizphotos107 img{aspect-ratio:1.55}
+#live .quiz107 button{font-size:15px}
+#live .choices107{gap:6px}
+#live .choices107 button{padding:9px}
+#frame #live #riddle107 h2{margin:14px 0 6px}
+}
+#frame #live .quiz107 .tabs107 button{padding-inline:5px;background:transparent;color:var(--leaf)}
+#frame #live .quiz107 .tabs107 [aria-pressed=true]{color:#8b441e;border-bottom:3px solid}
+#frame #live .choices107 button:not(.right107):hover{background:#f6f4ea;color:#284c39;border-color:#73563f}
+#frame #live .quiz107 .reveal107 button{background:transparent;color:#8b441e}
+#frame #live .talk126 h1{font-size:clamp(28px,3.62cqw,48px);letter-spacing:.01em}
+#frame #live .invite126 p+p{margin-top:12px}
+#frame #live .ideas126 p{display:grid;grid-template-columns:8.5em 1fr;gap:12px;margin:0;padding:16px 0;line-height:1.75}
+#frame #live .ideas126 b{margin:0}
+#frame #live .ideas126 h3{margin-bottom:18px}
+@container(max-width:800px){
+#frame #live .talk126 h1{font-size:clamp(24px,8.25cqw,43px)}
+#frame #live .ideas126 p{grid-template-columns:1fr;gap:3px}
+#frame #live .invite126 .ideas126{grid-row:1}
+}

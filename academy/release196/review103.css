@@ -1,0 +1,20 @@
+#frame .four103{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:1.22;max-width:470px;margin:auto;overflow:hidden}
+#frame .four103 img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;border-radius:12px;display:block}
+#frame .four103 img:nth-child(3){object-position:center 85%}
+#frame .four103 img:nth-child(4){object-position:center 48%}
+#frame #home .a77-cover .four103{height:100%;width:100%;gap:4px;aspect-ratio:1.4}
+#frame #home .a77-cover .four103 img{max-width:none;max-height:none;padding:0;object-fit:cover;border-radius:6px}
+#frame #home .a77-cover .four103 img:nth-child(4){object-fit:contain;background:#fbf9f3}
+#frame #live .hero88 img.photo98,#frame #home .a77-live-cover img.photo98{object-fit:contain!important;aspect-ratio:1.6;padding:0}
+#frame #l1-intro .macro67 img,#frame #l1-intro .mini67 img,#frame #works .artwork .plate img,#frame #l2-program .sample .focusPhoto img{object-fit:contain!important;object-position:center!important;background:white}
+#frame #modules .stop92 .photo92>img,#frame .idea92>img{width:100%;max-width:100%;height:clamp(275px,31vw,400px);object-fit:contain!important;object-position:center;border-radius:12px}
+#frame #modules .stop92 figure{align-content:center}
+#frame #modules .stop92 .w79-stage{align-items:center}
+#frame #modules .stop92 .shot98,#frame .idea92 .shot98,#frame #live .shot98{aspect-ratio:31/50;width:clamp(170px,19.22vw,248px);max-width:100%;margin:auto;border-radius:14px}
+#frame #modules .stop92 .shot98 img,#frame .idea92 .shot98 img,#frame #live .shot98 img{height:100%!important;width:202%!important;max-width:none!important;object-fit:cover!important;object-position:center 50%;border-radius:0;animation:none}
+#frame #modules .stop92 .group98 img[src*="story-mosaic"],#frame .idea92 .group98 img[src*="story-mosaic"]{object-position:center 10%}
+#frame #modules .stop92 .group98 img[src*="story-coffee"],#frame #live .group98 img{object-position:center 62%}
+#frame #modules .stop92 .shot98:not(.group98) img[src*="coffee"]{object-position:center 70%}
+#frame #modules .stop92 .flow98{max-width:450px}
+@media(max-width:720px){#frame #modules .stop92 .photo92>img,#frame .idea92>img{height:min(84vw,330px)}#frame #modules .stop92 .shot98,#frame .idea92 .shot98,#frame #live .shot98{width:min(52vw,205px)}}
+#frame #l2-program .sample .focusPhoto img{width:100%!important;max-width:100%;left:0;right:0;transform:none;height:100%;min-height:0}

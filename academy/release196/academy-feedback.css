@@ -1,0 +1,64 @@
+.feedback-demo {
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid #dbe3d9;
+  border-radius: 1rem;
+  color: #243b2d;
+  background: #f3f6f1;
+}
+.feedback-demo header small { color: #44604c; }
+.feedback-demo h4 {
+  margin: .35rem 0 1rem;
+  font: 600 clamp(1.05rem, 2.1vw, 1.3rem)/1.5 "Noto Serif TC", serif;
+}
+.feedback-demo .feedback-steps {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.feedback-demo .feedback-step {
+  min-width: 0;
+  padding: .65rem;
+  border-radius: .65rem;
+  background: #fff;
+}
+.feedback-beat {
+  display: grid;
+  grid-template-columns: 2.65rem minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+}
+.feedback-beat svg {
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: .35rem;
+  border-radius: .55rem;
+  background: #f4e6c6;
+  stroke: #365641;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#l2-module-06 .feedback-beat p {
+  margin: .2rem 0 0;
+  font-size: .96rem;
+  line-height: 1.6;
+}
+.feedback-demo[data-playing] .feedback-steps {
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: var(--feedback-height);
+}
+.feedback-demo[data-playing] .feedback-step {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  visibility: hidden;
+  padding: clamp(.75rem, 3vw, 1.3rem);
+}
+.feedback-demo[data-playing] .feedback-step[data-current] { visibility: visible; }
+.feedback-demo[data-playing] .feedback-beat { grid-template-columns: 3rem minmax(0, 1fr); }
+.feedback-demo[data-playing] .feedback-beat svg { width: 3rem; height: 3rem; }
+.feedback-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .45rem; }
+.feedback-controls button { min-height: 44px; }

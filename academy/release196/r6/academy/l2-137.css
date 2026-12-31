@@ -1,0 +1,85 @@
+#frame #l2-program .a137{color:#234c3b;padding-block:clamp(38px,5vw,68px);border-top:1px solid #dadfd5;scroll-margin-top:95px}
+#frame #l2-program .a137 h2{font:600 clamp(26px,2.65vw,37px)/1.45 var(--serif);margin:10px 0 22px;text-wrap:balance}
+#frame #l2-program .a137 h3,#frame #l2-program .j137 h3{font:600 21px/1.5 var(--serif);color:#224730;margin:6px 0}
+#frame #l2-program .a137 p,#frame #l2-program .j137 p{font:400 16px/1.85 sans-serif;color:#394c42;margin:7px 0;text-wrap:pretty}
+#frame #l2-program .a137 small{font:600 14px/1.6 sans-serif;color:#8f502c;letter-spacing:.06em}
+#frame #l2-program #skills112 article{display:flex;gap:16px}
+#frame #l2-program #skills112 article svg{flex:none}
+#frame #l2-program .ab137,#frame #l2-program .team137{display:grid;grid-template-columns:44% 49%;gap:24px 7%;align-items:center}
+#frame #l2-program .wh137{position:relative;width:100%;max-width:440px;margin:auto;aspect-ratio:1}
+.wh137>svg{width:100%;display:block}
+#frame #l2-program .wh137 :is(div,button){position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;line-height:1.4;color:#244b37;font-size:clamp(16px,1.4vw,20px);font-weight:bold;padding:0;border:0;background:none}
+.wh137>div{top:50%;left:50%}
+#frame #l2-program .wh137 button{width:26%;border-radius:10px}
+#frame #l2-program .wh137 button:is(:hover,[aria-pressed=true]){color:#884215;text-decoration:underline;text-underline-offset:5px}
+.wh137 :is(div,button) svg{width:clamp(32px,4vw,50px);height:auto}
+.steps137{font:600 18px/1.6 var(--serif);margin:15px 0 7px}
+#detail137{border-left:2px solid #bd994c;padding:10px 18px;margin-top:22px;background:#fbf9f3;min-height:160px}
+#frame #l2-program .j137{text-align:center;margin:24px 0 34px}
+.j137 ol{margin:15px auto;display:flex;list-style:none;padding:0;align-items:center;justify-content:center}
+.j137 li{display:flex;align-items:center;flex:1;justify-content:center}
+.j137 li:not(:last-child):after{content:"";height:1px;flex:1;background:#c6af78}
+#frame #l2-program .j137 button{padding:9px 8px;border:none;background:none;color:#244b37;font-size:16px}
+#frame #l2-program .j137 li:is(:nth-child(4),:nth-child(6)) button{color:#8c481f;background:#fbf6e8;border-radius:3px;font-weight:600}
+#frame #l2-program .j137 button:hover{text-decoration:underline}
+#frame #l2-program .list124{scroll-margin-top:130px}
+#frame #l2-program #portfolio67>.a137{border:none;padding:0;text-align:left}
+.folio137{display:grid;grid-template-columns:34% 61%;gap:5%;align-items:center;margin:28px 0}
+#frame #l2-program .folio137 button{display:block;width:100%;padding:15px 12px;border:none;border-bottom:1px solid #d7dfd4;color:#264b38;background:none;text-align:left;font-size:17px}
+#frame #l2-program .folio137 button[aria-pressed=true]{background:#edf3ea;box-shadow:inset 3px 0 #b68a32;font-weight:600}
+#paper137{padding:6%;background:#fbf9f3;box-shadow:0 3px 12px #28312210;border:1px solid #e8e2d4;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+#paper137>svg{width:70px;height:auto;margin-bottom:18px}
+.four137{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:22px}
+#frame #l2-program .four137 img{width:100%;aspect-ratio:1;object-fit:cover;height:auto;border-radius:4px}
+#frame #l2-program .ex137{padding:14px 0;border-block:1px solid #d9dfd4}
+#frame #l2-program .ex137 summary{font-size:17px;font-weight:600;cursor:pointer}
+.team137 figure{margin:0}
+.team137 figure img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:6px}
+.team137 figcaption{font-size:14px;margin-top:6px}
+.crew137{grid-column:1/-1}
+#frame #l2-program .path137>div{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:28px}
+#frame #l2-program .path137 h3{font-size:19px}
+#frame #l2-program .apply111 .hint137{font-size:14px}
+#frame #l2-program .editorial-index{gap:12px 3%;flex-wrap:wrap}
+#frame #l2-program .editorial-index a{font-size:15px}
+@media(max-width:820px){
+#frame #l2-program .ab137,#frame #l2-program .team137{grid-template-columns:100%}
+#frame #l2-program .ab137>div:last-child{display:contents}
+#frame #l2-program .ab137{gap:6px}
+#frame #l2-program .ab137 h2{margin:5px 0}
+.wh137{order:1}
+#detail137{order:2;margin-top:0}
+#frame #l2-program .path137>div{grid-template-columns:1fr 1fr}
+.j137 ol{display:grid;grid-template-columns:1fr 1fr;text-align:left}
+.j137 li{justify-content:start;counter-increment:step}
+.j137 li:before{content:counter(step);margin-right:4px;color:#8f502c}
+.j137 li:not(:last-child):after{display:none}
+#frame #l2-program .j137{text-align:left}
+.folio137{display:block}
+.folio137>div:first-child{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px}
+#frame #l2-program .folio137 button{font-size:16px;padding:11px 6px;text-align:center}
+#frame #l2-program .wh137 button svg{width:32px}
+#frame #l2-program .head111 p{font-size:16px}
+#frame #l2-program .editorial-index{gap:8px 2%}
+#frame #l2-program .editorial-index a{font-size:14px}
+}
+@media(max-width:600px){
+#frame #l2-program #skills112 #course-comparison,#frame #l2-program .path137>div{grid-template-columns:100%}
+#frame #l2-program .path137>div>div{padding-left:60px;position:relative}
+.path137 svg{position:absolute;left:0}
+#frame #l2-program .a137 h3{font-size:19px}
+.steps137{font-size:16px}
+#frame #l2-program .j137 button{padding-inline:4px}
+#frame #l2-program .wh137{max-width:355px}
+}
+#frame #l2-program .head111 h3{text-wrap:balance} #frame #l2-program .a137 button{cursor:pointer} #frame #l2-program .j137 button{cursor:pointer}
+#frame #l2-program .team137 figure img{aspect-ratio:auto;width:100%;height:auto;object-fit:contain}
+#frame #l2-program .team137 figcaption{color:#536759;margin-top:12px;letter-spacing:.04em}
+#frame #l2-program .wh137 button:is(:hover,[aria-pressed=true]){text-decoration:none;color:#764619}
+.wh137>svg path{transition:fill .22s,stroke .22s}
+.wh137:has(button:nth-of-type(1)[aria-pressed=true])>svg path:nth-child(1),
+.wh137:has(button:nth-of-type(2)[aria-pressed=true])>svg path:nth-child(2),
+.wh137:has(button:nth-of-type(3)[aria-pressed=true])>svg path:nth-child(3),
+.wh137:has(button:nth-of-type(4)[aria-pressed=true])>svg path:nth-child(4),
+.wh137:has(button:nth-of-type(5)[aria-pressed=true])>svg path:nth-child(5){fill:#fae8bd;stroke:#ac7728;stroke-width:1.65}
+#frame #l2-program .wh137 button[aria-pressed=true]:after{content:'';position:absolute;bottom:-5px;width:20px;height:2px;background:#ae792c}

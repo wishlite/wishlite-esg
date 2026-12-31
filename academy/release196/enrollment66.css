@@ -1,0 +1,34 @@
+#frame #enrol .next66{margin:auto;max-width:800px;text-align:center}
+#frame #enrol .next66 h2{margin:6px 0 12px}
+#frame #enrol .next66>p:not(.quiet){font-size:1rem;line-height:1.75;margin:0 auto}
+#frame #enrol .next66 .buttons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:16px auto 0}
+#frame #enrol .next66 :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+#frame #enrol .next66 .quiet{margin-top:14px;color:#4d5f52;line-height:1.65;font-size:.875rem}
+.break66{display:none}
+#popup .info66 .buttons{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:14px;justify-content:flex-start}
+#popup .info66 .buttons :is(a,button){display:inline-flex;min-height:44px;align-items:center;justify-content:center;font-size:.9375rem}
+#popup .info66 .delivery66{border-bottom:1px solid var(--line);margin:0;padding:0}
+#popup .delivery66 summary{font-weight:500;color:#86451f;min-height:48px;padding:12px 0;line-height:1.6;cursor:pointer}
+#popup .delivery66 p{font-size:.9375rem;line-height:1.75;margin:0 0 14px}
+#popup .info66 .quiet{font-size:.875rem;line-height:1.6;margin:10px 0}
+#popup .info66 .picture6 img{aspect-ratio:1.32;object-fit:cover}
+#popup .info66 .picker6 button{padding-inline:2px;font-size:.9375rem}
+#popup .info66 .picture6 small{font-size:.875rem}
+#popup .info66 .picture6 h3{margin:2px 0 0}
+@container(max-width:610px){
+ #frame #enrol .next66{width:100%}
+ #frame #enrol .next66 .buttons{max-width:350px;gap:4px 18px;margin-top:14px}
+ #frame #enrol .next66 .buttons .act{width:100%}
+ #frame #enrol .next66 .quiet{margin-top:7px;text-wrap:balance}
+ .break66{display:block}
+}
+@media(max-width:530px){
+ #popup .info66 .buttons{margin-top:14px;justify-content:center;gap:2px 14px}
+ #popup .info66 .buttons .act{width:100%}
+ #popup .info66 dl{margin-top:8px}
+ #popup .info66 dl div{gap:9px;grid-template-columns:4.1em minmax(0,1fr);padding:9px 0;font-size:.9375rem;line-height:1.6}
+ #popup .info66 .picture6{grid-template-columns:25% 1fr;gap:12px}
+ #popup .info66 .picture6 img{aspect-ratio:1}
+ #popup .info66 .picture6 h3{font-size:1.0625rem}
+ #popup .info66 .picker6{margin:0 0 12px}
+}

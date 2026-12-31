@@ -1,0 +1,97 @@
+/* 課程選擇 */
+#academy-intro{max-width:960px}
+.sheet{container-type:inline-size}
+.matrix{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
+.matrix caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.matrix td,.matrix th{padding:13px 10px;line-height:1.6;overflow-wrap:anywhere}
+.matrix tr>:first-child{width:12%;text-align:left;padding-left:0;color:#616c62}
+.matrix thead th{color:var(--green);font:700 22px/1.55 var(--serif);padding-top:6px}
+.matrix thead b{color:var(--accent);font:italic 24px Georgia,serif;margin-right:5px}
+.matrix thead a{display:block;overflow:hidden;margin-bottom:14px;border-radius:5px}
+.matrix th a>img,.duo{width:100%;aspect-ratio:2.75;object-position:center 52%}
+.duo{display:flex}
+.duo img{width:50%;min-width:0;object-fit:cover;object-position:50% 54%}
+.matrix tbody tr{border-top:1px solid #dbdfd1}
+.matrix tbody th{font-weight:500}
+.matrix tbody td:nth-child(2){background:#f7f2e9}
+.matrix tbody td:nth-child(3){background:#eef3eb}
+.matrix tbody tr:last-child td{background:none}
+.matrix td strong{font:700 20px var(--serif);margin-right:4px}
+.matrix .text{min-height:43px;display:inline-flex;align-items:center;justify-content:center}
+.cmpNote{text-align:center}
+#box .matrix+ p{margin-top:10px}
+@container(max-width:610px){
+.matrix td,.matrix th{font-size:15px;padding:10px 4px}
+.matrix tr>:first-child{width:13%;font-size:14px}
+.matrix thead th{font-size:16px}
+.matrix thead b{display:block;font-size:20px;margin:0 0 2px}
+.matrix td strong{display:block;font-size:17px;margin:0}
+.matrix thead a{margin-bottom:9px}
+.matrix th a>img,.duo{aspect-ratio:1.4}
+.matrix .text{font-size:14px}
+.matrix tbody tr:last-child td{padding-block:4px}
+}
+@container(max-width:355px){.matrix td{font-size:14px}.matrix td,.matrix th{padding-inline:2px}.matrix tr>:first-child{width:14%}}
+/* L1 課前圖解及 L2 成果示意 */
+.ink{display:block;width:43px;height:43px;color:#44664b;stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.kit,.aim{list-style:none;padding:0;display:grid;gap:0;margin:0}
+.kit li,.aim li{display:flex;align-items:center;gap:21px;padding:15px 0}
+.kit li+li,.aim li+li{border-top:1px solid #d9dace}
+.kit span,.aim span,.kit strong,.aim strong{display:block}
+.kit strong,.aim strong{font-size:18px;font-family:var(--serif)}
+.kit span,.aim span{color:#516054}
+#upgrade .split{align-items:start}
+#upgrade h3{margin:8px 0 20px}
+.topic svg{margin-bottom:14px}
+.sample{background:#f2f2e8;padding:clamp(20px,3cqw,38px);border-radius:5px}
+.cover{background:#fffdf5;box-shadow:0 9px 22px #312d2014;display:grid;grid-template-columns:49% 51%;align-items:stretch;rotate:-1.5deg;margin:0 0 22px}
+.cover img{width:100%;height:100%;min-height:180px;max-height:268px;border-radius:0;object-position:center 47%}
+.cover>div{padding:12% 8%;align-self:center}
+.cover small,.cover span{color:#855032;font-size:14px}
+.cover span{border-top:1px solid #c59969;padding-top:9px;display:block}
+.cover h3{font-size:clamp(20px,2.05cqw,28px);line-height:1.5;letter-spacing:.035em;margin:16px 0 24px}
+.sample figcaption{line-height:1.75;font-size:16px}.sample strong{font:700 18px/1.5 var(--serif)}
+/* 培訓概覽 */
+#modules .titlebar{align-items:baseline}
+#modules .titlebar h2{margin-bottom:0}
+.heads{padding:14px 22px;display:flex;align-items:center;justify-content:center;gap:2.5%;background:#eef2e8;color:#294838;font-weight:600}
+.heads i{font-style:normal;color:#916034}
+.pathmap{margin:34px auto 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;position:relative}
+.pathmap:before{content:"";position:absolute;top:35px;left:16.66%;right:16.66%;border-top:2px solid #bd975e;transform-origin:left}
+.way{display:grid;gap:11px;justify-items:center;text-align:center;position:relative;margin-bottom:18px}
+.way h3{margin:0;font-size:22px}
+.way .ink{color:#355a40;background:#fffdf9;box-shadow:0 0 0 8px #fffdf9;padding:13px;width:70px;height:70px;border-radius:50%;border:1px solid #b7bcaa}
+.bigval{font-size:17px;line-height:1.45}
+.bigval b{color:var(--accent);font:italic 34px/1.5 Georgia,serif;vertical-align:-.05em}
+#lessons summary{padding:14px 3px;font-size:17px}#lessons details p{padding:0 3px 18px}
+#learning-hub-preview{padding:16px 0;border-top:1px solid #d5daca;font-size:15px}
+@container(max-width:760px){
+#academy-intro,#modules{width:91%}#academy-intro h2{font-size:clamp(20px,5.7cqw,26px)}
+.cmpNote{text-align:left}
+.kit li,.aim li{padding-block:11px;gap:16px}.kit strong,.aim strong{font-size:17px}
+#upgrade .split{gap:30px}.sample{padding:18px}.cover img{min-height:145px;max-height:206px}.cover h3{font-size:clamp(17px,4.6cqw,22px);margin:10px 0 12px}
+#modules .titlebar{gap:2px;margin-bottom:12px}#showall{min-height:44px}
+.heads{font-size:14px;text-align:center;line-height:1.5;display:grid;grid-template-columns:4fr 1fr 6fr 1fr 6fr;gap:1px;padding:12px 6px;text-wrap:balance}
+.pathmap{display:block;margin:22px 0}
+.pathmap article{position:relative;padding-left:73px;padding-bottom:22px}
+.pathmap article:last-child{padding-bottom:0}
+.pathmap:before{left:26px;top:19px;bottom:18px;border:none;border-left:2px solid #bd975e;transform-origin:top}
+.pathmap article:last-child:before{content:"";position:absolute;left:26px;top:32px;width:3px;height:calc(100% - 32px);background:#fffdf9}
+.way{text-align:left;justify-items:normal;display:block;margin:0 0 11px}
+.way .ink{position:absolute;width:54px;height:54px;padding:10px;left:-73px;top:3px;box-shadow:0 0 0 5px #fffdf9}
+.way h3{font-size:20px}.bigval{font-size:15px}.bigval b{font-size:24px}
+#lessons summary{font-size:16px;padding:11px 0}
+}
+@container(max-width:369px){.cover>div{padding:10px 8px}.cover small{font-size:12px}.cover h3{letter-spacing:0;font-size:16px}}
+@keyframes sketchIn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes showX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes showY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes liftIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+.draw .ink path{stroke-dasharray:1;animation:sketchIn .85s ease-out both}
+.draw>:nth-child(2) .ink path{animation-delay:.19s}.draw>:nth-child(3) .ink path{animation-delay:.38s}
+.pathmap.draw:before{animation:showX 1s both}
+@container(max-width:760px){.pathmap.draw:before{animation-name:showY}}
+.draw .bigval,.draw .cover,[role=tabpanel]:not([hidden]) .artwork>div,#example [role=tabpanel]:not([hidden]) .split>div{animation:liftIn .48s both}
+.draw>:nth-child(2) .bigval{animation-delay:.2s}.draw>:nth-child(3) .bigval{animation-delay:.4s}
+}

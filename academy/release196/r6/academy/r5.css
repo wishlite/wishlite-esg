@@ -1,0 +1,98 @@
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 12px}
+.choices button{min-height:48px;border-radius:8px;border:1px solid #a7b5a2;font-weight:600}
+.choices button[aria-pressed=true]{background:var(--green);color:#fffdf7}
+.choices button[aria-pressed=true]:before{content:"✓";padding-right:6px}
+.choose .cover>div.focusPhoto{position:relative;overflow:hidden;align-self:stretch;padding:0}
+.choose .cover .focusPhoto img{position:absolute;right:0;top:0;width:194%;max-width:none;height:100%;object-fit:cover;object-position:85% 56%;min-height:0;max-height:none;border-radius:0}
+.storyrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.storycard{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:10px;line-height:1.55;text-wrap:balance}
+.storycard b{display:block;color:var(--green);font:700 19px/1.6 var(--serif)}
+.storycard span span{font-size:15px}
+.storycard:hover b{text-decoration:underline;text-underline-offset:4px}
+.face{display:block;width:76px;aspect-ratio:1;background:url(../../assets/academy-partner-story-cards.webp) no-repeat;background-size:820% auto;border-radius:50%;flex-shrink:0}
+.face0{background-position:22% 44%}.face1{background-position:58.5% 41%}.face2{background-position:94.85% 46%}
+.leaf{display:block;max-width:320px;width:100%;aspect-ratio:.594;background:url(../../assets/academy-partner-story-cards.webp) left center /300% auto no-repeat;margin:auto}
+.leaf1{background-position:50% 50%}.leaf2{background-position:100% 50%}
+.bioview{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+.bioview p{margin:6px 0}
+.duoTrust,.join{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+#paths img{object-fit:contain;aspect-ratio:auto}
+#paths .plate{background:white}
+.teamstory .quiet{margin-top:14px;text-align:center}
+.signup .join{width:100%;text-align:left;align-items:center}
+.join .buttons{justify-content:flex-start}
+.join dl{margin:0}
+.join dl>div{display:grid;grid-template-columns:5em 1fr;gap:8px;border-bottom:1px solid #bdc7b9;padding:10px 0}
+.join dt{color:#324c37;font-weight:600}
+.join dd{margin:0}
+.signup .quiet{margin:20px auto 0}
+@container(min-width:980px){
+#partner-stories .storycard{flex-direction:row;text-align:left;justify-content:center;gap:18px}
+#partner-stories .face{width:90px}
+#partner-stories .quiet{margin-top:24px}
+}
+@container(max-width:760px){
+#academy-intro,#real-world-impact,#application-fields,#partner-stories,#faq,#works,#upgrade,#course-comparison,#modules,#example,#paths{padding-block:27px}
+.duoTrust,.join{grid-template-columns:1fr;gap:26px}
+.choices{gap:8px;margin:12px 0}
+.choices button{min-height:46px}
+.choose{gap:14px}
+.choose .sample{padding:16px}
+.choose .cover{margin-bottom:14px}
+.choose .cover h3{letter-spacing:0}
+.choose .cover>div{padding:10% 7%}
+#modules .pathmap{margin:18px 0 12px}
+#modules .way>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px}
+#modules .way h3{font-size:18px}
+#modules .way{margin-bottom:5px}
+#modules .way .ink{top:-4px;width:46px;height:46px;left:-60px;padding:8px}
+#modules article{padding-left:60px}
+#modules article:not(:last-child){padding-bottom:18px}
+#modules .pathmap:before,#modules .pathmap article:last-child:before{left:22px}
+#modules summary{min-height:44px;padding-block:10px}
+#example .plate img{aspect-ratio:1.9}
+#example .demo{margin-top:12px;padding:12px}
+#example .split{gap:10px}
+#example .demo p:last-child{margin-bottom:0}
+.storyrow{gap:8px}
+.storycard{gap:6px}
+.storycard b{font-size:17px}
+.storycard span span{font-size:14px;display:block}
+.face{width:64px}
+.teamstory .quiet{margin-top:10px}
+.join>div{display:contents}
+.join{gap:0}
+.join .buttons{order:2;justify-content:center;margin-top:20px}
+.join dl{margin-top:6px}
+.join dl>div{grid-template-columns:4.2em 1fr}
+.bioview{display:block}.bioview .face{display:none}
+}
+@container(max-width:365px){.choices button,.join dl{font-size:15px}.choose .cover>div{padding:10px 6px}.choices button[aria-pressed=true]:before{padding-right:2px}}
+#example .plate img{aspect-ratio:1.65}
+@container(max-width:760px){
+#l2-program #modules,#l2-program #example,#l2-program #paths,#l2-program #course-comparison{padding-block:22px}
+#l2-program .intro figure figcaption,.past figcaption,.choose .kicker,#example .kicker,#paths .kicker,.join .kicker{display:none}
+#l2-program .intro .split{gap:15px}
+#l2-program .intro .buttons{margin-top:13px}
+#l2-program h2{margin-bottom:10px}
+#l2-program .choose .quiet{margin-top:4px}
+#l2-program .choose .choices{margin-bottom:6px}
+#l2-program .choose{gap:9px}
+#modules .titlebar{flex-direction:row;align-items:center}
+#modules .titlebar h2{margin:0}
+#modules .pair:not(:has(details[open])){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#modules #lessons summary{gap:2px;padding:6px 0}
+#modules .pathmap{margin-bottom:0}
+#modules .way{margin-bottom:0}
+#modules .way h3{margin:0}
+#modules #learning-hub-preview{padding:4px 0 0;border:none}
+#example .plate img{aspect-ratio:1.9}
+#example [role=tablist]{margin:0 0 12px}
+#example .demo h3{margin:0 0 4px}
+#example .demo figcaption{margin-top:4px}
+#l2-program #paths{gap:16px}
+#paths .past h2{font-size:19px;margin-bottom:5px}
+#enrol .buttons{margin-top:12px}
+#enrol .quiet{margin-top:12px}
+}
+@container(max-width:345px){#modules .pair:not(:has(details[open])){gap:6px}#modules article{padding-left:53px}#modules .way .ink{left:-53px}#modules #lessons summary{font-size:15px}}

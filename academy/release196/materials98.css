@@ -1,0 +1,58 @@
+#frame .ink98{display:block;width:82px;height:auto;max-width:100%;margin:0 auto}
+#frame .stamp92 .ink98{width:62px;margin:0;flex:none}
+#frame .scenes85 .ink98,#frame .live88 .ink98{width:108px;margin:14px auto 20px}
+#frame .pick98{display:grid;grid-template-columns:repeat(4,1fr);margin:22px auto 30px;max-width:660px;border-bottom:1px solid #cdd7cd}
+#frame .pick98 button{border:none;background:white;line-height:1.4;font-family:inherit;font-size:clamp(14px,1.55vw,18px);padding:13px 0;border-bottom:3px solid transparent;color:#395843;cursor:pointer;border-radius:0}
+#frame .pick98 button[aria-pressed=true],#frame .pick98 button:hover{border-color:#b78437;color:#804218;background:#fbf9f3;font-weight:bold}
+#frame .compare98{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+#frame .compare98 article{display:flex;flex-direction:column;text-align:left}
+#frame .compare98 article>div+div{display:flex;flex-direction:column;flex:1;align-items:flex-start}
+#frame .compare98 small{display:block;color:#885021;font-size:14px;font-weight:700;margin:18px 0 6px}
+#frame .compare98 h3{font:700 clamp(20px,2vw,26px)/1.45 var(--serif);color:#294536;margin:0}
+#frame .compare98 p{font-size:16px;line-height:1.8;margin:8px 0 14px}
+#frame .compare98 a{margin-top:auto}
+#frame .shot98{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1.5;border-radius:16px}
+#frame #books .shot98 img,#frame .shot98 img{position:absolute;inset:0 auto auto 0;width:202%!important;max-width:none!important;height:100%!important;object-fit:cover;object-position:center 58%;border-radius:0}
+#frame #books .group98 img,#frame .group98 img{right:0;left:auto;object-position:center 43%}
+#frame .note98{text-align:center;color:#5e6d64;font-size:13px;margin:26px auto}
+#frame .flow98{display:flex;background:#fbf9f3;width:100%;aspect-ratio:1.42;justify-content:space-evenly;align-items:center;border-radius:18px;color:#395843;font-weight:700;text-align:center}
+#frame .flow98 b{color:#a57829;font-size:25px}
+#frame .flow98 .ink98{margin:0 auto 14px;width:clamp(70px,8vw,115px)}
+#frame .stop92 figure.mini92 .photo98,#frame .hero88 img.photo98,#frame .invite92 img.photo98,#frame .a77-cover img.photo98,#frame .idea92 img.photo98{object-fit:cover!important;border-radius:16px;aspect-ratio:1.5;width:100%}
+@media(max-width:680px){#frame .compare98{grid-template-columns:1fr;gap:24px}#frame .compare98 article{display:grid;grid-template-columns:32% 1fr;gap:14px}#frame .compare98 .shot98{aspect-ratio:.65}#frame .compare98 small{margin-top:0;font-size:12px}#frame .compare98 h3{font-size:18px}#frame .compare98 p,#frame .compare98 a{font-size:14px;line-height:1.6}#frame .pick98{margin:15px 0 22px}}
+/* Individual portrait crops for the eight material stories. */
+#frame #books .compare98 article{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;gap:clamp(15px,1.8vw,27px)}
+#frame #books .compare98 .shot98{aspect-ratio:31/50;align-self:center}
+#frame #books .compare98 small{margin-top:0}
+#frame #books .compare98 h3{font-size:clamp(20px,1.85vw,25px);text-wrap:pretty}
+#frame #books .compare98 p{line-height:1.75}
+#frame #books .shot98 img[src$="story-coffee.webp"]{object-position:center 70%}
+#frame #books .group98 img[src$="story-coffee.webp"]{object-position:center 55%}
+#frame #books .shot98 img[src$="story-oyster.webp"]{object-position:center 16%}
+#frame #books .group98 img[src$="story-oyster.webp"]{object-position:center 45%}
+#frame #books .shot98 img[src$="story-seed.webp"]{object-position:center 30%}
+#frame #books .group98 img[src$="story-seed.webp"]{object-position:center 45%}
+#frame #books .shot98 img[src$="story-mosaic.webp"]{object-position:center 50%}
+#frame #books .group98 img[src$="story-mosaic.webp"]{object-position:center 12%}
+#frame #books .pick98 button[aria-pressed=false]:hover{background:#f3f6ef;color:#395843;border-color:transparent;font-weight:500}
+#frame #books .pick98 button:focus:not(:focus-visible){outline:none}
+#frame #academy-purpose67 .line94{--side:clamp(148px,16vw,200px);display:grid;justify-content:center;grid-template-columns:var(--side) auto var(--side);gap:clamp(15px,2vw,36px)}
+#frame #academy-purpose67 .line94 figure img{display:block;margin:auto;object-fit:contain;height:var(--side);width:var(--side);border-radius:14px}
+#frame #academy-purpose67 .line94 figure:first-child img{height:calc(var(--side)*.68);width:100%;object-fit:contain}
+@media(max-width:980px){
+#frame #books .compare98{grid-template-columns:1fr;max-width:660px;margin:auto;gap:26px}
+#frame #books .compare98 article{grid-template-columns:35% 1fr;gap:5%}
+#frame #academy-purpose67.source94{display:block;text-align:center}
+#frame #academy-purpose67.source94>div:first-child{margin:0 auto 20px;max-width:510px}
+#frame #academy-purpose67 .line94{--side:min(36vw,175px);margin:auto}
+}
+@media(max-width:530px){
+#frame #books .compare98 article{grid-template-columns:38% 1fr;gap:4%}
+#frame #books .compare98 h3{font-size:18px}
+#frame #books .compare98 p{line-height:1.58;margin:6px 0 9px}
+}
+#frame #books .group98 img[src$="review-story-coffee.webp"]{object-position:center 62%}
+#frame #books .group98 img[src$="review-story-mosaic.webp"]{object-position:center 10%}
+#frame #books .shot98:not(.group98) img[src$="review-story-oyster.webp"]{object-position:center 12%}
+#frame .mini92 .shot98:has(img[src$="review-story-mosaic.webp"]),#frame .idea92 .shot98:has(img[src$="review-story-mosaic.webp"]){aspect-ratio:31/50;max-width:275px;margin:auto}
+#frame .mini92 .shot98 img[src$="review-story-mosaic.webp"],#frame .idea92 .shot98 img[src$="review-story-mosaic.webp"]{object-position:center 10%;object-fit:cover}

@@ -1,0 +1,20 @@
+#frame .dial145{width:100%;max-width:416px;position:relative;aspect-ratio:1;margin:auto;container-type:inline-size;order:1;color:#254637}
+#frame .dial145 .face145{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.slice145{fill:#edf2e9;stroke:white;stroke-width:4;cursor:pointer;transition:fill .22s}
+.slice145:nth-of-type(even){fill:#f7efdd}
+.slice145:hover{fill:#e5e3cb}
+.slice145.on145{fill:#34573e}
+.arc145{transform-origin:200px 200px;transition:transform .32s ease;pointer-events:none}
+#frame .dial145 button{display:grid;justify-items:center;align-content:center;position:absolute;transform:translate(-50%,-50%);gap:.5cqw;cursor:pointer;color:#314e3a;background:none;border:0;margin:0;padding:0;box-shadow:none;white-space:nowrap;min-height:44px;min-width:44px;font:700 clamp(14px,4.7cqw,20px)/1.35 var(--serif)}
+#frame .dial145 button span{color:inherit;font:inherit}
+#frame .dial145 button[aria-pressed=true]{color:white}
+#frame .dial145 button svg{width:14cqw;height:14cqw;box-sizing:border-box;margin:0;padding:1.4cqw;border-radius:50%}
+#frame .dial145 button[aria-pressed=true] svg{background:#f2f6ec}
+#frame .dial145 button:focus-visible{outline:3px solid #bc8b30;outline-offset:3px;border-radius:6px}
+#frame .dial145 .center145{position:absolute;inset:39%;border-radius:50%;background:white;box-shadow:0 3px 15px #24473421;display:grid;align-content:center;justify-items:center;line-height:1.5;font-size:3.6cqw;pointer-events:none}
+#frame .center145 svg{width:10cqw;height:auto}
+#frame .center145 b{color:#254637;font-size:3.6cqw;letter-spacing:0}
+#frame #axis145{margin:10px auto 0;text-align:center;color:#314e3a;font-size:1rem;line-height:1.7}
+#frame .map134 ol{min-height:0;height:calc(100% - 55px)}
+@media(max-width:800px){#frame .map134 ol{height:auto}#frame .dial145{max-width:355px}}
+@media(prefers-reduced-motion:reduce){.slice145,.arc145{transition:none}}

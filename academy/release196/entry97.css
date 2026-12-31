@@ -1,0 +1,6 @@
+#frame #home #academy-intro .a77-cardbody a.act{display:inline-flex;align-items:center;justify-content:center;background:#236c60;color:#fff;border:1px solid #236c60;min-height:44px;padding:9px 16px;border-radius:7px;text-decoration:none;font:600 15px/1.5 "Noto Sans TC",sans-serif;gap:5px}
+#frame #home #academy-intro .a77-cardbody a.act:hover{background:#1b4c40}
+#frame #home #academy-intro .a77-cardbody a.act:after{content:"→";margin:0}
+#home #academy-intro .a77-cardbody a:focus-visible{outline:3px solid #b37936;outline-offset:3px}
+#home #learning-paths{scroll-margin-top:118px}
+@media(max-width:760px){#frame #home #academy-intro .a77-cardbody a.act{margin-top:9px;padding:8px 11px;font-size:14px}#home #academy-intro .a77-cardbody p{line-height:1.6}}

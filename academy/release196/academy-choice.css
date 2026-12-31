@@ -1,0 +1,49 @@
+/* Private academy comparison — scoped to the course selector. */
+#academy-intro .choice65{margin-top:24px}
+#academy-intro .choice65 table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;color:#344b3e}
+.choice65 caption{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.choice65 tr>:first-child{width:12%;font:400 .9375rem/1.5 var(--wl-sans,"PingFang TC",sans-serif);color:#58645b;text-align:left}
+.choice65 tr>:nth-child(2){background:#f9f5ec}
+.choice65 tr>:nth-child(3){background:#eff4ef}
+.choice65 th,.choice65 td{padding:13px 8px;text-wrap:balance;vertical-align:middle}
+.choice65 thead th{padding:23px 8px 19px}
+.choice65 thead th:nth-child(2){border-radius:9px 0 0 0}
+.choice65 thead th:last-child{border-radius:0 9px 0 0}
+.choice65 .symbol65{width:64px;height:64px;display:block;margin:0 auto 10px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;color:#365742}
+.choice65 th:nth-child(2) .symbol65{color:#89502b}
+.choice65 .mark65{stroke:#ae7933}
+.choice65 .course65{display:block;font:600 1.375rem/1.5 var(--serif);color:#294838;letter-spacing:.025em}
+.choice65 .course65 em{font:italic 1.4rem/1.25 Georgia,serif;color:var(--accent);margin-right:8px}
+.choice65 .intent65{display:block;color:#4c5a50;font:400 1rem/1.65 var(--wl-sans,"PingFang TC",sans-serif);margin-top:5px}
+.choice65 tbody tr{border-top:1px solid #dce1d8}
+.choice65 td{font-size:1rem;line-height:1.65}
+.choice65 .out65{font:600 1.125rem/1.5 var(--serif)}
+.choice65 strong{color:#294838;font:600 1.3rem/1.5 var(--serif);margin-right:5px}
+.choice65 strong span{font:normal 1.65rem/1.1 Georgia,serif;color:#8b4825;margin-right:4px}
+.choice65 tfoot td{background:none!important;border-top:1px solid #dce1d8;padding:10px 0 0}
+#academy-intro .choice65 a.text{display:inline-flex;min-height:44px;align-items:center;font-size:1rem;font-weight:500;color:#89431f;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#bd9072;border:0}
+#academy-intro .choice65 a:hover{text-decoration-color:currentColor}
+#academy-intro .choice65+.cmpNote{font-size:.9rem;line-height:1.65;margin:12px auto 0;color:#5a675c}
+@container (max-width:670px){
+ #academy-intro .choice65{margin-top:16px}
+ .choice65 tr>:first-child{width:13%;padding-left:0;padding-right:1px;font-size:.875rem}
+ .choice65 th,.choice65 td{padding:10px 3px;font-size:.9375rem}
+ .choice65 thead th{padding:16px 2px 12px}
+ .choice65 .course65{font-size:1.0625rem}
+ .choice65 .course65 em{font-size:1.125rem;display:block;margin:0 0 2px}
+ .choice65 .intent65{font-size:.875rem;margin-top:3px}
+ .choice65 .symbol65{width:52px;height:52px;margin:0 auto 6px}
+ .choice65 .out65{font-size:1rem}
+ .choice65 strong{font-size:1rem;margin:0}
+ .choice65 strong span{font-size:1.35rem}
+ .choice65 .out65 strong{display:block}
+ #academy-intro .choice65 a.text{font-size:.9375rem}
+ #academy-intro .choice65+.cmpNote{font-size:.875rem;margin-top:8px}
+ .choice65 tfoot td{padding:4px 0 0}
+}
+@container (max-width:355px){
+ .choice65 th,.choice65 td{font-size:.875rem}
+ .choice65 .course65,.choice65 .out65{font-size:.9375rem}
+ .choice65 .intent65{letter-spacing:0}
+ #academy-intro .choice65 a.text{font-size:.875rem}
+}

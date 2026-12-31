@@ -1,0 +1,195 @@
+#frame #l2-program{--ink111:#234c3b;--line111:#d6dfd6}
+#frame #l2-program :is(.head111,.folio111,.apply111){display:grid;grid-template-columns:46% 48%;gap:6%;align-items:center}
+#frame #l2-program .intro{background:#faf8f1;padding:0}
+#frame #l2-program .head111{padding-block:clamp(40px,5vw,76px)}
+#frame .head111 figure{margin:0}
+#frame .head111 img,#frame .folio111 img{display:block;width:100%;object-fit:cover;aspect-ratio:1.22;border-radius:6px}
+#frame .head111 h1{font:700 clamp(32px,3.45vw,52px)/1.4 var(--serif);color:var(--ink111);margin:16px 0}
+#frame .head111 em{font-style:normal;color:#985129}
+#frame #l2-program :is(.head111,.folio111,.apply111)>div>small{font:600 14px/1.65 sans-serif;letter-spacing:.06em;color:#8f4b25}
+#frame #l2-program :is(.head111,.folio111,.apply111) p{font-size:17px;line-height:1.9;margin:12px 0}
+#frame .head111 strong{display:block;margin:19px 0;font-size:16px}
+#frame #l2-program :is(.head111,.apply111) .buttons{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+#frame #l2-program .editorial-index{display:flex;justify-content:center;gap:clamp(12px,4vw,66px);background:white;padding:16px 0;border-bottom:1px solid var(--line111)}
+#frame #l2-program .a77-audience{padding:0;background:white}
+#frame #l2-who67{height:0;margin:0;padding:0}
+#frame #l2-program :is(#course-comparison,#caseproof67,#modules,#portfolio67,.apply111){padding-block:clamp(44px,5vw,76px);margin-block:0}
+#frame #l2-program :is(#caseproof67,#modules,#portfolio67){border-top:1px solid var(--line111)}
+#frame #l2-program #caseproof67 .filter109,#frame #l2-program #caseproof67 .bar109,#frame #l2-program .more50[hidden]{display:none!important}
+#frame #l2-program .figures111{display:flex;gap:6%;color:var(--ink111);margin:25px 0 34px;align-items:center}
+#frame .figures111 b{font:600 clamp(26px,3vw,42px)/1.3 Georgia,serif;margin-right:6px}
+#frame #modules .tour124{width:100%;max-width:none;margin:0}
+#frame #modules .lead124 h2,#frame #l2-program :is(.folio111,.apply111) h2{font:600 clamp(28px,2.6vw,38px)/1.4 var(--serif);color:var(--ink111);margin:10px 0}
+#frame #modules .end124{padding:18px 0 10px;justify-content:center}
+#frame #modules :is(.full111,.units125),#frame #portfolio67 .ex111,#frame .terms111 details{background:transparent;border:0;border-top:1px solid var(--line111);border-radius:0;margin:0;padding:0}
+#frame #l2-program :is(.full111,.units125,.ex111,.terms111 details)>summary{font:600 16px/1.6 sans-serif;color:var(--ink111);cursor:pointer;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+#frame #l2-program :is(.full111,.units125,.ex111,.terms111 details)>summary:after{content:'＋';color:#884827}
+#frame #l2-program :is(.full111,.units125,.ex111,.terms111 details)[open]>summary:after{content:'−'}
+#frame #l2-program .folio111{margin-bottom:32px}
+#frame .folio111 img{aspect-ratio:1.85;object-position:50% 53%;margin-top:22px}
+#frame #l2-program :is(.folio111,.apply111) dl{margin:0}
+#frame #l2-program :is(.folio111,.apply111) dt{font:600 19px/1.55 var(--serif);padding-top:14px;color:var(--ink111)}
+#frame #l2-program :is(.folio111,.apply111) dd{font-size:16px;line-height:1.75;margin:4px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line111)}
+#frame #l2-program .enrol111{background:#f4f6ef;padding:0}
+#frame .apply111>div>strong{display:block;font:600 36px Georgia,serif;margin:20px 0}
+#frame .terms111 .note111{color:#535f54;font-size:14px;line-height:1.8;margin-top:14px}
+#frame #l2-program :is(#modules,#portfolio67,#enrol,#caseproof67,#course-comparison,#lessons>*){scroll-margin-top:155px}
+@media(max-width:780px){
+#frame #l2-program :is(.head111,.folio111,.apply111){grid-template-columns:100%;gap:24px}
+#frame #l2-program .editorial-index{gap:0;justify-content:space-evenly;font-size:14px;flex-wrap:wrap}
+#frame #l2-program .editorial-index a{font-size:14px;padding:5px 2px}
+#frame #l2-program .head111 img{aspect-ratio:1.65}
+#frame .head111 strong{font-size:14px}
+#frame #l2-program .figures111{justify-content:space-between;gap:6px;text-align:center;font-size:14px}
+#frame .figures111 b{display:block;font-size:clamp(22px,6vw,28px);margin:0}
+#frame #l2-program #caseproof67 .strip109{display:grid;grid-template-columns:1fr;gap:30px;overflow:visible}
+#frame #l2-program #caseproof67 .tile109{width:100%;max-width:none;min-width:0}
+#frame #l2-program .apply111 h2{font-size:25px}
+#frame #l2-program :is(#modules,#portfolio67,#enrol,#caseproof67,#course-comparison,#lessons>*){scroll-margin-top:170px}
+}
+@media(min-width:781px){
+#frame #l2-program #caseproof67 .strip109{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#frame #l2-program #caseproof67 .tile109{width:100%;min-width:0;max-width:none}
+}
+@media(max-width:520px){
+#frame #modules .list124 button b{display:block;text-align:center;font-size:13px!important;white-space:pre-line;line-height:1.35}
+}
+#frame #l2-program #caseproof67 .strip109{grid-auto-flow:row;grid-auto-columns:auto;scroll-snap-type:none}
+
+/* L2 studio, shared rhythm with the materials guide */
+#frame #l2-program .intro{background:white}
+#frame #l2-program :is(.head111,.skills112,#modules,#portfolio67,#caseproof67,.apply111){width:min(1120px,90%);max-width:none;margin-inline:auto;padding-block:48px}
+#frame #l2-program .head111{grid-template-columns:46.5% 46.5%;gap:7%;padding-bottom:32px}
+#frame #l2-program .head111 h1{font-size:clamp(30px,3.15vw,46px);letter-spacing:.035em;margin:12px 0 20px;line-height:1.43;text-wrap:balance}
+#frame #l2-program .head111 h3,#frame .terms111 h3{font:600 clamp(18px,1.52vw,22px)/1.55 var(--serif);color:#875021;margin:10px 0}
+#frame #l2-program .head111 p{color:#4b5a52;font-size:16px;margin-bottom:24px;text-wrap:pretty}
+#frame #l2-program .head111 strong{border-top:1px solid #dcd6c5;padding-top:18px;letter-spacing:.025em}
+#frame #l2-program .head111 .main112{aspect-ratio:1.38;border-radius:4px}
+#frame #l2-program .head111 figcaption{position:static;background:none;color:#675746;font:14px/1.6 var(--serif);padding:9px 0}
+#frame #l2-program .thumb112{display:flex;gap:9px}
+#frame #l2-program .thumb112 button{border:2px solid transparent;border-radius:3px;background:white;padding:2px;width:16%;min-height:0;cursor:pointer}
+#frame #l2-program .thumb112 button[aria-pressed=true]{border-color:#987026}
+#frame #l2-program .thumb112 img{width:100%;aspect-ratio:1.26;border-radius:1px}
+#frame #l2-program :is(.head111,.apply111) .act{background:#236c60;color:white;border-radius:6px;font-size:16px}
+#frame #l2-program .editorial-index{gap:0;border-top:1px solid #dcd6c5;padding:18px 0;width:min(1120px,90%);margin:auto}
+#frame #l2-program .editorial-index a{color:#22685e;font-weight:600;text-decoration:none;font-size:16px;padding:0 3%;white-space:nowrap}
+#frame #l2-program .editorial-index a+a{border-left:1px solid #dcd6c5}
+#frame #l2-program .skills112,#frame #modules .lead124{text-align:center;display:block}
+#frame #l2-program .skills112 small{color:#965528;font:600 13px/1.7 sans-serif;letter-spacing:.09em}
+#frame #l2-program .skills112 h2,#frame #modules .lead124 h2,#frame #caseproof67>h2{font:600 clamp(25px,2.52vw,36px)/1.42 var(--serif);color:#254f3e;margin:8px 0 18px;text-wrap:balance}
+#frame .tri112{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0 12px}
+#frame .tri112 a{display:flex;align-items:center;flex-direction:column;color:#244e40;text-decoration:none;padding:8px 6%;gap:9px}
+#frame .tri112 a+a{border-left:1px solid #dcd6c5}
+#frame .tri112 svg{width:80px;height:80px}
+#frame .tri112 b{font:600 21px/1.5 var(--serif)}
+#frame .tri112 span{font:16px/1.75 sans-serif;max-width:16em;color:#4b5a52;text-wrap:balance}
+#frame .pause112{padding:8px 16px;background:white;border:1px solid #d6dfd6;border-radius:24px;margin:8px 0 22px;cursor:pointer;color:#35543e}
+#frame .who112{border-top:1px solid #dcd6c5;text-align:left}
+#frame .who112 summary{padding:18px 0 0;color:#22685e;font-weight:600;cursor:pointer}
+#frame #l2-program .who112 #course-comparison{width:100%;padding:24px 0 0}
+#frame #l2-program .skills112{padding-bottom:22px}
+#frame #l2-program #modules .list124 button svg{width:60px;height:60px}
+#frame #l2-program #modules .shot124{border-radius:4px}
+#frame #l2-program .folio111 img{aspect-ratio:1.55;border-radius:4px}
+#frame #l2-program .folio111 dt{display:flex;align-items:center;gap:12px}
+#frame #l2-program .folio111 dt svg{width:42px;height:42px}
+#frame #l2-program .folio111 dd{padding-left:54px}
+#frame #l2-program .enrol111{background:#f6f6ef}
+#frame #l2-program .terms111 h3{margin:0 0 15px}
+#frame #l2-program :is(.head111,.apply111) .act:hover{background:#174137}
+@keyframes pulse112{0%,32%,100%{transform:none}6%,24%{transform:translateY(-5px) scale(1.055);color:#935022}}
+@media(prefers-reduced-motion:no-preference){
+#frame .tri112 a>*{animation:pulse112 6s ease-in-out infinite}
+#frame .tri112 a:nth-child(2)>*{animation-delay:2s}
+#frame .tri112 a:nth-child(3)>*{animation-delay:4s}
+#frame .freeze112 .tri112 a>*{animation:none}
+}
+@media(prefers-reduced-motion:reduce){#frame .pause112{display:none}}
+@media(min-width:901px){
+#frame #l2-program #scene124 .screen124{grid-template-columns:46.5% 46.5%;gap:7%}
+#frame #l2-program #scene124 .shot124{order:2;min-height:340px}
+#frame #l2-program .tour124 .control124{left:0;right:53.5%}
+}
+@media(max-width:780px){
+#frame #l2-program :is(.head111,.skills112,#modules,#portfolio67,#caseproof67,.apply111){padding-block:28px;width:90%}
+#frame #l2-program .head111{grid-template-columns:100%;gap:22px}
+#frame #l2-program .head111 figure{order:2}
+#frame #l2-program .head111 .main112{aspect-ratio:1.55}
+#frame #l2-program .head111 h1{margin:6px 0 12px;font-size:clamp(27px,7.8vw,34px)}
+#frame #l2-program .head111 strong{font-size:14px;letter-spacing:0;margin:12px 0;padding-top:13px}
+#frame #l2-program .head111 p{margin:6px 0 14px;font-size:15px}
+#frame #l2-program .head111 .buttons{margin-top:14px;gap:14px}
+#frame #l2-program .head111 .buttons a{font-size:14px}
+#frame #l2-program .editorial-index{flex-wrap:wrap;row-gap:8px}
+#frame #l2-program .editorial-index a{font-size:13px;padding:0 1.4%}
+#frame .tri112{grid-template-columns:1fr;gap:8px}
+#frame .tri112 a{display:grid;grid-template-columns:70px 1fr;text-align:left;gap:3px 10px;padding:12px 0}
+#frame .tri112 a+a{border:0;border-top:1px solid #dcd6c5}
+#frame .tri112 svg{grid-row:1/3;width:64px;height:64px}
+#frame .tri112 b{font-size:19px}
+#frame .tri112 span{font-size:15px;max-width:none;text-wrap:pretty}
+#frame #l2-program #modules .list124 button svg{width:40px;height:40px}
+#frame #l2-program .thumb112 button{width:20%}
+}
+#frame #l2-program .folio111,#frame #l2-program .folio111 :is(h2,p,dl,dt,dd){text-align:left}
+#frame #l2-program .folio111 dt{justify-content:flex-start}
+#frame #l2-program .folio111 dt svg{margin:0;flex:none}
+#frame #l2-program .units125 li{text-align:center;position:relative}
+#frame #l2-program .units125 li:before{position:absolute;left:6px;top:6px;font-size:16px}
+#frame #l2-program .units125 li svg{display:block;margin:0 auto 6px;width:54px;height:54px}
+#frame #l2-program .directions112{margin:10px auto 20px;text-align:center}
+#frame #l2-program .dest112{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#frame #l2-program .way112{display:grid;justify-items:center;gap:6px;font-weight:600}
+#frame #l2-program .way112 svg{width:68px;height:68px}
+@media(max-width:780px){#frame #l2-program .dest112{grid-template-columns:1fr 1fr;font-size:14px}}
+
+#frame #l2-program #caseproof67{padding-block:32px}
+#frame #l2-program #caseproof67 .tile109{min-height:0;border:0;padding:0;background:none}
+#frame #caseproof67 .brief113{border:0;padding:0;width:100%;background:none;text-align:left;cursor:pointer;font:600 17px/1.55 var(--serif);color:#244938}
+#frame #caseproof67 .brief113 img{display:block;width:100%;height:clamp(100px,10vw,150px);object-fit:cover;border-radius:5px}
+#frame #caseproof67 .brief113 small{display:block;color:#91532c;margin:10px 0 3px;font:600 13px/1.5 sans-serif}
+#frame #caseproof67 .brief113:hover span{text-decoration:underline;text-underline-offset:4px}
+#frame #l2-program #portfolio67 .paper113{margin:12px;background:white;padding:clamp(18px,2.4vw,32px);border:1px solid #dcd9c9;box-shadow:7px 7px #f3efdf,8px 8px #dfdac7,0 12px 25px #40310d12;color:#284638}
+#frame #portfolio67 .paper113 header{position:static;display:flex;justify-content:space-between;color:#895126;font:600 13px/1.5 sans-serif;letter-spacing:.04em}
+#frame #portfolio67 .paper113 img{margin:14px 0;width:100%;aspect-ratio:2.55;object-fit:cover;object-position:50% 49%;border-radius:0}
+#frame #portfolio67 .paper113 h3{font:600 clamp(19px,2vw,26px)/1.6 var(--serif);margin:10px 0}
+#frame #portfolio67 .paper113 div{display:grid;grid-template-columns:48px auto;font-size:15px;line-height:1.65;padding:9px 0;border-top:1px solid #e5e3d8}
+#frame #portfolio67 .paper113 b{color:#895126}
+@media(max-width:760px){
+#frame #l2-program #caseproof67 .strip109{grid-template-columns:1fr;gap:12px}
+#frame #caseproof67 .brief113{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:12px;font-size:15px}
+#frame #caseproof67 .brief113 img{height:76px}
+#frame #caseproof67 .brief113 small{margin:0 0 4px}
+#frame #l2-program #portfolio67 .paper113{margin:16px 6px 12px 0}
+}
+#frame #l2-program #caseproof67 .brief113 img{position:static;inset:auto}
+
+#frame #l2-program .roles131{padding-block:44px;scroll-margin-top:132px}
+#frame #l2-program :is(.roles131,.book131) small{font:600 13px/1.6 sans-serif;letter-spacing:.1em;color:#895325}
+#frame #l2-program :is(.roles131,.book131) h2{font:600 clamp(25px,2.35vw,34px)/1.5 var(--serif);margin:8px 0 24px;color:#204837}
+#frame .roles131>div,#frame .tabs131{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#frame .roles131 img,#frame .spread131 img{display:block;width:100%;object-fit:cover;border-radius:6px;aspect-ratio:1.5}
+#frame #l2-program :is(.roles131,.spread131) h3{font:600 19px/1.5 var(--serif);margin:15px 0 7px;color:#234936}
+#frame #l2-program :is(.roles131,.spread131) p{font:400 16px/1.8 sans-serif;color:#454f46;margin:0}
+#frame .tabs131{gap:0}
+#frame .tabs131 button{border:0;border-bottom:2px solid #dadfd6;background:white;border-radius:0;padding:12px 2px;cursor:pointer;color:#546052;font:500 16px/1.6 sans-serif}
+#frame .tabs131 button[aria-pressed=true]{color:#214832;font-weight:700;border-color:#b08339;background:#fbf8ef}
+#frame .spread131{display:grid;grid-template-columns:42% 1fr;align-items:center;background:#fbf8ef;gap:4%;padding:3%}
+#frame #l2-program .spread131 h3{font-size:clamp(20px,2vw,27px);margin:10px 0}
+#frame .spread131 strong{display:block;color:#31563f;font-size:15px;margin-top:18px}
+#frame .order131{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;list-style:none;padding:16px 0;counter-reset:unit}
+#frame .order131 li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding:8px 0;counter-increment:unit}
+#frame .order131 li:before{content:counter(unit,decimal-leading-zero);color:#98642a}
+#frame .order131 svg{width:26px;height:26px}
+#frame .order131 small{margin-left:auto}
+#frame .terms111 .who112,#frame .terms111 .ex111{margin:0}
+@media(max-width:800px){
+#frame .roles131>div,#frame .tabs131{grid-template-columns:1fr 1fr;gap:14px}
+#frame .tabs131{gap:0}
+#frame .spread131,#frame .order131{grid-template-columns:1fr;gap:8px;padding:16px}
+#frame #l2-program .roles131 h3{font-size:17px}
+#frame #l2-program .roles131 p{font-size:14px}
+#frame .roles131 img{aspect-ratio:1.14}
+#frame .tabs131 button{font-size:14px}
+}
+#frame #l2-program .roles131{width:min(1120px,90%);margin:auto}#frame .roles131 .who112{margin-top:18px}#frame #l2-program .roles131 .who112 p{font-size:15px}

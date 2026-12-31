@@ -1,0 +1,77 @@
+main .rail109{--ink:#35573f;--line:#dce3db;margin:22px 0;min-width:0;text-align:left;container-type:inline-size}
+main .rail109 :is(.bar109,.filter109,.pager109,.org109,.foot109){display:flex;align-items:center;gap:16px}
+main .rail109 :is(.bar109,.foot109){justify-content:space-between;flex-wrap:wrap}
+main .rail109 .bar109{border-bottom:1px solid var(--line);margin-bottom:18px}
+main .rail109 button,#zoom109 button{line-height:1.5;font-family:inherit;font-size:15px;font-weight:600;border:none;cursor:pointer;padding:0;color:#35573f;background:white;border-radius:0;min-height:0;box-shadow:none}
+main .rail109 .filter109 button{padding:13px 0;border-bottom:3px solid transparent}
+main .rail109 .filter109 button:is(:hover,[aria-pressed=true]){border-bottom-color:#b98b36;color:#895120}
+main .rail109 .pager109{gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+main .rail109 .pager109 button,#zoom109 button{border:1px solid #93a899;border-radius:50%;width:40px;height:40px;font-size:23px;line-height:1}
+main .rail109 button:disabled{opacity:.4;cursor:default}
+main .rail109 .strip109{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#658674 #e8ece8;padding-bottom:16px}
+main .rail109 .tile109{display:flex;flex-direction:column;scroll-snap-align:start;min-width:0;padding:0;margin:0;border:0;background:white}
+main .rail109 .img109{position:relative;width:100%;aspect-ratio:1.83;overflow:hidden;border-radius:10px;display:block}
+main .rail109 .pic109{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+main .rail109 .farglory{transform:scale(1.105);transform-origin:10% 65%}
+main .rail109 .img109 :is(span,small){position:absolute;bottom:9px;background:#fffffff2;border-radius:6px;left:9px;font:13px/22px sans-serif;padding:2px 7px}
+main .rail109 .img109 span{left:auto;right:9px;border-radius:50%;font:19px/30px sans-serif;width:30px;padding:0}
+main .rail109 .org109{height:40px;margin:9px 0 4px;font-weight:bold;font-size:14px;gap:10px}
+main .rail109 .org109 img{width:76px;height:34px;object-fit:contain;border-right:1px solid var(--line);padding-right:10px}
+main .rail109 .tile109 h3{font-size:21px;line-height:1.5;margin:0}
+main .rail109 .tile109 p{margin:6px 0 18px;font-size:15px;line-height:1.75}
+main .rail109 .foot109{margin-top:auto;color:#35573f}
+main .rail109 .foot109 small{padding:3px 9px;background:#eff4ee;font-size:14px}
+main .rail109 .foot109 button,#zoom109 a{background:#3d5a3e;color:white;border-radius:6px;padding:9px 14px;text-decoration:none;display:inline-block}
+main .rail109 button:focus-visible{outline:3px solid #c49a3c;outline-offset:-3px}
+#zoom109{width:min(92vw,690px);max-height:90dvh;overflow:auto;border:0;border-radius:14px;padding:0;margin:auto;background:white;color:#2e4436;overscroll-behavior:contain}
+#zoom109::backdrop{background:#132c24aa}
+#zoom109 button{position:absolute;right:12px;top:12px}
+#zoom109 img{width:100%;height:auto;max-height:44vh;object-fit:contain;background:#fbf9f3}
+#zoom109 div{padding:20px 6% 28px}
+#zoom109 h2{font-size:24px;margin:4px 0}
+#zoom109 p{font-size:16px;line-height:1.8;margin:4px 0 16px}
+#zoom109 strong{color:#86521d}
+@container(max-width:830px){main .rail109 .strip109{grid-auto-columns:calc((100% - 20px)/2)}}
+@container(max-width:630px){
+main .rail109 .bar109{gap:9px;border:0}
+main .rail109 .filter109{width:100%;justify-content:space-between;gap:2px;border-bottom:1px solid var(--line)}
+main .rail109 .filter109 button{font-size:clamp(12px,4cqw,15px)}
+main .rail109 .pager109{margin-left:auto}
+main .rail109 .strip109{grid-auto-columns:100%}}
+#frame #home #application-fields>.rail109{display:block;grid-column:1/-1;width:100%}#frame #caseproof67 h2{text-wrap:balance}
+/* Keep the original group intact. The card trims the ceiling and side furniture. */
+main .rail109 .img109 .pic109.ase{transform:scale(1.19);transform-origin:59% 99%}
+main .rail109 .img109:has(.ase) span{top:8px;bottom:auto}
+#zoom109.family112 img.ase{display:block;max-height:none;aspect-ratio:2.22;object-fit:cover;object-position:center 95%!important}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes trace112{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes lift112{from{opacity:.55;translate:0 7px}to{opacity:1;translate:0 0}}
+ @keyframes stem112{from{stroke-dashoffset:var(--len112)}to{stroke-dashoffset:0}}
+ #home .steps85.reveal112 button:not(:last-child):after{animation:trace112 .38s ease-out var(--lag112) both;transform-origin:left}
+ #home .steps85.reveal112 button i,#home .scenes85.reveal112 article svg{animation:lift112 .45s ease-out var(--lag112) both}
+ #home .scenes85.reveal112 article svg path[style*="--len112"]{stroke-dasharray:var(--len112);animation:stem112 .85s ease-out var(--lag112) both}
+ #home #sample85>div:not([hidden]),.rail109 .tile109,#zoom109[open]{animation:lift112 .32s ease-out}
+ main .rail109 .img109 span{transition:rotate .25s,background-color .25s}
+ main .rail109 .img109:is(:hover,:focus-visible) span{rotate:90deg;background-color:#ffedb9}
+ @container(max-width:800px){
+ #home .steps85.reveal112 button:not(:last-child):after{animation-name:vertical112;transform-origin:top}
+ }
+ @keyframes vertical112{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
+main .rail109 .foot109:has(.film122){gap:6px}
+main .rail109 .film122,#zoom109 .film122{font:600 14px/1.6 var(--sans,sans-serif);color:#78511d;background:none;padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+#zoom109 .film122{display:block;width:fit-content;margin:0 0 12px;font-size:16px}
+#zoom109 .lessons122{margin:0;padding:0;list-style:none}
+#zoom109 .lessons122 li{border-top:1px solid #e4e9df;padding:9px 0;line-height:1.65}
+#zoom109 .lessons122 b{display:block;color:#34573e}
+
+main .rail109 .practice123{margin-top:auto;padding:0 0 10px;font-size:14px;color:#855523;font-weight:600}
+main .rail109 .practice123+.foot109{margin-top:0;border-top:1px solid #e0e7dc;padding-top:10px}
+main .rail109 .tile109 h3{text-wrap:balance}
+#zoom109 .dome123{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;margin:0 0 20px}
+#zoom109 .dome123 img{display:block;aspect-ratio:1.55;object-fit:cover;border-radius:8px}
+#zoom109 .links123{display:flex;gap:4px 20px;flex-wrap:wrap;position:static;margin:0 0 12px}
+#zoom109 .links123 a{margin:0}
+#zoom109 .learn123{padding:18px;border-radius:10px;background:#f5f7f0}
+#zoom109 .learn123 p{margin-top:8px}
+#zoom109 .x109{z-index:2}

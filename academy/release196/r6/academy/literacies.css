@@ -1,0 +1,9 @@
+#frame #l1-intro #literacies{display:grid;grid-template-columns:44% 49%;gap:24px 7%;align-items:center;color:#234c3b;padding-block:clamp(38px,5vw,68px);border-top:1px solid #dadfd5;scroll-margin-top:95px;text-align:left}
+#frame #literacies h2{font:600 clamp(26px,2.65vw,37px)/1.45 var(--serif);margin:10px 0 22px;color:#234c3b}
+#frame #literacies h3{font:600 21px/1.5 var(--serif);color:#224730;margin:6px 0}
+#frame #literacies p{font:400 16px/1.85 sans-serif;color:#394c42;margin:7px 0;text-wrap:pretty}
+#frame #literacies small{font:600 14px/1.6 sans-serif;color:#8f502c;letter-spacing:.06em}
+#frame #literacyCard{border-left:2px solid #bd994c;padding:10px 18px;margin-top:22px;background:#fbf9f3;min-height:180px}
+#frame #literacyPlay{color:#34573e;font:600 14px/1.4 sans-serif;border:0;background:none;cursor:pointer;padding:10px 0;min-height:44px}
+#frame #literacies .dial145 button{font-size:clamp(12px,4.35cqw,19px)}
+@media(max-width:800px){#frame #l1-intro #literacies{grid-template-columns:100%;gap:8px}#literacies .copy193{display:contents}#frame #literacies h2{margin:4px 0}#frame #literacyCard{order:2;margin:0}#frame #literacyPlay{order:3;justify-self:center}}

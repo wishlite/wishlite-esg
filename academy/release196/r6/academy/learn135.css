@@ -1,0 +1,20 @@
+#frame #works .artwork .d75-resultline{border-top:1px solid #dce2d9;padding:18px 0 0;margin:20px 0 0;font-size:17px;line-height:1.85;color:#243f31}
+#frame #works .artwork .d75-resultline b{display:block;font-size:15px;color:#8c552b;margin-bottom:5px}
+#frame #l2-program #skills112 #course-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;padding:0;margin:0;width:100%;scroll-margin-top:160px}
+#frame #skills112 article{border-top:1px solid #d5dacf;padding:23px 0}
+#frame #l2-program #skills112 article h3{margin:7px 0;font-size:22px}
+#frame #skills112 article p{max-width:29em;text-wrap:pretty}
+#frame #l2-program #modules #scene124 .shot124{align-self:center;justify-self:center;width:88%;height:clamp(162px,39cqw,215px);min-height:0}
+#frame #l2-program #modules #scene124 .copy124 p{line-height:1.85;text-wrap:pretty;max-width:31em}
+#frame #l2-program #modules .out124 b{white-space:nowrap}
+@media(min-width:901px){
+#frame #l2-program #modules #scene124 .screen124{grid-template-columns:54% 39%;gap:7%;min-height:300px}
+#frame #l2-program #modules #scene124 .shot124{width:96%;height:auto;aspect-ratio:1.55}
+#frame #l2-program #modules .tour124 .control124{right:46%}
+}
+@media(max-width:700px){
+#frame #l2-program #skills112 #course-comparison{grid-template-columns:1fr}
+#frame #skills112 article{padding:17px 0}
+#frame #l2-program #skills112 article p{font-size:16px}
+}
+#frame #works .artwork .plate img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}

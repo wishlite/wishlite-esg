@@ -1,0 +1,67 @@
+#frame #home #academy-intro .a77-courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,38px)}
+#frame #home #academy-intro .a77-courses .a77-course{display:flex;flex-direction:column;border:0;padding:0;min-width:0;text-align:left}
+#frame #home #academy-intro .a77-courses .a77-cover{display:block;width:100%;height:auto;aspect-ratio:1.52;overflow:hidden;border-radius:12px;background:#fff;margin:0;padding:0}
+#frame #home #academy-intro .a77-courses img.art88{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;padding:0;border-radius:0}
+#frame #home #academy-intro .a77-course:nth-child(2) img.art88{object-fit:contain}
+#frame #home #academy-intro .a77-courses .a77-cardbody{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding-top:18px}
+#frame #home #academy-intro .a77-cardbody h3{font-size:clamp(20px,1.65vw,25px);margin:6px 0 8px;line-height:1.5;text-wrap:balance}
+#frame #home #academy-intro .a77-cardbody a{margin:auto 0 0;text-align:left}
+#frame #home #academy-intro .a77-cardbody small{color:#864c26}
+#frame .real107,#frame .brief107,#frame .quote107{aspect-ratio:1.65;width:100%;display:flex;justify-content:center;align-items:center;flex-direction:column;border-radius:12px;overflow:hidden;background:#f5f7f2}
+#frame .real107{background:white}
+#frame .real107 img{height:100%;max-width:100%;object-fit:contain}
+#frame .brief107,#frame .quote107{color:#365640;font:600 clamp(19px,2vw,27px)/1.7 "Noto Serif TC",serif;padding:7%;text-align:center;text-wrap:balance;box-sizing:border-box}
+#frame .brief107 span,#frame .quote107 small{font:600 14px/2 sans-serif;color:#895225;margin:9px 0}
+#frame #live .hero88 img.art88{width:100%;height:auto;object-fit:cover!important;border-radius:12px}
+#frame .open107{padding-block:42px;scroll-margin-top:110px}
+#frame .trip107{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:28px 0 55px}
+#frame .trip107 img{width:100%;aspect-ratio:1.28;object-fit:cover;border-radius:10px}
+#frame .trip107 article:last-child img{object-fit:contain}
+#frame .trip107 h3,#frame .pair107 h4{font-size:1.22rem;color:#3d5a3e;margin:16px 0 5px}
+#frame .trip107 p,#frame .pair107 p{margin:6px 0 12px;font-size:16px;line-height:1.85}
+#frame .call107{border-top:1px solid #dce4dc;padding:40px 0;text-align:center}
+#frame .call107 p{max-width:590px;margin:10px auto 18px}
+#frame #modules :is(.field107,.finish107,.map107){padding:48px 0;display:block;background:white;scroll-margin-top:105px;border-top:1px solid #dce4dc;text-align:left}
+#frame #modules :is(.field107,.finish107,.map107) h3{font:600 clamp(1.55rem,2.4vw,2rem)/1.55 "Noto Serif TC",serif;color:#365641;margin:14px 0;text-wrap:balance}
+#frame #modules :is(.field107,.finish107,.map107) p{max-width:760px;line-height:1.9;font-size:16px}
+#frame .families107,#frame .pair107,#frame #modules .finish107{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+#frame .families107>div{padding-top:13px;border-top:2px solid #c49a3c}
+#frame .families107{margin-top:22px}
+#frame .families107 b{display:block;color:#365641;font-size:19px;margin-bottom:10px}
+#frame .families107 span{display:inline-block;font-size:16px;margin:3px 16px 3px 0}
+#frame #modules .map107 small,#frame .proof107 small{font:bold 15px/1.7 sans-serif;color:#864c26}
+#frame .field107 figure{margin:24px 0 6px}
+#frame .field107 figure img{display:block;border-radius:12px;object-fit:cover;object-position:center 55%;aspect-ratio:2.45;width:100%}
+#frame .field107 figcaption{font-size:14px;color:#59685d;margin:9px 0 16px}
+#frame #modules .finish107{align-items:center}
+#frame .proof107{padding:26px 30px;background:#fbf9f3;border-top:2px solid #c49a3c}
+#frame .proof107 div{font-size:14px;color:#895225;padding:14px 0;line-height:1.7;border-bottom:1px solid #dedfd6}
+#frame .proof107 b{display:block;color:#365641;font-size:18px}
+#frame .proof107 button{margin-top:12px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+#frame .proof107.playing div{animation:rev107 .65s ease-out both}
+#frame .proof107.playing div:nth-of-type(2){animation-delay:1.6s}
+#frame .proof107.playing div:nth-of-type(3){animation-delay:3.3s}
+@keyframes rev107{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#frame .proof107 button{display:none}}
+@media(max-width:760px){
+#frame #home #academy-intro .a77-courses,#frame .trip107,#frame .pair107,#frame .families107,#frame #modules .finish107{grid-template-columns:1fr;gap:19px}
+#frame #home #academy-intro .a77-courses .a77-course{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #dde3db}
+#frame #home #academy-intro .a77-courses .a77-cardbody{padding:0}
+#frame #home #academy-intro .a77-courses .a77-cover{aspect-ratio:.84}
+#frame #home #academy-intro .a77-cardbody h3{font-size:19px}
+#frame #home #academy-intro .a77-cardbody small{font-size:13px}
+#frame #books .compare98 article{display:flex;flex-direction:column}
+#frame #books .compare98{grid-template-columns:1fr;gap:28px}
+#frame .field107 figure img{aspect-ratio:1.46}
+#frame .proof107{padding:18px}
+#frame #modules :is(.field107,.finish107,.map107){padding:28px 0}
+}
+#frame #books .compare98 article{display:flex;flex-direction:column;align-items:stretch;gap:15px}
+#frame #books .compare98 article>div:first-child{height:clamp(210px,21vw,288px);width:100%;aspect-ratio:auto}
+#frame #books .compare98 article>div+div{width:100%}
+#frame #books .compare98 article h3{margin:6px 0 8px}
+#frame #home #academy-intro .a77-courses .a77-course:nth-child(2) img.art88{object-fit:cover!important;object-position:50% 45%}
+#frame #home #academy-intro .a77-courses .a77-cardbody a.act{align-self:flex-start}
+@media(max-width:760px){#frame #books .compare98 article>div:first-child{height:190px}#frame #books .compare98 article{gap:8px}}

@@ -1,0 +1,57 @@
+#frame #learning-paths{scroll-margin-top:130px}
+#frame #home .credit93{text-align:center;font-size:15px;margin:14px auto 0;color:#3D5A3E}
+#frame #home .shell93,#frame #home .ask93{display:flex;align-items:center;justify-content:center;gap:5%;padding-block:26px;border-block:1px solid #e6e9e0}
+#frame .shell93 img,#frame .ask93 img{width:28%;height:175px;object-fit:contain;border-radius:14px}
+#frame #home .shell93 h2,#frame #home .ask93 h2{font-size:clamp(22px,2vw,30px);margin:0}
+#frame #home .shell93 p,#frame #home .ask93 p{margin:12px 0;line-height:1.85}
+#frame #home .dirs85,#frame #home .path85,#frame #home #books,#frame #home #faq{padding-block:34px}
+#frame #home .pair93{display:grid;grid-template-columns:1fr 1fr;gap:5%;text-align:center}
+#frame #home .pair93 article{display:flex;flex-direction:column;align-items:center;min-width:0}
+#frame #home .pair93 article>h3{width:100%;border-top:1px solid #c49a3c;padding:18px 0 10px;margin:0;font:600 21px "Noto Serif TC",serif;color:#3d5a3e}
+#frame #home .pair93 article>a{margin-top:auto}
+#frame #books .reader81,#frame #books .idea93{display:block;background:white;box-shadow:none;border:none;max-width:420px;margin:0 auto 12px}
+#frame #books .reader81 figure,#frame #books .page81,#frame #books .idea93>div{margin:0;padding:0;background:white;border:none;text-align:center}
+#frame #books .reader81 img,#frame #books .idea93 img{display:block;height:190px;width:100%;object-fit:contain;margin:auto;border-radius:8px}
+#frame #books .reader81 figcaption{display:none}
+#frame #books .page81 small,#frame #books .idea93 small{display:block;margin:10px 0 4px;font-size:14px;color:#8c481f}
+#frame #books .page81 h3,#frame #books .idea93 h4{font:600 21px/1.5 "Noto Serif TC",serif;margin:0;color:#3d5a3e}
+#frame #books .pair93 p{font-size:16px;line-height:1.75;margin:6px 0}
+#frame #books .actions81{display:none}
+#frame #home #application-fields{padding-block:18px 0}
+#frame #home #real-world-impact{padding-block:24px;background:#fff}
+#frame #home #real-world-impact>.split{padding-block:12px}
+#frame #home .team93{padding:14px 0;border-block:1px solid #dfe4db}
+#frame .team93>summary{cursor:pointer;text-align:center;color:#3d5a3e;font-weight:600;padding:10px}
+#frame .team93 .wrap{padding-block:18px}
+#frame #home #faq details{padding-block:5px}
+#popup #goal93{width:100%}
+#popup #goal93+*{font-size:15px}
+@media(max-width:760px){
+#frame #home .pair93{grid-template-columns:1fr;gap:24px}
+#frame #home .shell93,#frame #home .ask93{flex-direction:column;text-align:center;gap:10px}
+#frame .shell93 img,#frame .ask93 img{width:65%;height:135px}
+#frame #books .reader81 img,#frame #books .idea93 img{height:155px}
+#frame #home .credit93{text-align:left}
+}
+#frame #home #application-fields{display:block;width:min(1040px,92%);margin:auto}
+#frame #home #application-fields .case-grid67{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#frame #home #application-fields article{display:block;min-width:0;height:auto}
+#frame #home #application-fields article img{display:block;width:100%;height:165px;object-fit:cover}
+#frame #home #application-fields article>div{padding:14px}
+#frame #home #application-fields article p{margin:5px 0}
+#frame #home #learning-paths{height:0;padding:0;margin:0;min-height:0;border:none}
+#frame #home #academy-intro{padding-block:30px}
+#frame #home .a77-sectionhead{margin-bottom:18px}
+#frame #home #faq{padding-block:22px}
+#frame #home #faq details summary{padding-block:14px}
+#frame #home #specializations74{padding-block:20px}
+#frame #home #books .pair93 article{padding:0}
+#frame #home #books .reader81 img,#frame #home #books .idea93 img{height:165px}
+@media(max-width:760px){
+#frame #home #application-fields .case-grid67{grid-template-columns:1fr;gap:14px}
+#frame #home #application-fields article{display:grid;grid-template-columns:36% 1fr}
+#frame #home #application-fields article img{height:100%}
+}
+#frame #home #application-fields .case-grid67 article{grid-column:auto!important;grid-row:auto!important}
+#frame #home #application-fields .case-grid67 article h3{font-size:20px;margin:5px 0;line-height:1.5}
+#frame #home #application-fields .case-grid67 article p{line-height:1.6;font-size:16px}
