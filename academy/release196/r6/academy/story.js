@@ -17,9 +17,9 @@ note.querySelector('button').onclick=async()=>{const t=note.querySelector('texta
 
 ;(()=>{
 const rows=[
-['release196/assets/origin-oyster.webp','release196/r6/academy/ladybug.webp','牡蠣殼粉','多肉小盆','餐桌上的牡蠣殼，變成窗邊的小盆','我們把牡蠣殼磨成粉，加入盆器材料，再配上蜂蠟做的多肉，最後添一隻小瓢蟲。'],
-['release196/assets/origin-coffee.webp','release196/assets/showcase/coffee-atelier-138.webp','咖啡渣','咖啡渣香牌','一杯咖啡，另一份祝福','每天早上熟悉的深褐色，換成一枚祝福香牌。你想把它送給誰？'],
-['release196/assets/origin-oyster.webp','release196/assets/showcase/oyster.webp','牡蠣殼','海洋風擴香石','讓海邊的記憶住進家裡','餐桌上的牡蠣殼，成了床頭的擴香石。你手邊哪件舊物，也值得換個地方繼續陪你？']]
+['release196/assets/origin-oyster.webp','release196/r6/academy/ladybug.webp','牡蠣殼與殼粉','多肉小盆','從一片殼，到一只小盆','我們把牡蠣殼磨成粉，加入盆器材料，再配上蜂蠟做的多肉，最後添一隻小瓢蟲。'],
+['release196/r6/academy/ladybug.webp','release196/assets/showcase/oyster.webp','多肉小盆','海洋風擴香石','同一份殼粉，兩種設計','做小盆時，我們留出放多肉的凹槽。做擴香石時，則留一片平面，方便滴上精油。'],
+['release196/assets/origin-oyster.webp','release196/assets/showcase/oyster.webp','牡蠣殼與殼粉','海洋風擴香石','把擴香石掛進衣櫃','在擴香石上滴一兩滴喜歡的精油，等表面乾了再掛進衣櫃。每天挑衣服時，就能聞到熟悉的香氣。']]
 const root=document.querySelector('#gains'),fig=root.querySelector('figure'),zoom=fig.querySelector('button'),tabs=root.querySelectorAll('.steps60 button')
 function expand(on){fig.classList.toggle('zoomR2',on);zoom.setAttribute('aria-pressed',String(on));zoom.textContent=on?'回到原貌對照 ↩':'放大看成品 ＋'}
 zoom.onclick=()=>expand(!fig.classList.contains('zoomR2'))

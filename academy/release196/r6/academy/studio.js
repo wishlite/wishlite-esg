@@ -2,8 +2,8 @@
 const $=s=>document.querySelector('#studio '+s),seen=new Set();
 const cards=[
 ['release196/r6/academy/shellpot.webp','多肉小盆','這株多肉，為什麼不用澆水？','葉片是用蜂蠟做的','一片片飽滿的葉子是用蜂蠟做的。再往下看，托住它的小盆裡還藏著牡蠣殼粉。','韻手作・牡蠣殼盆器與蜂蠟多肉'],
-['release196/assets/paint119.webp','海岸肌理畫','畫裡的沙灘，為什麼有顆粒感？','沙灘裡有咖啡渣','海岸線上的褐色顆粒，原來是早晨那杯咖啡留下的。','台電・親子海洋教育'],
-['release196/r6/academy/turtles-detail.webp','小海龜吊飾','龜殼的花紋，怎麼配色？','從瓶蓋原有的顏色開始','瓶蓋原有的顏色，讓每隻小海龜都有自己的花紋。','日月光・企業親子活動']];
+['release196/assets/paint119.webp','海岸肌理畫','畫裡的沙灘，用的是什麼？','沙灘裡有咖啡渣','海岸線上的褐色顆粒，原來是早晨那杯咖啡留下的。','韻手作・咖啡渣創作'],
+['release196/r6/academy/turtles-upright.webp','小海龜吊飾','龜殼的顏色，從哪裡來？','來自回收瓶蓋','瓶蓋原有的顏色，讓每隻小海龜都有自己的花紋。','韻手作・回收塑膠創作']];
 cards.forEach(([src,name,q,title,desc,credit],i)=>{
 let b=document.createElement('button');b.className='wlxflip';b.setAttribute('aria-pressed','false');
 b.innerHTML='<span class="wlxturn"><span class="wlxface wlxfront"><img src="'+src+'" alt="'+name+'" loading="lazy"><span class="wlxcaption"><small>0'+(i+1)+'　'+name+'</small><strong>'+q+'</strong><span>翻面看答案　↻</span></span></span><span class="wlxface wlxback" aria-hidden="true"><small>0'+(i+1)+'　'+name+'</small><strong>'+title+'</strong><span>'+desc+'</span><small>'+credit+'</small><span>回看作品　↺</span></span></span>';
