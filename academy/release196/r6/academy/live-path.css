@@ -1,0 +1,28 @@
+#frame:has(#live:not([hidden])) header nav.academyNav67 a.student162{background:#214939!important;color:#fff!important;padding:9px 14px!important;border-radius:6px}
+#live .warm217{background:#faf8ef}
+#live .pair217,#live .date217{display:grid;align-items:center;grid-template-columns:46% 48%;gap:6%}
+#live :is(.pair217,.practice217,.date217){padding-block:clamp(38px,5cqw,72px)}
+#live .pair217 img{width:100%;aspect-ratio:1.52;object-fit:cover;border-radius:12px}
+#frame #live :is(.pair217,.practice217,.date217) h2{font:700 clamp(25px,3cqw,36px)/1.45 var(--serif);color:#214939;margin:14px 0}
+#frame #live :is(.pair217,.practice217,.date217) p,#live .practice217 li{line-height:1.85;font-size:17px;margin:10px 0}
+#live .practice217 ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;list-style:none;padding:0;counter-reset:item}
+#live .practice217 li{border-top:1px solid #c1cbb9;padding-top:15px;counter-increment:item}
+#live .practice217 b{display:block;color:#214939;font-size:19px}
+#live .practice217 b:before{content:"0"counter(item)"　";color:#945428;font-size:15px}
+#live .practice217 summary{cursor:pointer;color:#945428;font-weight:700;padding-block:13px}
+#live .practice217 label,#live .practice217 textarea{display:block;width:100%;font:inherit;margin:10px 0}
+#live .practice217 textarea{padding:14px;border:1px solid #8e9f8b;border-radius:6px}
+#live .date217{grid-template-columns:1fr auto;scroll-margin-top:118px;border-bottom:1px solid #d8decf}
+#frame #live .go90{padding:12px 21px;color:white;font-weight:700}
+@media(max-width:780px){#live .pair217,#live .practice217 ol,#live .date217{grid-template-columns:1fr;gap:14px}#frame #live .date217 .go90{margin-top:0}#live .date217{scroll-margin-top:155px}}
+#liveMenu217{display:none!important}
+@media(max-width:760px){
+#frame:has(#live:not([hidden])) header .academyNav67{display:flex!important;width:auto!important;gap:10px!important;align-items:center!important}
+#frame:has(#live:not([hidden])) header .academyNav67 a:not(.student162){display:none!important}
+#frame:has(#live:not([hidden])) header #liveMenu217{display:inline-flex!important;align-items:center;min-height:40px;background:white;color:#214939;border:0;font-weight:600}
+#frame:has(#live:not([hidden])) header .academyNav67:has([aria-expanded=true]){display:grid!important;width:100%!important;grid-template-columns:1fr 1fr!important;gap:4px!important}
+#frame:has(#live:not([hidden])) header nav.academyNav67:has([aria-expanded=true]) a:not(.student162){display:flex!important;align-items:center;justify-content:center;min-height:40px}
+#frame:has(#live:not([hidden])) header .academyNav67 #liveMenu217{order:-2}
+#frame:has(#live:not([hidden])) header .academyNav67 .student162{order:-1}
+#live .date217{scroll-margin-top:120px}
+}

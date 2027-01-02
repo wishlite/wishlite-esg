@@ -1,0 +1,74 @@
+#frame .pickWL{color:#28483b;line-height:1.75;margin-top:18px}
+.pickWL .pathsWL{text-align:center;background:#faf8f1;padding:16px;line-height:2}
+#frame .pickWL :is(a,button){color:#88461d;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.pickWL details{border-block:1px solid #d7dfd4;margin:24px 0 42px}
+.pickWL summary{padding:18px 4px;font-size:20px;cursor:pointer;font-weight:600}
+.pickWL summary span{font-size:15px;font-weight:400;margin-left:1em}
+.pickWL .gridWL,.pickWL .earthWL{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pickWL .earthWL{grid-template-columns:42% 1fr;align-items:center;gap:5%}
+#frame .pickWL figure{margin:0}
+#frame .pickWL img{width:100%;height:auto;display:block;border-radius:14px}
+.pickWL figcaption{font-size:14px;margin-top:8px}
+#frame .pickWL h2{font-size:clamp(23px,3vw,32px);margin:6px 0 18px;line-height:1.4}
+#frame .pickWL h3{font-size:19px;margin:14px 0 3px}
+#frame .pickWL p{margin:0 0 14px;line-height:1.75;font-size:16px}
+.pickWL :is(small,b){color:#88461d;font-size:15px}
+#frame .pickWL footer{border-top:1px solid #d7dfd4;margin:28px 0 0;display:flex;justify-content:space-between;flex-wrap:wrap;background:white;padding:16px 0;gap:14px}
+#books :focus-visible{outline:3px solid #945428;outline-offset:3px}
+@media(max-width:760px){.pickWL .gridWL,.pickWL .earthWL{grid-template-columns:1fr;gap:16px}.pickWL summary span{display:block;margin-left:1.5em}.pickWL .pathsWL{text-align:left}.pickWL .pathsWL div{margin-top:12px}}
+.bloomWL{display:grid;grid-template-columns:43% 1fr;gap:6%;align-items:center;max-width:990px;margin:auto}
+.orbWL{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto}
+.petalsWL{width:100%;height:100%}
+.petalsWL path{fill:#edf2e9;cursor:pointer;transition:fill .35s}
+.petalsWL path:nth-of-type(2){fill:#faf0da}
+.petalsWL path.active{fill:#33573e}
+.arcWL{transform-origin:center;pointer-events:none;transition:transform .6s}
+#frame .orbWL button,.hubWL{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;display:grid;justify-items:center;align-content:center;line-height:1.4;font-size:clamp(16px,2vw,21px);font-weight:600;color:#254735;padding:0;font-family:inherit}
+#frame .orbWL button[aria-pressed=true]{color:#fff}
+#frame .orbWL button svg{width:clamp(44px,5vw,62px);fill:none;stroke:currentColor;stroke-width:2.3}
+.orbWL small{font:500 clamp(12px,1.2vw,14px)/1.5 sans-serif;white-space:nowrap}
+.pick0{left:50%;top:21%}.pick1{left:75%;top:65%}.pick2{left:25%;top:65%}
+.hubWL{left:50%;top:50%;background:white;border-radius:50%;width:23%;height:23%;font-size:clamp(12px,1.4vw,16px);box-shadow:0 4px 18px #26392c1c}
+#storyWL figure{position:relative;margin:0 0 18px}
+#storyWL img{width:100%;aspect-ratio:2.45;object-fit:cover;object-position:center 54%;border-radius:14px;display:block}
+#storyWL figcaption{position:absolute;bottom:9px;left:10px;background:#ffffffed;padding:3px 8px;font-size:13px;color:#244632}
+#storyWL b,#storyWL a{font-size:16px;color:#89491e}
+#frame #storyWL h3{font-size:clamp(22px,2.3vw,29px);margin:8px 0;line-height:1.45}
+#frame #storyWL p{line-height:1.75;margin:6px 0 13px}
+.storyPart{min-height:225px}
+@media(max-width:820px){.bloomWL{grid-template-columns:1fr;gap:16px}.orbWL{max-width:340px}#storyWL img{aspect-ratio:3.1}.storyPart{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.petalsWL *{transition:none!important}}
+#frame .orbWL button small{color:inherit}#frame .orbWL button{cursor:pointer} #storyWL [hidden]{display:none!important}
+#storyWL .storyPart[hidden]{display:none!important}
+#storyWL .storyPart{animation:revealWL .32s ease-out}
+@keyframes revealWL{from{opacity:.45;transform:translateY(4px)}}
+#storyWL img{aspect-ratio:2.08}
+#storyWL .storyPart:first-child img{object-position:50% 61%}
+#storyWL .storyPart:last-child img{object-position:50% 43%}
+#frame #storyWL .abilityWL{border-left:2px solid #d39836;padding-left:12px;font-weight:600;color:#33573e}
+#frame #storyWL a{display:inline-flex;align-items:center;min-height:42px;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:820px){
+#frame .start124 .head85{margin-bottom:10px}
+#frame .start124 .head85 p{margin:4px 0;font-size:15px}
+.bloomWL{gap:8px}
+.bloomWL>div:first-child{position:relative}
+.orbWL{width:min(75vw,31svh,275px);min-width:230px}
+#frame .orbWL button{font-size:15px}
+#frame .orbWL button svg{width:37px}
+.hubWL{font-size:11px}
+.hubWL svg{height:18px}
+.bloomWL .note124{margin:0;position:absolute;bottom:0;right:0}
+#frame .bloomWL .note124 button{padding:5px 6px;font-size:12px;min-height:34px;background:white}
+#storyWL .storyPart{min-height:0}
+#storyWL figure{margin:0 0 8px}
+#storyWL img{aspect-ratio:2.5}
+#frame #storyWL h3{font-size:21px;margin:4px 0}
+#frame #storyWL p{font-size:15px;line-height:1.6;margin:4px 0}
+#storyWL b{font-size:14px}
+#storyWL figcaption{font-size:12px;bottom:6px;left:6px}
+}
+@media(prefers-reduced-motion:reduce){#storyWL .storyPart{animation:none}}
+#storyWL .storyPart:last-child img{object-position:50% 33%}
+@media(max-width:820px){.orbWL .pick1{left:73%}.orbWL .pick2{left:27%}#frame .orbWL button small{font-size:11px}.orbWL .pick0{top:23%}#frame #storyWL b{font-size:clamp(13px,3.65vw,15px)}}
+#storyWL .storyPart:nth-child(2) img{object-position:center 88%}#storyWL .storyPart:nth-child(2) figcaption{left:auto;right:8px}#storyWL .storyPart:last-child img{object-position:50% 39%}
+#storyWL .storyPart:first-child img{object-fit:contain;object-position:center;aspect-ratio:1.65;background:#fff;max-height:330px} @media(max-width:820px){#storyWL .storyPart:first-child img{aspect-ratio:1.5;max-height:235px}}

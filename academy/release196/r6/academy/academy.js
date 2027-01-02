@@ -39,12 +39,12 @@ function guide(k,stay=false){
 }
 const edits=new Map()
 function ask(topic){
- const drafts={'折抵':'您好，我是舊生，想了解已修課程的折抵資格及計算方式。','牡蠣殼迷你課':'您好，我想了解牡蠣殼迷你課和材料包。','牡蠣殼五堂專修':'您好，我想了解牡蠣殼五堂專修的課程與材料。','方向':'您好，我想了解永續行動學院，想請團隊協助選課。','直播':'您好，我想詢問免費線上公開課的日期和參加方式。',L1:'您好，我想了解 L1 材料通識班。想確認課程內容與材料包寄送方式。',L2:'您好，我想了解下一梯 L2 永續行動設計師培訓。請問直接報讀的條件、兩天實體課的日期與地點、名額和學費？'}
+ const drafts={'種子地球迷你課':'您好，我想了解種子地球迷你課的開課安排、費用和材料包內容。','折抵':'您好，我是舊生，想了解已修課程的折抵資格及計算方式。','牡蠣殼五堂專修':'您好，我想了解牡蠣殼五堂專修的課程與材料。','方向':'您好，我想了解永續行動學院，想請團隊協助選課。','直播':'您好，我想詢問免費線上公開課的日期和參加方式。',L1:'您好，我想了解 L1 材料通識班。想確認學費、觀看期限及材料包寄送方式。',L2:'您好，我想了解下一梯 L2 永續體驗設計培訓專班。請問直接報讀的條件、兩天實體課的日期與地點、名額和學費？'}
  const selected=$('[data-choice][aria-pressed="true"]')?.textContent
  const work=$('#works [role=tabpanel]:not([hidden]) h3')?.textContent
  if(routeChosen && selected)drafts.L2='您好，我'+({'手作愛好者':'喜歡手作','教育工作者':'從事教育工作','活動企劃':'從事活動企劃','探索第二專長':'想探索第二專長'})[selected]+'，'+drafts.L2.slice(4)
  if(workChosen && work)drafts.L1='您好，我對'+work+'有興趣，'+drafts.L1.slice(4)
- openPanel('詢問學院','<p class="quiet">選好課程後，複製問題並到韻手作官方 LINE 貼上送出。這裡不會送出資料或保留名額。</p><label>想了解的課程<select id="topic"><option value="方向">請協助選課</option><option value="直播">公開課詢問</option><option value="牡蠣殼迷你課">牡蠣殼迷你課</option><option value="牡蠣殼五堂專修">牡蠣殼五堂專修</option><option value="L1">L1 材料通識班</option><option value="L2">L2 永續行動設計師培訓</option><option value="折抵">舊生折抵</option></select></label><label>想問學院的問題<textarea rows="5" id="draft" maxlength="600"></textarea></label><p class="quiet" role="status" id="response"></p><div class="buttons"><button class="act" id="copy">複製問題</button><a class="act" href="https://line.me/R/ti/p/@728zvmqz" target="_blank" rel="noopener noreferrer">開啟官方 LINE ↗</a><button class="text" id="done">繼續看課程</button></div>')
+ openPanel('詢問學院','<p class="quiet">選好課程後，複製問題並到永續行動學院 LINE（@403kginl） 貼上送出。這裡不會送出資料或保留名額。</p><label>想了解的課程<select id="topic"><option value="方向">請協助選課</option><option value="直播">公開課詢問</option><option value="種子地球迷你課">種子地球迷你課</option><option value="牡蠣殼五堂專修">牡蠣殼五堂專修</option><option value="L1">L1 材料通識班</option><option value="L2">L2 永續體驗設計培訓專班</option><option value="折抵">舊生折抵</option></select></label><label>想問學院的問題<textarea rows="5" id="draft" maxlength="600"></textarea></label><p class="quiet" role="status" id="response"></p><div class="buttons"><button class="act" id="copy">複製問題</button><a class="act" href="https://line.me/R/ti/p/@403kginl" target="_blank" rel="noopener noreferrer">開啟學院 LINE ↗</a><button class="text" id="done">繼續看課程</button></div>')
  const pick=$('#topic'),draft=$('#draft'),response=$('#response')
  pick.value=topic==='方向'?(view==='l1-intro'?'L1':view==='l2-program'?'L2':view==='live'?'直播':'方向'):topic
  const cachekey=()=>pick.value+'|'+(pick.dataset.goal||'')+'|'+drafts[pick.value]
@@ -53,7 +53,7 @@ function ask(topic){
  pick.onchange=e=>{if(e.isTrusted){delete pick.dataset.goal;delete pick.dataset.prompt}fill()};fill()
  draft.oninput=()=>{edits.set(cachekey(),draft.value);validate()}
  $('#done').onclick=()=>modal.close()
- $('#copy').onclick=async()=>{if(!draft.value.trim())return;try{await navigator.clipboard.writeText(draft.value);response.textContent='已複製，請到官方 LINE 貼上並送出。'}catch{draft.focus();draft.select();response.textContent='已選取文字，請使用裝置的複製功能。'}}
+ $('#copy').onclick=async()=>{if(!draft.value.trim())return;try{await navigator.clipboard.writeText(draft.value);response.textContent='已複製，請到學院 LINE 貼上並送出。'}catch{draft.focus();draft.select();response.textContent='已選取文字，請使用裝置的複製功能。'}}
 }
 $('.close').onclick=()=>modal.close()
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()})
@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.mode){let phone=t.dataset.mode==='phone';frame.classList.toggle('phone',phone);all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(t===b)));window.scrollTo(0,0)}
  if(t.hasAttribute('data-bio')){
   const index=t.dataset.bio
-  openPanel('Wishlite 夥伴 · '+['Mico','婷婷','阿寶'][index], document.getElementById('bio-'+index).innerHTML)
+  openPanel(index==='3'?'Wishlite 創辦人 · Apple':'Wishlite 夥伴 · '+['MICO','婷婷','阿寶'][index], document.getElementById('bio-'+index).innerHTML)
  }
  if(t.dataset.info){guide(t.dataset.info,!!t.closest('.picker6'));return}
  if(t.dataset.ask)ask(t.dataset.ask)
@@ -89,6 +89,28 @@ lessons.forEach(d=>d.ontoggle=update)
 if(showAll)showAll.onclick=()=>{let open=!lessons.every(d=>d.open);lessons.forEach(d=>d.open=open);update()}
 window.addEventListener('hashchange',display)
 const want=new URLSearchParams(location.search).get('ask')
-if(['牡蠣殼迷你課','牡蠣殼五堂專修'].includes(want))window.addEventListener('load',()=>ask(want),{once:true})
+if(['牡蠣殼五堂專修'].includes(want))window.addEventListener('load',()=>ask(want),{once:true})
 display()
+})()
+
+;document.getElementById('jumpLive')?.addEventListener('click',()=>{const el=document.getElementById('date217');el.focus({preventScroll:true});el.scrollIntoView({block:'start'})})
+;(()=>{
+ const toggle=document.querySelector('#toggle220'),bar=document.querySelector('#main220'),nav=document.querySelector('#links220')
+ const mobile=matchMedia('(max-width:1000px)')
+ function show(open){
+  toggle.setAttribute('aria-expanded',String(open))
+  toggle.setAttribute('aria-label',open?'關閉課程選單':'開啟課程選單')
+  toggle.querySelector('path').setAttribute('d',open?'M5 5L19 19M5 19L19 5':'M3 6H21M3 12H21M3 18H21')
+ }
+ toggle.onclick=()=>show(toggle.getAttribute('aria-expanded')!=='true')
+ document.addEventListener('click',e=>{if(!toggle.contains(e.target))show(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){show(false);toggle.focus()}})
+ bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))show(false)})
+ function sync(){
+  show(false)
+  const faq=nav.querySelector('[href="#faq"]')
+  if(location.hash==='#faq')faq.setAttribute('aria-current','location')
+  else faq.removeAttribute('aria-current')
+ }
+ window.addEventListener('hashchange',sync);mobile.addEventListener('change',sync);sync()
 })()
