@@ -11,6 +11,7 @@ b.onclick=()=>{let on=b.getAttribute('aria-pressed')==='false';b.setAttribute('a
 $('.wlxdeck').append(b)
 });
 const options=[
+['衣起造浪','release196/assets/vast115.webp','高雄・衣起造浪｜韻手作 × VAST','在高雄，我們和 VAST 邀請大家把回收舊衣編進淨灘撿回的漁網，一起織出一道浪。'],
 ['筆套','release196/r6/academy/pens.webp','迷你牛仔褲與牛仔裙筆套','褲頭、口袋、百褶裙襬，縮到掌心大，剛好裝進每天用的筆。'],
 ['杯墊','release196/r6/academy/p1.webp','牛仔布杯墊・工藝示意','熟悉的褲腳車線，如今陪你喝一杯茶。'],
 ['字母掛飾','release196/r6/academy/earth438.webp','牛仔布字母掛飾','牛仔布上的幾個字母，讓你一眼就認出自己的書包。']];
@@ -19,9 +20,9 @@ function choose(i,raw=false){
 const img=$('#denimPhoto'),alt=$('.other484');
 img.src=raw?'release196/r6/academy/hand484.webp':options[i][1];img.alt=raw?'手持迷你牛仔褲和牛仔裙筆套':options[i][2];
 $('#denimTitle').textContent=options[i][2];$('.chosen').textContent=options[i][3];
-alt.disabled=i!==0;alt.style.visibility=i?'hidden':'visible';
+$('.tide h2').innerHTML=i?'一件牛仔褲，<br>還能陪你去哪裡？':'一件舊衣，<br>能變成多大的浪？';alt.disabled=i!==1;alt.style.visibility=i!==1?'hidden':'visible';
 alt.setAttribute('aria-pressed',String(raw));alt.textContent=raw?'看裝上文具的樣子 ↗':'看筆套實拍 ↗'
 }
-$('.other484').onclick=()=>choose(0,$('.other484').getAttribute('aria-pressed')!=='true');
+$('.other484').onclick=()=>choose(1,$('.other484').getAttribute('aria-pressed')!=='true');
 options.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(i);$('.pick').append(b)});choose(0);
 })();
