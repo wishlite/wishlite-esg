@@ -1,33 +1,22 @@
 (()=>{
 const ideas=[
-['給一件舊衣，留一個位置','想想衣櫃裡那件捨不得丟的衣服。你最想留下的是口袋、花色，還是摸起來特別柔軟的那一小塊？帶著它的故事來聽課。'],
-['從明天早上的咖啡開始','明天沖完咖啡，先看一眼濾紙裡的顆粒。它讓你想到哪一片海灘？上課時，我們一起看看孩子畫裡的家鄉。'],
-['從同事每天都碰到的東西開始','想想辦公室裡，大家最常一起用完的是什麼。下次開會，先聽聽同事覺得它還能做什麼，再來看日月光家庭日的故事。'],
-['先想一個你想陪伴的人','如果有一個下午，你想陪誰一起做點什麼？把「我想陪＿＿，一起把＿＿變成＿＿」寫下來。最後一格可以留到上課再填。']]
+['學會從用途挑材料','從牡蠣殼小盆和擴香石，看同一份殼粉如何配合不同用途，做出厚薄、形狀都不同的作品。'],
+['分辨哪些舊衣適合再利用','先看衣服還能不能穿，再看哪一塊布還結實。從轉贈到改造，練習替手邊的衣物選擇合適的去處。'],
+['讓參與從活動之前就開始','從日月光的瓶蓋收集到家庭日配色，看看怎麼安排分工，讓同仁和孩子在不同時刻都能加入。'],
+['找到大家熟悉的開場','從萬里孩子每天看見的海開始，看看帶領者怎麼把一份陌生的材料，變成大家都能聊的家鄉故事。']]
+
 const buttons=document.querySelectorAll('.st60 .ways button'),box=document.querySelector('.st60 .tryout')
 buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));box.querySelector('h3').textContent=ideas[i][0];box.querySelector('p').textContent=ideas[i][1]})
 })();
 (()=>{
-const area=document.querySelector('.tryout'),note=document.createElement('div')
-note.hidden=true;note.innerHTML='<label>我的第一個點子<textarea maxlength="250" rows="3">我想陪＿＿，一起把＿＿變成＿＿。</textarea></label><button type="button">複製這句話</button> <small role="status">只留在這一頁，離開前記得複製。</small>'
-area.after(note)
-document.querySelectorAll('.ways button').forEach((b,i)=>b.addEventListener('click',()=>note.hidden=i!==3))
-note.querySelector('button').onclick=async()=>{const t=note.querySelector('textarea'),s=note.querySelector('small');try{await navigator.clipboard.writeText(t.value);s.textContent='已複製，可以貼到自己的筆記裡。'}catch{t.focus();t.select();s.textContent='文字已選取，請按複製。'}}
-})();
-
-;(()=>{
-const rows=[
-['release196/assets/origin-oyster.webp','release196/r6/academy/ladybug.webp','牡蠣殼與殼粉','多肉小盆','從一片殼，到一只小盆','我們把牡蠣殼磨成粉，加入盆器材料，再配上蜂蠟做的多肉，最後添一隻小瓢蟲。'],
-['release196/r6/academy/ladybug.webp','release196/assets/showcase/oyster.webp','多肉小盆','海洋風擴香石','同一份殼粉，兩種設計','做小盆時，我們留出放多肉的凹槽。做擴香石時，則留一片平面，方便滴上精油。'],
-['release196/assets/origin-oyster.webp','release196/assets/showcase/oyster.webp','牡蠣殼與殼粉','海洋風擴香石','把擴香石掛進衣櫃','在擴香石上滴一兩滴喜歡的精油，等表面乾了再掛進衣櫃。每天挑衣服時，就能聞到熟悉的香氣。']]
-const root=document.querySelector('#gains'),fig=root.querySelector('figure'),zoom=fig.querySelector('button'),tabs=root.querySelectorAll('.steps60 button')
-function expand(on){fig.classList.toggle('zoomR2',on);zoom.setAttribute('aria-pressed',String(on));zoom.textContent=on?'回到原貌對照 ↩':'放大看成品 ＋'}
-zoom.onclick=()=>expand(!fig.classList.contains('zoomR2'))
-tabs.forEach((b,i)=>b.onclick=()=>{
- expand(false);tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
- const row=rows[i]
- fig.querySelectorAll('img').forEach((im,j)=>{im.src=row[j];im.alt=row[j+2];fig.querySelectorAll('span')[j].textContent=row[j+2]})
- root.querySelector('h3').textContent='0'+(i+1)+'　'+row[4];root.querySelector('p').textContent=row[5]
-})
-root.querySelector('a').onclick=e=>{e.preventDefault();e.stopPropagation();document.querySelector('#myidea').scrollIntoView({block:'start'})}
+const root=document.querySelector('#gains'),q=x=>root.querySelector(x),im=q('#shellView'),dialog=q('dialog'),rows=[
+[im.src,im.alt,'牡蠣殼與殼粉',q('h3').textContent,q('p').textContent],
+['release196/r6/academy/ladybug.webp','把瓢蟲點綴在蜂蠟多肉與牡蠣殼粉小盆上','牡蠣殼粉盆器與蜂蠟多肉','桌上的小盆，要留出深度。','先看盆口。中間的凹槽讓一片片蜂蠟葉子有地方安放，盆底則要平，才能穩穩站在桌上。霧面的盆壁襯著圓潤的葉片，最後再添一隻小瓢蟲。'],
+['release196/assets/showcase/oyster.webp','有穿繩孔與海星貝殼裝飾的海洋風擴香石','牡蠣殼粉海洋風擴香石','掛起來的作品，先想好繩孔的位置。','把盆器的厚度收薄，留出穿繩的小孔。海星與貝殼集中在下方，上方的平面可以點上香氣。從桌上移到衣櫃，連裝飾擺在哪裡都跟著改變。']]
+const tabs=root.querySelectorAll('.steps60 button')
+tabs.forEach((btn,i)=>btn.onclick=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));let [src,alt,name,h,p]=rows[i];im.src=src;im.alt=alt;root.dataset.view=i;q('figcaption span').textContent='0'+(i+1)+'　'+name;q('h3').textContent=h;q('p').textContent=p})
+q('figure button').onclick=()=>{q('dialog img').src=im.src;q('dialog img').alt=im.alt;dialog.showModal()}
+q('dialog button').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+q('a').onclick=e=>{e.preventDefault();e.stopPropagation();document.querySelector('#moments').scrollIntoView({block:'start'})}
 })()

@@ -13,13 +13,13 @@ $('.wlxdeck').append(b)
 const options=[
 ['裝置藝術','release196/assets/vast115.webp','高雄・衣起造浪｜韻手作 × VAST','在高雄，我們和 VAST 邀請大家把回收舊衣編進淨灘撿回的漁網，一起織出一道浪。'],
 ['公益循環','release196/r6/academy/give.webp','整理好衣物，送到需要的地方','捐贈前，先看看公益團體需要的尺寸和季節。把合適的衣服洗淨、晾乾，讓下一個人收到就能穿。'],
-['生活美學','release196/r6/academy/hand484.webp','迷你牛仔裙與牛仔褲筆套','穿舊的牛仔褲還有結實的布料。我們把口袋、車線和裙襬縮小，做成能掛在包包上的筆套。']];
+['生活美學','release196/r6/academy/hand484.webp','迷你牛仔裙與牛仔褲筆套','穿舊的牛仔褲還有結實的布料。我們把口袋、車線和裙襬的細節縮小，做成能掛在包包上的筆套。']];
 function choose(i,raw=false){
+$('#agenda90 h2').innerHTML=['一件舊衣，<br>和大家織成一道浪。','還能穿的衣服，<br>先找需要它的人。','把牛仔褲縮小，<br>做一個隨身筆套。'][i];
 [...$('.pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
 const img=$('#denimPhoto'),alt=$('.other484');
 img.src=raw?'release196/r6/academy/pens.webp':options[i][1];img.alt=raw?'裝上文具的牛仔布筆套':options[i][2];
 $('#denimTitle').textContent=options[i][2];$('.chosen').textContent=options[i][3];
-$('.tide h2').innerHTML=['一件舊衣，<br>能變成多大的浪？','這件衣服，<br>還能陪誰過冬？','一件牛仔褲，<br>還能陪你去哪裡？'][i];
 alt.hidden=i!==2;alt.style.display=i===2?'inline-block':'none';
 alt.setAttribute('aria-pressed',String(raw));alt.textContent=raw?'看手持筆套 ↩':'看裝上文具的樣子 ↗'
 }
